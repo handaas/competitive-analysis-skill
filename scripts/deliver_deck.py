@@ -209,7 +209,7 @@ def build_benchmark_deck(payload: Mapping[str, Any], output_path: pathlib.Path) 
     sp1.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
 
     sp2 = stf.add_paragraph()
-    sp2.text = f"生成时间：{str(data_source.get('generated_at', '-'))[:19]}  |  状态：{status_tag}  |  数据来源：7 域 MCP"
+    sp2.text = f"生成时间：{str(data_source.get('generated_at', '-'))[:19]}  |  状态：{status_tag}  |  数据来源：7 大业务域公开数据"
     sp2.font.name = "Microsoft YaHei"
     sp2.font.size = Pt(11)
     sp2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
@@ -379,7 +379,7 @@ def build_benchmark_deck(payload: Mapping[str, Any], output_path: pathlib.Path) 
         hlinks = list(forensics.get("hidden_links") or [])
         clashes = list(forensics.get("bidding_clashes") or [])
         probed_n = int(forensics.get("probed_entities") or 0)
-        _add_header(s8, "差异化定位与跨MCP隐蔽关联/交锋核验", "结合 L3 多维差距亮点与 L4 跨工商/招投标 MCP 深度排查线索", 8)
+        _add_header(s8, "差异化定位与隐蔽关联/招采交锋核验", "结合 L3 多维差距亮点与 L4 工商/招投标深度排查线索", 8)
         l3_lines = (
             [f"相对优势：{x}" for x in (forensics.get("strength_highlights") or [])[:2]]
             + [f"客观差距：{x}" for x in (forensics.get("gap_highlights") or [])[:2]]
@@ -425,7 +425,7 @@ def build_benchmark_deck(payload: Mapping[str, Any], output_path: pathlib.Path) 
     _add_card(
         s9, 0.55, 1.3, 12.23, 5.4, "合规与客观性声明",
         [
-            "1. 数据来源：HandaaS 多域 MCP 服务（工商 / 经营 / 专利 / 商标 / 标讯 / 舆情 / 资质）。",
+            "1. 数据来源：公开企业大数据服务（工商 / 经营 / 专利 / 商标 / 标讯 / 舆情 / 资质）。",
             "2. 缺失与零值：'-' 表示接口未返回或未披露；'0' 表示接口明确返回为零，绝不混用。",
             "3. 单企基线防线：仅有单个分析主体时，本套件严禁生成排名、领先性、份额或竞争力定级结论。",
             "4. 负面舆情原则：负面舆情记录单列警示，不使用正面新闻数量抵消负面风险。",

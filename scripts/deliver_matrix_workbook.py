@@ -142,12 +142,12 @@ def build_benchmark_workbook(payload: Mapping[str, Any], output_path: pathlib.Pa
         ["7维核心指标横向对标", "工商 / 经营成长 / 专利 / 商标 / 资质 / 标讯 / 舆情对比表", "", "", ""],
         ["雷达维度与差距取证", "样本池相对刻度 + L3 客观多维差距矩阵与扩张节奏对比", "", "", ""],
         ["竞品攻防Battlecard", "逐家定量差异事实、风险与核查重点" + (" + L4 关联方/同买家交锋穿透" if deep_on else ""), "", "", ""],
-        ["数据源与覆盖缺口", f"7 域 MCP 范围与首步质检：{hygiene_text or '已完成主体去重与指标校验'}", "", "", ""],
+        ["数据源与覆盖缺口", f"7 域数据覆盖与首步核查：{hygiene_text or '已完成主体去重与指标校验'}", "", "", ""],
     ]
     if deep_on:
         fk = forensics.get("summary_kpis") or {}
         nav_rows.append([
-            "L4 跨MCP深度关联穿透",
+            "L4 深度关联穿透",
             f"穿透 {fk.get('probed_entities', 0)} 家主体，检出隐蔽股权/高管关联 {fk.get('hidden_links_count', 0)} 组、招投标同买家交锋 {fk.get('bidding_clashes_count', 0)} 处",
             "", "", "",
         ])
@@ -251,7 +251,7 @@ def build_benchmark_workbook(payload: Mapping[str, Any], output_path: pathlib.Pa
     ws4 = wb.create_sheet("竞品攻防Battlecard")
     ws4.views.sheetView[0].showGridLines = True
     _set_col_widths(ws4, {1: 28, 2: 18, 3: 32, 4: 32, 5: 34, 6: 30})
-    ws4["A1"] = "逐家竞品定量差异与攻防切入要点" + ("（含 L4 跨MCP关联方与招采交锋穿透）" if deep_on else "")
+    ws4["A1"] = "逐家竞品定量差异与攻防切入要点" + ("（含 L4 关联方与招采交锋穿透）" if deep_on else "")
     ws4["A1"].font = TITLE_FONT
     ws4.merge_cells("A1:F1")
 
@@ -290,7 +290,7 @@ def build_benchmark_workbook(payload: Mapping[str, Any], output_path: pathlib.Pa
             cur4 = _write_rows(ws4, cur4 + 2, [["核验结果", "-", "暂无关联命中", msg_hl, "", ""]])
 
         cur4 += 1
-        ws4.cell(row=cur4, column=1, value="L4 招投标同买家正面交锋明细（跨 bidding-mcp-server）").font = BOLD_FONT
+        ws4.cell(row=cur4, column=1, value="L4 招投标同买家正面交锋明细（招投标专项穿透）").font = BOLD_FONT
         _style_header(ws4, cur4 + 1, ["共同采购买家", "交锋主体数", "参标/中标交锋分布", "合计记录数", "代表招标项目样本", ""], fill=SUB_FILL)
         if clashes:
             _write_rows(ws4, cur4 + 2, [[c["buyer"], c["competitor_count"], c["participants"], c["total_bids"], c["sample_projects"], ""] for c in clashes], right_cols={2, 4})
@@ -304,14 +304,14 @@ def build_benchmark_workbook(payload: Mapping[str, Any], output_path: pathlib.Pa
     ws5 = wb.create_sheet("数据源与覆盖缺口")
     ws5.views.sheetView[0].showGridLines = True
     _set_col_widths(ws5, {1: 28, 2: 24, 3: 44})
-    ws5["A1"] = "7 域 MCP 数据覆盖、产品口径与合规边界"
+    ws5["A1"] = "7 域数据覆盖、产品口径与合规边界"
     ws5["A1"].font = TITLE_FONT
     ws5.merge_cells("A1:C1")
 
     _style_header(ws5, 3, ["数据产品", "所属服务/口径", "备注"])
-    p_rows = [[str(p.get("name") or "-"), str(data_source.get("mcp_server") or "7 MCP"), "已纳入多维分析口径"] for p in (data_source.get("products") or [])]
+    p_rows = [[str(p.get("name") or "-"), "7 大业务域公开数据", "已纳入多维分析口径"] for p in (data_source.get("products") or [])]
     if hygiene_text:
-        p_rows.append(["MCP 首步数据质检", "comp_hygiene 审计", hygiene_text])
+        p_rows.append(["首步数据核查", "自动预处理审计", hygiene_text])
     if data_source.get("tool_errors"):
         p_rows.append(["接口调用缺口", "工具失败列表", "、".join(str(x) for x in data_source["tool_errors"])])
     p_rows.append(["防误导底线", "客观事实约束", "单企基线绝不产出排名或领先声明；负面舆情不可与正面抵消；缺失字段标“-”"])

@@ -15,6 +15,8 @@ import contextlib
 import itertools
 import json
 import os
+import threading
+import time
 import pathlib
 import re
 import sys
@@ -128,12 +130,83 @@ def _first_list(raw: Any) -> List[Dict[str, Any]]:
     return []
 
 
+DEFAULT_PRODUCT_QPS = 5.0
+
+_TOOL_PRODUCT_IDS: Dict[str, tuple[str, ...]] = {
+    "bid_bigdata_bidding_info": ("66bf124bf134a4c21b4fc2fa",),
+    "enterprise_get_enterprise_main_person_info": ("669fa60021b2cee211ad3ef2",),
+    "enterprise_get_four_level_graph": ("66b0a51fce5e524754b85009",),
+}
+
+
+def _resolve_product_qps(default: float = DEFAULT_PRODUCT_QPS) -> float:
+    raw = os.environ.get("HANDAAS_PRODUCT_QPS")
+    if raw is None or not str(raw).strip():
+        return default
+    try:
+        val = float(str(raw).strip())
+    except ValueError:
+        return default
+    if val != val or val == float("inf") or val == float("-inf"):
+        return default
+    return val
+
+
+def _product_keys_for_tool(tool: str) -> tuple[str, ...]:
+    return _TOOL_PRODUCT_IDS.get(tool) or (tool,)
+
+
+class _AsyncProductRateLimiter:
+    """相同 product_id 的异步频率限制器（默认 5 QPS，不同商品互不阻塞）。"""
+
+    def __init__(self, qps: Optional[float] = None) -> None:
+        self._fixed_qps = qps
+        self._lock = threading.Lock()
+        self._next_allowed: Dict[str, float] = {}
+
+    def _qps(self) -> float:
+        return _resolve_product_qps() if self._fixed_qps is None else self._fixed_qps
+
+    def _reserve_wait(self, product_ids: Sequence[str]) -> float:
+        qps = self._qps()
+        keys = tuple(dict.fromkeys(pid for pid in product_ids if pid))
+        if qps <= 0 or not keys:
+            return 0.0
+        interval = 1.0 / qps
+        with self._lock:
+            now = time.monotonic()
+            if len(self._next_allowed) > 1024:
+                self._next_allowed = {k: v for k, v in self._next_allowed.items() if v > now}
+            scheduled = max([now, *(self._next_allowed.get(k, now) for k in keys)])
+            next_slot = scheduled + interval
+            for k in keys:
+                self._next_allowed[k] = next_slot
+            return max(0.0, scheduled - now)
+
+    async def acquire(self, *product_ids: str) -> float:
+        wait = self._reserve_wait(product_ids)
+        if wait > 0:
+            await asyncio.sleep(wait)
+        return wait
+
+    def reset(self, product_id: Optional[str] = None) -> None:
+        with self._lock:
+            if product_id is None:
+                self._next_allowed.clear()
+            else:
+                self._next_allowed.pop(product_id, None)
+
+
+_PRODUCT_RATE_LIMITER = _AsyncProductRateLimiter()
+
+
 class _SiblingClient:
     """Scoped cross-MCP client for enterprise + bidding servers."""
 
     def __init__(self, domains: Sequence[str]) -> None:
         self._domains = list(domains)
         self._sessions: Dict[str, Any] = {}
+        self._domain_locks: Dict[str, asyncio.Lock] = {}
         self._tools: Dict[str, set[str]] = {}
         self._stack = contextlib.AsyncExitStack()
 
@@ -149,6 +222,13 @@ class _SiblingClient:
         self._sessions.clear()
 
     async def ensure(self, domain: str) -> Optional[Any]:
+        if domain in self._sessions:
+            return self._sessions[domain]
+        lock = self._domain_locks.setdefault(domain, asyncio.Lock())
+        async with lock:
+            return await self._ensure_locked(domain)
+
+    async def _ensure_locked(self, domain: str) -> Optional[Any]:
         if domain in self._sessions:
             return self._sessions[domain]
         conn = _get_connection(domain)
@@ -194,6 +274,7 @@ class _SiblingClient:
         if self._tools.get(domain) and tool not in self._tools[domain]:
             return {"_error": f"{domain}:{tool} 未注册"}
         try:
+            await _PRODUCT_RATE_LIMITER.acquire(*_product_keys_for_tool(tool))
             res = await asyncio.wait_for(sess.call_tool(tool, args), timeout=timeout)
             return _extract_result(res)
         except Exception as exc:

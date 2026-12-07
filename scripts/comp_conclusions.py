@@ -281,7 +281,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         out.append(_mk(
             "高关注", conf, cs, "L4竞品隐性关联与同甲方交锋",
             f"穿透检出表面竞品隐性股权/高管关联 {len(hlinks)} 项、同甲方正面交锋 {len(clashes)} 项",
-            f"已跨工商/招投标 MCP 核查 {f.get('probed_entities', 0)} 家主体",
+            f"已交叉核查工商与招投标数据 {f.get('probed_entities', 0)} 家主体",
             "重点核查同甲方历史中标价格与代理格局，识别疑似马甲竞品并调整投标报价策略",
         ))
     elif f.get("deep_probe_enabled") and mode == "multi_benchmark":

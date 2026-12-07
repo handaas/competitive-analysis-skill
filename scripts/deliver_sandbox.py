@@ -164,7 +164,7 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
         ensure_ascii=False,
     ).replace("<", "\\u003c").replace("</script", "<\\/script")
 
-    hygiene_bar = f'<div class="hygiene-bar"><strong>MCP 首步数据质检：</strong>{_esc(hygiene_text)}</div>' if hygiene_text else ""
+    hygiene_bar = f'<div class="hygiene-bar"><strong>首步数据核查：</strong>{_esc(hygiene_text)}</div>' if hygiene_text else ""
 
     gap_trs = "".join(
         f'<tr><td><span class="badge">{_esc(g["dimension"])}</span></td>'
@@ -200,7 +200,7 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
         ) or f'<tr><td colspan="4" style="color:var(--muted);">{"已核验 " + str(probed_n) + " 家主体招投标记录，当前页暂未检出同买家正面交锋。" if probed_n >= 2 else "需至少 2 家对比主体方可执行同买家交锋比对。"}</td></tr>'
         l4_html = (
             '<section class="table-card">'
-            f'<div class="panel-title">L4 跨工商/招投标 MCP 深度穿透（隐蔽关联方 {len(hlinks)} 组 ｜ 同买家招采交锋 {len(clashes)} 处）</div>'
+            f'<div class="panel-title">L4 工商与招投标深度穿透（隐蔽关联方 {len(hlinks)} 组 ｜ 同买家招采交锋 {len(clashes)} 处）</div>'
             '<div style="font-size:12px;font-weight:700;margin:6px 0;">一、表面竞品实为关联方核验（四级股权 + 高管交叉）</div>'
             f'<table><thead><tr><th>主体配对</th><th>关联类型</th><th>警戒等级</th><th>核验证据</th></tr></thead><tbody>{hl_trs}</tbody></table>'
             '<div style="font-size:12px;font-weight:700;margin:12px 0 6px;">二、招投标同买家正面交锋明细</div>'
