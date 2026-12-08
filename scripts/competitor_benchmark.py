@@ -29,6 +29,41 @@ def _int_or_none(v: Any) -> Optional[int]:
     return int(round(n)) if n is not None else None
 
 
+def compute_derived_ratio(numerator: Any, denominator: Any) -> tuple[Optional[float], Optional[float], str]:
+    """Compute derived structural ratio (%) from raw numeric counts.
+
+    Follows AGENTS.md numerical discipline:
+      - Missing numerator/denominator or denominator <= 0 -> (None, None, "-")
+      - True zero numerator (0 / N, N > 0) -> (0.0, 0.0, "0%")
+      - Positive derived ratio -> (raw_pct, round(raw_pct, 1), f"约 {raw_pct:.1f}%")
+    """
+    num = _num(numerator)
+    den = _num(denominator)
+    if num is None or den is None or den <= 0 or num < 0:
+        return None, None, "-"
+    if num == 0:
+        return 0.0, 0.0, "0%"
+    raw_pct = (num / den) * 100.0
+    return raw_pct, round(raw_pct, 1), f"约 {raw_pct:.1f}%"
+
+
+def attach_structural_ratios(profile: Dict[str, Any]) -> Dict[str, Any]:
+    """Attach derived structural quality ratios alongside raw totals on an entity profile."""
+    inv_raw, inv_num, inv_disp = compute_derived_ratio(profile.get("invention_lic"), profile.get("patent_total"))
+    tm_raw, tm_num, tm_disp = compute_derived_ratio(profile.get("tm_valid"), profile.get("tm_total"))
+    cert_raw, cert_num, cert_disp = compute_derived_ratio(profile.get("cert_year"), profile.get("cert_total"))
+    profile["inv_patent_ratio_raw"] = inv_raw
+    profile["inv_patent_ratio_num"] = inv_num
+    profile["inv_patent_ratio_display"] = inv_disp
+    profile["tm_valid_ratio_raw"] = tm_raw
+    profile["tm_valid_ratio_num"] = tm_num
+    profile["tm_valid_ratio_display"] = tm_disp
+    profile["cert_active_ratio_raw"] = cert_raw
+    profile["cert_active_ratio_num"] = cert_num
+    profile["cert_active_ratio_display"] = cert_disp
+    return profile
+
+
 def _text(v: Any, limit: int = 0) -> str:
     if v is None:
         return "-"
@@ -133,7 +168,7 @@ def extract_entity_profile(
     sent_vals = [v for v in (neg_cnt, pos_cnt, neu_cnt) if v is not None]
     news_total = sum(sent_vals) if sent_vals else None
 
-    return {
+    return attach_structural_ratios({
         "name": canon,
         "role": role,  # "primary" | "competitor"
         "resolved": resolved,
@@ -166,7 +201,7 @@ def extract_entity_profile(
         "news_positive": pos_cnt,
         "news_neutral": neu_cnt,
         "news_negative": neg_cnt,
-    }
+    })
 
 
 def _dry_run_sample_profile(name: str, idx: int, *, role: str = "competitor") -> Dict[str, Any]:
@@ -179,7 +214,7 @@ def _dry_run_sample_profile(name: str, idx: int, *, role: str = "competitor") ->
         dict(reg_w=6800.0, paid_w=5100.0, staff="500-999人", staff_n=620.0, turn="3-8亿元", fin=2, rnk=2, pat=116, inv=35, app=48, uti=33, tm=88, tmv=79, tmy=9, cert=24, cy=5, ht=1, bid=85, np=92, nn=38, ng=3),
     ]
     p = presets[idx % len(presets)]
-    return {
+    return attach_structural_ratios({
         "name": name,
         "role": role,
         "resolved": True,
@@ -212,7 +247,7 @@ def _dry_run_sample_profile(name: str, idx: int, *, role: str = "competitor") ->
         "news_positive": p["np"],
         "news_neutral": p["nn"],
         "news_negative": p["ng"],
-    }
+    })
 
 
 def _relative_index_rows(entities: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
@@ -258,27 +293,77 @@ def _relative_index_rows(entities: Sequence[Mapping[str, Any]]) -> Dict[str, Any
 
 
 _MATRIX_METRICS = [
-    ("工商基础", "注册资本(万元)", "reg_capital_wan", "reg_capital_display", "万元"),
-    ("工商基础", "实缴资本(万元)", "paid_capital_wan", "paid_capital_display", "万元"),
-    ("工商基础", "成立日期", None, "found_date", "日期"),
-    ("经营成长", "人员规模", "staff_num", "staff_display", "人数区间/均值"),
-    ("经营成长", "年营业额", None, "turnover_display", "公开口径"),
-    ("经营成长", "公开融资次数", "financing_count", "financing_count", "次"),
-    ("经营成长", "上榜/荣誉记录", "ranking_count", "ranking_count", "项"),
-    ("专利创新", "专利总数", "patent_total", "patent_total", "件"),
-    ("专利创新", "发明授权数", "invention_lic", "invention_lic", "件"),
-    ("专利创新", "发明申请数", "invention_app", "invention_app", "件"),
-    ("专利创新", "实用新型数", "utility_model", "utility_model", "件"),
-    ("商标品牌", "商标总数", "tm_total", "tm_total", "件"),
-    ("商标品牌", "有效商标数", "tm_valid", "tm_valid", "件"),
-    ("商标品牌", "本年新增商标", "tm_year", "tm_year", "件"),
-    ("资质壁垒", "资质证书总数", "cert_total", "cert_total", "项"),
-    ("资质壁垒", "近一年获证数", "cert_year", "cert_year", "项"),
-    ("市场标讯", "招投标记录总量", "bidding_total", "bidding_total", "条"),
-    ("舆情声誉", "舆情统计总量", "news_total", "news_total", "条"),
-    ("舆情声誉", "正面舆情条数", "news_positive", "news_positive", "条"),
-    ("舆情声誉", "负面舆情条数(单列)", "news_negative", "news_negative", "条"),
+    ("工商基础", "注册资本(万元)", "reg_capital_wan", "reg_capital_display", "万元", None),
+    ("工商基础", "实缴资本(万元)", "paid_capital_wan", "paid_capital_display", "万元", None),
+    ("工商基础", "成立日期", None, "found_date", "日期", None),
+    ("经营成长", "人员规模", "staff_num", "staff_display", "人数区间/均值", None),
+    ("经营成长", "年营业额", None, "turnover_display", "公开口径", None),
+    ("经营成长", "公开融资次数", "financing_count", "financing_count", "次", None),
+    ("经营成长", "上榜/荣誉记录", "ranking_count", "ranking_count", "项", None),
+    ("专利创新", "专利总数", "patent_total", "patent_total", "件", None),
+    ("专利创新", "发明授权数", "invention_lic", "invention_lic", "件", None),
+    ("专利创新", "发明专利占比", "inv_patent_ratio_num", "inv_patent_ratio_display", "推算%(发明授权/总量)", "inv_patent_ratio_raw"),
+    ("专利创新", "发明申请数", "invention_app", "invention_app", "件", None),
+    ("专利创新", "实用新型数", "utility_model", "utility_model", "件", None),
+    ("商标品牌", "商标总数", "tm_total", "tm_total", "件", None),
+    ("商标品牌", "有效商标数", "tm_valid", "tm_valid", "件", None),
+    ("商标品牌", "有效商标率", "tm_valid_ratio_num", "tm_valid_ratio_display", "推算%(有效/总量)", "tm_valid_ratio_raw"),
+    ("商标品牌", "本年新增商标", "tm_year", "tm_year", "件", None),
+    ("资质壁垒", "资质证书总数", "cert_total", "cert_total", "项", None),
+    ("资质壁垒", "近一年获证数", "cert_year", "cert_year", "项", None),
+    ("资质壁垒", "近一年获证活跃度", "cert_active_ratio_num", "cert_active_ratio_display", "推算%(近一年/总量)", "cert_active_ratio_raw"),
+    ("市场标讯", "招投标记录总量", "bidding_total", "bidding_total", "条", None),
+    ("舆情声誉", "舆情统计总量", "news_total", "news_total", "条", None),
+    ("舆情声誉", "正面舆情条数", "news_positive", "news_positive", "条", None),
+    ("舆情声誉", "负面舆情条数(单列)", "news_negative", "news_negative", "条", None),
 ]
+
+
+def _build_matrix_rows(entities: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    matrix_rows: List[Dict[str, Any]] = []
+    for cat, label, num_key, disp_key, unit, raw_key in _MATRIX_METRICS:
+        values: Dict[str, Any] = {}
+        raw_values: Dict[str, Optional[float]] = {}
+        displays: Dict[str, str] = {}
+        num_pool: List[float] = []
+        is_ratio = bool(raw_key)
+        for ent in entities:
+            raw_val = ent.get(disp_key)
+            disp = "-" if raw_val in (None, "", []) else str(raw_val)
+            displays[ent["name"]] = disp
+            nv = ent.get(num_key) if num_key else None
+            values[ent["name"]] = nv if isinstance(nv, (int, float)) else None
+            rv = ent.get(raw_key) if raw_key else nv
+            raw_values[ent["name"]] = float(rv) if isinstance(rv, (int, float)) else None
+            if isinstance(nv, (int, float)):
+                num_pool.append(float(nv))
+        matrix_rows.append({
+            "category": cat,
+            "metric": label,
+            "unit": unit,
+            "num_key": num_key,
+            "is_ratio": is_ratio,
+            "values": values,
+            "raw_values": raw_values,
+            "displays": displays,
+            "has_numeric": bool(num_key and len(num_pool) >= 2),
+        })
+    return matrix_rows
+
+
+def enrich_benchmark_structural_ratios(model: Dict[str, Any]) -> Dict[str, Any]:
+    """Idempotently attach derived structural ratios onto an existing benchmark model (incl. cached data.json)."""
+    if not isinstance(model, dict):
+        return model
+    entities = [attach_structural_ratios(dict(e)) for e in (model.get("entities") or []) if isinstance(e, Mapping)]
+    if not entities:
+        return model
+    model["entities"] = entities
+    model["entity_names"] = [e["name"] for e in entities]
+    model["matrix_rows"] = _build_matrix_rows(entities)
+    if model.get("mode") == "multi_benchmark" and len(entities) >= 2:
+        model["battlecards"] = [_build_battlecard(entities[0], ent) for ent in entities[1:]]
+    return model
 
 
 def _build_battlecard(primary: Mapping[str, Any], comp: Mapping[str, Any]) -> Dict[str, Any]:
@@ -304,6 +389,21 @@ def _build_battlecard(primary: Mapping[str, Any], comp: Mapping[str, Any]) -> Di
             diffs_comp_higher.append(f"{label} {cv}{unit}（对照主体 {pv}{unit}）")
         elif float(pv) > float(cv):
             diffs_primary_higher.append(f"{label}对照主体为 {pv}{unit}（该样本 {cv}{unit}）")
+
+    ratio_checks = [
+        ("发明专利占比", "inv_patent_ratio_raw", "inv_patent_ratio_display"),
+        ("有效商标率", "tm_valid_ratio_raw", "tm_valid_ratio_display"),
+        ("近一年获证活跃度", "cert_active_ratio_raw", "cert_active_ratio_display"),
+    ]
+    for label, rkey, dkey in ratio_checks:
+        pv, cv = primary.get(rkey), comp.get(rkey)
+        if pv is None or cv is None:
+            continue
+        pdisp, cdisp = primary.get(dkey, "-"), comp.get(dkey, "-")
+        if float(cv) - float(pv) >= 3.0:
+            diffs_comp_higher.append(f"{label} {cdisp}（对照主体 {pdisp}）")
+        elif float(pv) - float(cv) >= 3.0:
+            diffs_primary_higher.append(f"{label}对照主体为 {pdisp}（该样本 {cdisp}）")
 
     neg_c = comp.get("news_negative")
     risk_note = f"负面舆情统计 {neg_c} 条，须独立核查正文事件（不可与正面声量抵消）" if isinstance(neg_c, int) and neg_c > 0 else ("负面舆情统计 0 条" if neg_c == 0 else "舆情维度缺失或未返回")
@@ -351,41 +451,20 @@ def build_competitor_benchmark_model(
     primary = entities[0]
     multi_mode = len(entities) >= 2
 
-    matrix_rows: List[Dict[str, Any]] = []
-    for cat, label, num_key, disp_key, unit in _MATRIX_METRICS:
-        values: Dict[str, Any] = {}
-        displays: Dict[str, str] = {}
-        num_pool: List[float] = []
-        for ent in entities:
-            raw_val = ent.get(disp_key)
-            disp = "-" if raw_val in (None, "", []) else str(raw_val)
-            displays[ent["name"]] = disp
-            nv = ent.get(num_key) if num_key else None
-            values[ent["name"]] = nv if isinstance(nv, (int, float)) else None
-            if isinstance(nv, (int, float)):
-                num_pool.append(float(nv))
-        matrix_rows.append({
-            "category": cat,
-            "metric": label,
-            "unit": unit,
-            "num_key": num_key,
-            "values": values,
-            "displays": displays,
-            "has_numeric": bool(num_key and len(num_pool) >= 2),
-        })
+    matrix_rows = _build_matrix_rows(entities)
 
     radar = _relative_index_rows(entities) if multi_mode else {"indicators": [], "series": []}
     battlecards = [_build_battlecard(primary, ent) for ent in entities[1:]] if multi_mode else []
 
     if multi_mode:
         methodology_note = (
-            f"1 vs {len(entities) - 1} 多主体横向对标：各维度取同口径公开统计对比，缺失项标注“-”（不补 0）；"
+            f"1 vs {len(entities) - 1} 多主体横向对标：各维度取同口径公开统计对比，同步补充发明专利占比、有效商标率与近一年获证活跃度等结构性比率（标“约”），缺失项标注“-”（不补 0）；"
             "雷达图仅反映本次纳入样本池内部的相对归一化刻度，不构成全行业排名或竞争力定级；负面舆情单列核验、不用正面声量抵消。"
         )
     else:
         methodology_note = (
             "单企业基准事实模式：仅包含目标企业自身 7 个外部域的客观公开事实记录，未引入可比企业分母，不计算相对刻度、排名或竞争力结论；"
-            "传入 `--competitors`（逗号分隔）或 `--discover-peers` 可启动 1 vs N 横向对比矩阵与攻防套件。"
+            "补充对标竞品名单后可启用 1 vs N 横向对比矩阵与攻防分析。"
         )
     if dry_run:
         methodology_note = "【样例演练】" + methodology_note

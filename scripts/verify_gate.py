@@ -7,6 +7,7 @@ import json
 import pathlib
 import sys
 import re
+import zipfile
 
 _VISIBLE_MCP_RE = re.compile(r"(?:\bMCP\b|[a-z]+(?:-[a-z]+)*-mcp-server)", re.I)
 
@@ -29,7 +30,9 @@ def _find_visible_mcp_leaks(text: str) -> List[str]:
 _VISIBLE_SKILL_META_RE = re.compile(
     r"(?:智能模式识别|当前自动启用|自动路由依据|识别依据：自动识别"
     r"|\b[a-z]+(?:-[a-z]+)+-skill\b|本\s*Skill|专项\s*Skill"
-    r"|--max-pages|--deep-probe|--sweep-top|china-geo\.json|无外链\s*CDN|回归审查工具)",
+    r"|--max-pages|--deep-probe|--sweep-top|--competitors|--discover-peers|china-geo\.json|无外链\s*CDN|回归审查工具"
+    r"|出版级|旗舰级|驾驶舱|跨源核验|跨源穿透|抓手|心智|打法|按需模块直隐"
+    r"|(?<![A-Za-z0-9-])L[1-4](?![A-Za-z0-9-]))",
     re.I,
 )
 
@@ -64,7 +67,84 @@ FORBIDDEN_PHRASES = (
     "明细含未完整采集的来源",
     "数据草稿（待AI语义审校）",
     "严禁将样本金额",
+    "V2 旗舰",
+    "旗舰出版级",
+    "出版级",
+    "作战驾驶舱",
+    "按需模块直隐",
+    "未选即直隐",
+    "零空壳",
+    "严禁甩锅",
+    "草稿黄条",
+    "宿主 AI",
+    "跨源核验",
+    "跨源穿透",
+    "上游开放标记",
+    "-公开数据源",
+    "AI 潜在机会",
+    "AI 机会排雷",
+    "多因子智能研判",
+    "客户心智占位",
+    "商业落地抓手",
 )
+
+_VISIBLE_TIER_LEAK_RE = re.compile(r"(?:(?:穿透|核验|核查|投资|股东|关联|风控|传导|取证)\s*[（(]L[1-4][)）]|(?<![A-Za-z0-9/-])L[34](?![店层楼号铺室区座馆期门])(?=[\u4e00-\u9fff]{2}))")
+
+def _find_visible_tier_leaks(text: str) -> List[str]:
+    if not text:
+        return []
+    hits: List[str] = []
+    for m in _VISIBLE_TIER_LEAK_RE.finditer(text):
+        s = max(0, m.start() - 8)
+        e = min(len(text), m.end() + 12)
+        frag = " ".join(text[s:e].split())
+        if frag not in hits:
+            hits.append(frag)
+        if len(hits) >= 4:
+            break
+    return hits
+
+
+def _check_cross_file_consistency(
+    data: Dict[str, Any],
+    *,
+    md_text: str,
+    html_text: str,
+    errors: List[str],
+    checks: Dict[str, Any],
+) -> None:
+    """Verify data.json metrics and dry_run flag match rendered Markdown & HTML deliverables."""
+    ds = data.get("data_source") or {}
+    is_dry = bool(ds.get("dry_run"))
+    if not is_dry:
+        if md_text and "样例演练" in md_text:
+            errors.append("速报 Markdown 残留演练占位文本（样例演练），与实采 data.json 不一致")
+        if html_text and "样例演练" in html_text:
+            errors.append("HTML 报告残留演练占位文本（样例演练），与实采 data.json 不一致")
+
+    metrics = [m for m in (data.get("metrics") or []) if isinstance(m, dict)]
+    checked = 0
+    mismatches: List[str] = []
+    if md_text and metrics:
+        for m in metrics:
+            lbl = str(m.get("label") or "").strip()
+            val = str(m.get("value") or "").strip()
+            if not lbl or not val or val in ("-", "0", "0 条", "0 家"):
+                continue
+            checked += 1
+            # Check raw value or comma-formatted/stripped number presence in md
+            val_compact = val.replace(",", "")
+            md_compact = md_text.replace(",", "")
+            if val not in md_text and val_compact not in md_compact:
+                mismatches.append(f"{lbl}={val}")
+            if checked >= 3:
+                break
+    checks["cross_file_metrics_checked"] = checked
+    if mismatches and checked > 0 and len(mismatches) == checked:
+        errors.append(
+            f"速报 Markdown 与 data.json 核心指标不一致（疑似未重新生成旧速报）：{'、'.join(mismatches)}"
+        )
+
 
 FORBIDDEN_LEGACY_FILES = ("report.html", "report.md")
 
@@ -100,6 +180,7 @@ def verify_directory(out_dir: pathlib.Path, *, require_ai_insights: bool = False
         if not files_found[req_k]:
             errors.append(f"缺少 V2 必需交付物：{req_k}")
 
+    data: Dict[str, Any] = {}
     if data_json.is_file():
         data = json.loads(data_json.read_text(encoding="utf-8"))
         ds = data.get("data_source") or {}
@@ -135,6 +216,9 @@ def verify_directory(out_dir: pathlib.Path, *, require_ai_insights: bool = False
         meta_leaks = _find_visible_skill_meta_leaks(vis_html)
         if meta_leaks:
             errors.append(f"旗舰 HTML 可见正文残留 Skill 自述/工程元描述：{'；'.join(meta_leaks)}")
+        tier_leaks = _find_visible_tier_leaks(vis_html)
+        if tier_leaks:
+            errors.append(f"HTML 可见正文残留内部层级标签：{'；'.join(tier_leaks)}")
 
     if md_files:
         mtxt = md_files[0].read_text(encoding="utf-8")
@@ -150,6 +234,18 @@ def verify_directory(out_dir: pathlib.Path, *, require_ai_insights: bool = False
         meta_leaks = _find_visible_skill_meta_leaks(mtxt)
         if meta_leaks:
             errors.append(f"IM 速报残留 Skill 自述/工程元描述：{'；'.join(meta_leaks)}")
+        tier_leaks = _find_visible_tier_leaks(mtxt)
+        if tier_leaks:
+            errors.append(f"文字速报残留内部层级标签：{'；'.join(tier_leaks)}")
+
+    if data:
+        _check_cross_file_consistency(
+            data,
+            md_text=md_files[0].read_text(encoding="utf-8") if md_files else "",
+            html_text=_strip_html_for_text(html_files[0].read_text(encoding="utf-8")) if html_files else "",
+            errors=errors,
+            checks=checks,
+        )
 
     if xlsx_files:
         try:
@@ -172,6 +268,12 @@ def verify_directory(out_dir: pathlib.Path, *, require_ai_insights: bool = False
             meta_leaks = _find_visible_skill_meta_leaks(x_joined)
             if meta_leaks:
                 errors.append(f"Excel 台账残留 Skill 自述/工程元描述：{'；'.join(meta_leaks)}")
+            tier_leaks = _find_visible_tier_leaks(x_joined)
+            if tier_leaks:
+                errors.append(f"Excel 台账残留内部层级标签：{'；'.join(tier_leaks)}")
+            for bad in FORBIDDEN_PHRASES:
+                if bad in x_joined:
+                    errors.append(f"Excel 台账残留禁用文案：{bad}")
         except Exception as exc:
             errors.append(f"Excel 打开校验失败：{exc}")
 
@@ -194,6 +296,12 @@ def verify_directory(out_dir: pathlib.Path, *, require_ai_insights: bool = False
             meta_leaks = _find_visible_skill_meta_leaks(d_joined)
             if meta_leaks:
                 errors.append(f"Word 文档残留 Skill 自述/工程元描述：{'；'.join(meta_leaks)}")
+            tier_leaks = _find_visible_tier_leaks(d_joined)
+            if tier_leaks:
+                errors.append(f"Word 文档残留内部层级标签：{'；'.join(tier_leaks)}")
+            for bad in FORBIDDEN_PHRASES:
+                if bad in d_joined:
+                    errors.append(f"Word 文档残留禁用文案：{bad}")
         except Exception as exc:
             errors.append(f"Word DOCX 校验失败：{exc}")
 
@@ -202,6 +310,14 @@ def verify_directory(out_dir: pathlib.Path, *, require_ai_insights: bool = False
             from pptx import Presentation
             prs = Presentation(pptx_files[0])
             checks["pptx_slides"] = len(prs.slides)
+            with zipfile.ZipFile(pptx_files[0], "r") as zf:
+                media_imgs = [
+                    n for n in zf.namelist()
+                    if "/media/" in n and n.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".emf", ".wmf"))
+                ]
+            checks["pptx_images"] = len(media_imgs)
+            if checks["pptx_images"] < 2:
+                errors.append(f"PPTX 演示文稿嵌入图表图片不足（当前 {checks['pptx_images']} 张，要求 ≥ 2 张）")
             p_parts: List[str] = []
             for sl in prs.slides:
                 for sh in sl.shapes:
@@ -218,7 +334,13 @@ def verify_directory(out_dir: pathlib.Path, *, require_ai_insights: bool = False
                 errors.append(f"PPTX 演示文稿残留底层术语 MCP：{'；'.join(mcp_leaks)}")
             meta_leaks = _find_visible_skill_meta_leaks(p_joined)
             if meta_leaks:
-                errors.append(f"PPTX 演示文稿残留 Skill 自述/工程元描述：{'；'.join(meta_leaks)}")
+                errors.append(f"PPTX 演示文稿残留内部/宣传术语：{'；'.join(meta_leaks)}")
+            tier_leaks = _find_visible_tier_leaks(p_joined)
+            if tier_leaks:
+                errors.append(f"PPTX 演示文稿残留内部层级标签：{'；'.join(tier_leaks)}")
+            for bad in FORBIDDEN_PHRASES:
+                if bad in p_joined:
+                    errors.append(f"PPTX 演示文稿残留禁用文案：{bad}")
         except Exception as exc:
             errors.append(f"PPTX 校验失败：{exc}")
 

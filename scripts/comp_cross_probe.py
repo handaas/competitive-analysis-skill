@@ -326,7 +326,7 @@ def analyze_competitor_links_and_clashes(profiles: Mapping[str, Mapping[str, Any
         shared_holders = {k for k in shared_holders if "其他" not in ha_map[k]["name"] and len(ha_map[k]["name"]) >= 2}
         if shared_holders:
             h_desc = "、".join(
-                f"{ha_map[k]['name']}(L{ha_map[k].get('level', 1)}/{ha_map[k].get('ratio', '-')} vs L{hb_map[k].get('level', 1)}/{hb_map[k].get('ratio', '-')})"
+                f"{ha_map[k]['name']}(第{ha_map[k].get('level', 1)}层/{ha_map[k].get('ratio', '-')} vs 第{hb_map[k].get('level', 1)}层/{hb_map[k].get('ratio', '-')})"
                 for k in sorted(shared_holders)[:3]
             )
             lk = f"holder|{a}|{b}"

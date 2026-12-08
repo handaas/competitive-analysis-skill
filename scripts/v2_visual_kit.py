@@ -17,7 +17,14 @@ DOMAIN_REF_BASIS = '跨 7 大公开业务域（工商资本、招投标交锋、
 BRIEF_PREFIX = '竞品攻防速报'
 LAYOUT_MODE = 'standard'
 
-DOMAIN_GLOSSARY: List[Tuple[str, str]] = [('1 vs N 横向差距矩阵', '围绕规模、研发、标讯、人才、融资、风控等关键指标对标主企业与竞品，量化领先与短板项。'), ('Battlecard 攻防作战卡', '针对每家竞品提炼“我方优势打击点 / 竞品核心防线 / 差异化突破建议”，便于高管决策与销售实战。'), ('L4 同标交锋与隐性关联', '排查主企业与竞品在同一招投标项目中的正面交锋频次，同时核验双方是否存在隐性共同股东。'), ('自比与重名清洗', '自动剔除竞品列表中的主企业自身及中英文括号变体重复名，防止对标矩阵失真。'), ('16:9 汇报 PPTX 联动', '多竞品模式下自动同步产出高管汇报 PPTX 与横向对比 Excel，与本沙盘数据完全同源。'), ('同口径可比原则', '各主体均按同一时间窗口与公开维度采集，单家未披露项标注为“-”且不补零拉低均值。')]
+DOMAIN_GLOSSARY: List[Tuple[str, str]] = [
+    ('1 vs N 横向差距矩阵', '围绕规模、研发、标讯、人才、融资、风控等关键指标对标主企业与竞品，量化领先与短板项。'),
+    ('结构性质量比率', '在绝对规模之外引入发明专利占比、有效商标率与近一年获证活跃度等推算比率（标“约”），避免专精企业与大型集团仅按总量对比失真。'),
+    ('Battlecard 攻防作战卡', '针对每家竞品提炼定量优势、潜在短板与业务核查重点，便于管理层评估与市场应对。'),
+    ('同标交锋与隐性关联', '排查主企业与竞品在同一招投标项目中的正面交锋频次，同时核验双方是否存在隐性共同股东或高管交叉。'),
+    ('自比与重名清洗', '自动剔除竞品列表中的主企业自身及中英文括号变体重复名，防止对标矩阵失真。'),
+    ('同口径可比原则', '各主体均按同一时间窗口与公开维度采集，单家未披露项标注为“-”且不补零拉低均值。'),
+]
 
 _LEGACY_COPY_REPLACEMENTS: Tuple[Tuple[str, str], ...] = (
     (
@@ -93,6 +100,24 @@ _SKILL_META_PATTERNS = (
     (re.compile(r"(?:可提高|请使用|可通过)\s*--max-pages(?:\s*\d+|\s*参数)?(?:\s*或更高预算)?(?:\s*扩展)?", re.I), "可扩大分页采样范围"),
     (re.compile(r"--max-pages(?:\s*\d+)?", re.I), "分页采样范围"),
     (re.compile(r"（(?:招投标市场关键词检索模式|企业主体全维度分析模式)）"), ""),
+    (re.compile(r"(?<![A-Za-z0-9-])L[1-4]\s*/\s*L[1-4]\s*"), ""),
+    (re.compile(r"(?<![A-Za-z0-9-])L[34]\s*(?=[\u4e00-\u9fa5])"), ""),
+    (re.compile(r"(?<![A-Za-z0-9-])L([1-4])/"), r"第\1层/"),
+    (re.compile(r"(?<![A-Za-z0-9-])L[1-4](?![A-Za-z0-9-])"), ""),
+    (re.compile(r"跨源核验"), "多维交叉核验"),
+    (re.compile(r"跨源穿透"), "多维关联穿透"),
+    (re.compile(r"出版级\s*"), ""),
+    (re.compile(r"旗舰级\s*"), ""),
+    (re.compile(r"驾驶舱"), "看板"),
+    (re.compile(r"核查抓手"), "核查重点"),
+    (re.compile(r"拜访抓手"), "核查切入点"),
+    (re.compile(r"落地抓手"), "落地举措"),
+    (re.compile(r"抓手"), "切入点"),
+    (re.compile(r"强化头部客户心智占位"), "强化头部客户品牌认知与专业信任"),
+    (re.compile(r"客户心智"), "客户认知"),
+    (re.compile(r"心智"), "认知"),
+    (re.compile(r"打法"), "策略"),
+    (re.compile(r"按需模块直隐[^。；\n]*[。；]?"), ""),
 )
 
 
@@ -132,7 +157,7 @@ _HL_PATTERN = re.compile(
     r"人工核实|原件核验|现场验厂|补充核查|签署CP|提前续证|专利FTO|供应商入库|技术标前置对接|联合体投标|备选二供|降本替代|精准破冰|扩样复核|重点跟进|对标突破"
     r")"
     r"|(?P<num>"
-    r"(?:CR\d|P[012](?:/P[012])?|L[1-4](?:\s*[–-]\s*L?[1-4])?|T[1-4]|Q[1-4]|Top\s*\d+)(?:\s*[≈约]\s*\d+(?:\.\d+)?%?)?"
+    r"(?<![A-Za-z0-9-])(?:CR\d|P[012](?:/P[012])?|L[1-4](?:\s*[–-]\s*L?[1-4])?|T[1-4]|Q[1-4]|Top\s*\d+)(?![A-Za-z0-9:])(?:\s*[≈约]\s*\d+(?:\.\d+)?%?)?"
     r"|\d{4}-\d{2}-\d{2}(?:\s*[至–-]\s*\d{4}-\d{2}-\d{2})?"
     r"|\d{4}\s*[–-]\s*\d{4}"
     r"|\d{4}\s*年"
@@ -585,7 +610,7 @@ def _render_top_v2_blocks(payload: Mapping[str, Any]) -> Tuple[str, str]:
         '</div><span class="v2-badge">阅读说明与术语表</span></div>'
         f'<div class="bv-gloss-grid">{gloss_items}</div>'
         '</section>'
-        f'<footer class="v2-print-footer">{_esc(target)} · {_esc(DOMAIN_NAME)}（V2 旗舰出版级打印视图） · 生成日期 {_esc(gen_at)}</footer>'
+        f'<footer class="v2-print-footer">{_esc(target)} · {_esc(DOMAIN_NAME)}（A4 打印视图） · 生成日期 {_esc(gen_at)}</footer>'
     )
     return exec_html + cal_html + issues_html, bottom_html
 
@@ -705,7 +730,7 @@ def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
     lines.extend([
         "",
         "---",
-        f"注：完整交互式筛选看板、矢量图表与可编辑 Office 台账请查看同目录 `.html` 旗舰看板、`.pdf` 与 `.xlsx`/`.docx`/`.pptx` 文件（生成日期：{str(ds.get('generated_at') or '')[:10] or '-'}）。",
+        f"注：完整交互式筛选看板、矢量图表与可编辑 Office 台账请查看同目录 `.html` 交互看板、`.pdf` 与 `.xlsx`/`.docx`/`.pptx` 文件（生成日期：{str(ds.get('generated_at') or '')[:10] or '-'}）。",
     ])
     return "\n".join(lines).rstrip() + "\n"
 

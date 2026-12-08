@@ -105,7 +105,7 @@ def _pagination_gate(report: Mapping[str, Any]) -> Dict[str, Any]:
 
 def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = False, is_l4: bool = False) -> Tuple[str, float]:
     if is_l4:
-        return "高置信(跨源核验)", 1.0
+        return "高置信(多维交叉核验)", 1.0
     if is_stats:
         return "高置信(全量统计)", 0.95
     trunc = gate.get("truncated") or []
@@ -113,7 +113,7 @@ def _detail_conf(sample_n: int, gate: Mapping[str, Any], *, is_stats: bool = Fal
         return f"中置信(样本{sample_n}条)", 0.85
     if trunc and sample_n > 0:
         lbl, f, t = trunc[0]
-        return f"样本观察({f}/{t}条，建议--max-pages 5)", 0.68
+        return f"样本观察({f}/{t}条，建议扩大分页采样范围)", 0.68
     if sample_n > 0:
         return f"样本观察(样本{sample_n}条)", 0.72
     return "线索观察(待补采)", 0.60
@@ -216,7 +216,7 @@ def _apply_conclusions(
             extra_bits.append(consolidated_limit_note)
         if gate["small_truncated"]:
             lbl, f, t = gate["truncated"][0]
-            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计请使用 --max-pages 5 或更高预算。"
+            gate_txt = f"采样边界提示：{lbl}当前仅采集 {f}/{t} 条，明细级规律标注为「样本观察」，如需全量统计建议扩大分页采样范围。"
             if "采样边界提示" not in str(caliber.get("limit") or ""):
                 extra_bits.append(gate_txt)
         if extra_bits:
@@ -245,7 +245,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         cl_cnt = len(f.get("bidding_clashes") or [])
         new_abs = (
             f"本报告完成「{primary}」与 {len(peers)} 家对标竞品（{'、'.join(peers)}）的 1 vs {len(peers)} 七维横向对标与攻防分析。"
-            f"横向矩阵识别主企领先项 {s_cnt} 项、相对短板项 {g_cnt} 项；L4 跨源穿透核查 {f.get('probed_entities', len(entities))} 家主体，"
+            f"横向矩阵识别主企领先项 {s_cnt} 项、相对短板项 {g_cnt} 项；多维关联穿透核查 {f.get('probed_entities', len(entities))} 家主体，"
             f"检出隐性股权/高管关联 {hl_cnt} 项、同甲方招投标交锋 {cl_cnt} 项（所有对比严格限定于本次样本池内部，不构成全行业排名）。"
         )
         report["abstract"] = new_abs
@@ -256,7 +256,7 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     if gaps:
         conf, cs = _detail_conf(len(entities), gate, is_stats=True)
         out.append(_mk(
-            "高关注" if len(gaps) >= 3 else "中关注", conf, cs, "L3横向对标短板差距",
+            "高关注" if len(gaps) >= 3 else "中关注", conf, cs, "横向对标短板差距",
             f"相比对标竞品存在 {len(gaps)} 项量化短板，核心差距：{'；'.join(gaps[:3])}",
             f"对标样本池：{primary} vs {'、'.join(peers) or '同业基准'}（严格同口径对比，缺失标'-'不补0）",
             "针对短板维度制定差异化补齐或绕道竞争策略，并在销售攻防 Battlecard 中预设话术防线",
@@ -267,48 +267,51 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
     if strengths:
         conf, cs = _detail_conf(len(entities), gate, is_stats=True)
         out.append(_mk(
-            "核心发现", conf, cs, "L3横向对标相对优势",
+            "核心发现", conf, cs, "横向对标相对优势",
             f"在样本池中具备 {len(strengths)} 项显著领先指标：{'；'.join(strengths[:3])}",
-            f"来自 7 维公开统计横向对标矩阵（{len(entities)} 家主体）",
-            "将领先维度转化为高管汇报与标书差异化卖点，强化头部客户心智占位",
+            f"来自 7 维公开统计与结构性质量比率横向对标矩阵（{len(entities)} 家主体）",
+            "将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任",
         ))
 
-    # 3. L4 hidden links & bidding clashes
+    # 3. Hidden links & bidding clashes
     hlinks = list(f.get("hidden_links") or [])
     clashes = list(f.get("bidding_clashes") or [])
     if hlinks or clashes:
         conf, cs = _detail_conf(len(entities), gate, is_l4=True)
         out.append(_mk(
-            "高关注", conf, cs, "L4竞品隐性关联与同甲方交锋",
+            "高关注", conf, cs, "竞品隐性关联与同甲方交锋",
             f"穿透检出表面竞品隐性股权/高管关联 {len(hlinks)} 项、同甲方正面交锋 {len(clashes)} 项",
             f"已交叉核查工商与招投标数据 {f.get('probed_entities', 0)} 家主体",
-            "重点核查同甲方历史中标价格与代理格局，识别疑似马甲竞品并调整投标报价策略",
+            "重点核查同甲方历史中标价格与代理格局，识别疑似关联主体并调整投标报价策略",
         ))
     elif f.get("deep_probe_enabled") and mode == "multi_benchmark":
         conf, cs = _detail_conf(len(entities), gate, is_l4=True)
         out.append(_mk(
-            "提示参考", conf, cs, "L4竞品独立性与正面交锋核查",
+            "提示参考", conf, cs, "竞品独立性与正面交锋核查",
             f"跨工商/招投标穿透 {f.get('probed_entities', len(entities))} 家主体，当前页样本内未见隐性股权/高管关联或同甲方直接交锋",
             f"对标主体：{'、'.join(entities)}",
-            "若需深度追踪双方在核心政企甲方的历史交锋胜率，建议扩大标讯分页至 --max-pages 5",
+            "若需深度追踪双方在核心政企甲方的历史交锋胜率，建议扩大分页采样范围",
         ))
 
-    # 4. Expansion cadence comparison
+    # 4. Structural quality ratios & expansion cadence comparison
     cadence = list(f.get("expansion_cadence") or [])
     if cadence:
         conf, cs = _detail_conf(len(cadence), gate, is_stats=True)
-        summary_cad = "；".join(f"{c.get('entity')}(发明占比{c.get('inv_quality_ratio', '-')}/标讯{c.get('bidding_total', '-')})" for c in cadence[:3])
+        summary_cad = "；".join(
+            f"{c.get('entity')}(发明占比{c.get('inv_quality_ratio', '-')}/有效商标率{c.get('tm_valid_ratio', '-')}/近一年获证率{c.get('cert_active_ratio', '-')})"
+            for c in cadence[:3]
+        )
         out.append(_mk(
-            "核心发现", conf, cs, "L3研发含金量与市场动能对照",
-            f"各主体创新与市场节奏对照：{summary_cad}",
-            f"综合发明专利结构、近期获证、融资轮次与标讯体量交叉比对",
+            "核心发现", conf, cs, "研发含金量与结构性质量对照",
+            f"各主体结构性质量比率对照：{summary_cad}",
+            "综合发明专利占比、有效商标率、近一年获证活跃度与标讯体量交叉比对（消除纯规模偏差）",
             "结合 PPTX 汇报与交互雷达沙盘动态跟踪竞品研发与招采扩张拐点",
         ))
     return out
 
 
 def synthesize_comp_conclusions(report: Dict[str, Any]) -> Dict[str, Any]:
-    """Synthesize top ranked, numbered, confidence-tagged, actionable conclusions from L3+L4 forensics."""
+    """Synthesize top ranked, numbered, confidence-tagged, actionable conclusions from multi-dim forensics."""
     if not isinstance(report, dict) or _is_blocked_or_empty(report):
         return report
     findings = _extract_findings(report)

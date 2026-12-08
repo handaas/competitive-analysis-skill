@@ -7,13 +7,22 @@ import json
 import pathlib
 from typing import Any, Dict, List, Mapping
 
-from competitor_benchmark import build_competitor_benchmark_model
+from competitor_benchmark import build_competitor_benchmark_model, enrich_benchmark_structural_ratios
 from comp_forensics import build_comp_forensics
 from static_charts import embed_static_charts
 
 
 def _esc(val: Any) -> str:
     return html.escape(str(val if val is not None else "-"), quote=True)
+
+
+def _short_label(name: Any, limit: int = 9) -> str:
+    s = str(name or "-").strip()
+    for suf in ("股份有限公司", "有限责任公司", "有限公司"):
+        if s.endswith(suf) and len(s) > len(suf) + 2:
+            s = s[: -len(suf)]
+            break
+    return s if len(s) <= limit else s[: limit - 1] + "…"
 
 
 def _chart_block(title: str, chart_type: str, spec: Dict[str, Any]) -> str:
@@ -42,16 +51,61 @@ def _chart_specs(model: Mapping[str, Any]) -> List[tuple[str, str, Dict[str, Any
                 "series": [{"name": s["name"], "value": s["value"]} for s in radar["series"]],
             },
         ))
-        specs.append((
-            "核验专利总量横向对比（件）",
-            "bar",
-            {
-                "type": "bar",
-                "orient": "v",
-                "names": [str(e["name"])[:12] for e in entities],
-                "values": [float(e.get("patent_total") or 0) for e in entities],
-            },
-        ))
+        if any(e.get("patent_total") is not None for e in entities):
+            specs.append((
+                "核验专利总量横向对比（件）",
+                "bar",
+                {
+                    "type": "bar",
+                    "orient": "v",
+                    "names": [_short_label(e["name"], 10) for e in entities],
+                    "values": [float(e.get("patent_total") or 0) for e in entities],
+                },
+            ))
+        inv_pairs = [
+            (_short_label(e["name"], 9), float(e["inv_patent_ratio_num"]))
+            for e in entities
+            if isinstance(e.get("inv_patent_ratio_num"), (int, float))
+        ]
+        if inv_pairs:
+            specs.append((
+                "结构性质量比率：发明专利占比对比（约%）",
+                "bar",
+                {
+                    "type": "bar",
+                    "orient": "h",
+                    "names": [p[0] for p in inv_pairs][::-1],
+                    "values": [p[1] for p in inv_pairs][::-1],
+                },
+            ))
+        else:
+            tm_pairs = [
+                (_short_label(e["name"], 9), float(e["tm_valid_ratio_num"]))
+                for e in entities
+                if isinstance(e.get("tm_valid_ratio_num"), (int, float))
+            ]
+            if tm_pairs:
+                specs.append((
+                    "结构性质量比率：有效商标率对比（约%）",
+                    "bar",
+                    {
+                        "type": "bar",
+                        "orient": "h",
+                        "names": [p[0] for p in tm_pairs][::-1],
+                        "values": [p[1] for p in tm_pairs][::-1],
+                    },
+                ))
+        if any(e.get("bidding_total") is not None for e in entities):
+            specs.append((
+                "市场招投标活跃度横向对比（条）",
+                "bar",
+                {
+                    "type": "bar",
+                    "orient": "v",
+                    "names": [_short_label(e["name"], 10) for e in entities],
+                    "values": [float(e.get("bidding_total") or 0) for e in entities],
+                },
+            ))
     elif entities:
         e0 = entities[0]
         names = ["专利总数", "有效商标", "资质证书", "招投标总量", "舆情总量"]
@@ -71,6 +125,26 @@ def _chart_specs(model: Mapping[str, Any]) -> List[tuple[str, str, Dict[str, Any
                     "values": [p[1] for p in pairs][::-1],
                 },
             ))
+        ratio_pairs = [
+            (lbl, float(e0[k]))
+            for lbl, k in (
+                ("发明专利占比(约%)", "inv_patent_ratio_num"),
+                ("有效商标率(约%)", "tm_valid_ratio_num"),
+                ("近一年获证活跃度(约%)", "cert_active_ratio_num"),
+            )
+            if isinstance(e0.get(k), (int, float))
+        ]
+        if ratio_pairs:
+            specs.append((
+                f"{e0['name']} · 结构性质量比率（约%）",
+                "bar",
+                {
+                    "type": "bar",
+                    "orient": "h",
+                    "names": [p[0] for p in ratio_pairs][::-1],
+                    "values": [p[1] for p in ratio_pairs][::-1],
+                },
+            ))
         pos, neu, neg = e0.get("news_positive"), e0.get("news_neutral"), e0.get("news_negative")
         s_items = [
             {"name": k, "value": int(v)}
@@ -79,7 +153,7 @@ def _chart_specs(model: Mapping[str, Any]) -> List[tuple[str, str, Dict[str, Any
         ]
         if s_items and any(x["value"] > 0 for x in s_items):
             specs.append((
-                "舆情情感分布 fact-view（负面不抵消）",
+                "舆情情感分布统计（负面不抵消）",
                 "pie",
                 {"type": "pie", "donut": True, "data": s_items},
             ))
@@ -93,6 +167,7 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
     en = ds.get("enabled_modules") or {}
     dry_run = bool(ds.get("dry_run"))
     model = core.get("competitor_benchmark") or build_competitor_benchmark_model(payload, dry_run=dry_run)
+    model = enrich_benchmark_structural_ratios(dict(model))
     forensics = core.get("comp_forensics")
     deep_on = bool(
         forensics.get("deep_probe_enabled")
@@ -101,6 +176,18 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
     )
     if not isinstance(forensics, Mapping):
         forensics = build_comp_forensics(model, dry_run=dry_run, deep_probe_enabled=deep_on)
+    elif not any(g.get("metric") == "发明专利占比" for g in (forensics.get("gap_matrix") or [])):
+        forensics = build_comp_forensics(
+            model,
+            probe_result={
+                "probed_entities": forensics.get("probed_entities", 0),
+                "hidden_links": forensics.get("hidden_links", []),
+                "bidding_clashes": forensics.get("bidding_clashes", []),
+                "errors": forensics.get("probe_errors", []),
+            },
+            dry_run=dry_run,
+            deep_probe_enabled=deep_on,
+        )
     hygiene_text = str((ds.get("data_hygiene") or {}).get("summary_text") or "")
     mode = model.get("mode", "single_baseline")
     entities: List[Dict[str, Any]] = list(model.get("entities") or [])
@@ -115,13 +202,13 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
             categories_opt.append(r["category"])
 
     chart_blocks = [_chart_block(t, k, s) for t, k, s in _chart_specs(model)]
-    if not chart_blocks:
+    if len(chart_blocks) < 2:
         qr = (payload.get("data_source") or {}).get("quality_report") or {}
         cov = int(qr.get("coverage_pct") or 0)
         pop, tot = qr.get("populated_sections", 0), qr.get("total_sections", 0)
         chart_blocks.append(
             _chart_block(
-                "竞品横向证据覆盖度（不替代主观测评）",
+                "竞品横向证据覆盖度（不替代主观定级）",
                 "gauge",
                 {"type": "gauge", "value": cov, "max": 100, "level": f"覆盖 {cov}%（{pop}/{tot} 节）"},
             )
@@ -136,12 +223,12 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
             f'<div class="bc-row"><b>较主企较高指标：</b>{_esc(b["higher_count_facts"])}</div>'
             f'<div class="bc-row"><b>主企较高指标：</b>{_esc(b["primary_higher_facts"])}</div>'
             f'<div class="bc-row"><b>风险与缺口：</b>{_esc(b["risk_and_gaps"])}</div>'
-            f'<div class="bc-row"><b>核查抓手：</b>{_esc(b["field_focus"])}</div>'
+            f'<div class="bc-row"><b>核查重点：</b>{_esc(b["field_focus"])}</div>'
             '</div>'
             for b in battlecards
         )
     else:
-        bc_html = '<div class="empty-tip">单企业基线模式不生成竞品 Battlecard；使用 <code>--competitors</code> 添加竞品即可展开逐家攻防卡片。</div>'
+        bc_html = '<div class="empty-tip">单企业基线模式不生成竞品 Battlecard；补充对标竞品名单后即可展开逐家攻防卡片。</div>'
 
     entity_checkboxes = "".join(
         f'<label class="fcheck"><input type="checkbox" class="ent-toggle" value="{_esc(en)}" checked> {_esc(en)}</label>'
@@ -173,14 +260,29 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
         f'<td>{_esc(g["peer_extreme"])}</td><td>{_esc(g["position"])}</td></tr>'
         for g in (forensics.get("gap_matrix") or [])
     )
+    cad_trs = "".join(
+        f'<tr><td><strong>{_esc(c.get("entity"))}</strong></td>'
+        f'<td><span class="badge">{_esc(c.get("role"))}</span></td>'
+        f'<td>{_esc(c.get("inv_quality_ratio"))}</td>'
+        f'<td>{_esc(c.get("tm_valid_ratio"))}</td>'
+        f'<td>{_esc(c.get("cert_active_ratio"))}</td>'
+        f'<td>{_esc(c.get("cert_recent_year"))}</td>'
+        f'<td>{_esc(c.get("bidding_total"))}</td></tr>'
+        for c in (forensics.get("expansion_cadence") or [])
+    )
+    cad_section = (
+        '<div style="font-size:12px;font-weight:700;margin:14px 0 6px;">结构性质量比率与扩张动能对照（标“约”为基于原始数量推算，避免唯体量偏差）</div>'
+        '<table><thead><tr><th>企业名称</th><th>角色</th><th>发明专利占比</th><th>有效商标率</th><th>近一年获证活跃度</th><th>近一年获证数</th><th>招投标总量</th></tr></thead>'
+        f'<tbody>{cad_trs}</tbody></table>'
+    ) if cad_trs else ""
     l3_html = (
         '<section class="table-card">'
-        '<div class="panel-title">L3 客观多维差距矩阵与扩张节奏观察（缺失原样标“-”不补0）</div>'
+        '<div class="panel-title">客观多维差距矩阵与结构性质量观察（缺失原样标“-”不补0）</div>'
         '<table><thead><tr><th>分析维度</th><th>指标</th><th>研究主企</th><th>对标均值</th><th>样本极值</th><th>客观定位</th></tr></thead>'
-        f'<tbody>{gap_trs}</tbody></table></section>'
+        f'<tbody>{gap_trs}</tbody></table>{cad_section}</section>'
     ) if gap_trs else ""
 
-    # L4 Cross-MCP Hidden Links & Bidding Clashes — STRICTLY omitted when deep_on=False
+    # Deep Cross-Domain Hidden Links & Bidding Clashes — STRICTLY omitted when deep_on=False
     l4_html = ""
     if deep_on:
         hlinks = list(forensics.get("hidden_links") or [])
@@ -200,8 +302,8 @@ def render_sandbox_html(payload: Mapping[str, Any]) -> str:
         ) or f'<tr><td colspan="4" style="color:var(--muted);">{"已核验 " + str(probed_n) + " 家主体招投标记录，当前页暂未检出同买家正面交锋。" if probed_n >= 2 else "需至少 2 家对比主体方可执行同买家交锋比对。"}</td></tr>'
         l4_html = (
             '<section class="table-card">'
-            f'<div class="panel-title">L4 工商与招投标深度穿透（隐蔽关联方 {len(hlinks)} 组 ｜ 同买家招采交锋 {len(clashes)} 处）</div>'
-            '<div style="font-size:12px;font-weight:700;margin:6px 0;">一、表面竞品实为关联方核验（四级股权 + 高管交叉）</div>'
+            f'<div class="panel-title">工商股权与招投标深度穿透（隐蔽关联方 {len(hlinks)} 组 ｜ 同买家招采交锋 {len(clashes)} 处）</div>'
+            '<div style="font-size:12px;font-weight:700;margin:6px 0;">一、表面竞品实为关联方核验（多层股权 + 高管交叉）</div>'
             f'<table><thead><tr><th>主体配对</th><th>关联类型</th><th>警戒等级</th><th>核验证据</th></tr></thead><tbody>{hl_trs}</tbody></table>'
             '<div style="font-size:12px;font-weight:700;margin:12px 0 6px;">二、招投标同买家正面交锋明细</div>'
             f'<table><thead><tr><th>共同采购买家</th><th>交锋主体数</th><th>参标/中标分布</th><th>代表项目样本</th></tr></thead><tbody>{cl_trs}</tbody></table>'

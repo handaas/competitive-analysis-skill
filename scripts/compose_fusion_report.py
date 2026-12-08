@@ -44,7 +44,7 @@ def html_to_pdf(h, p): return None
 from common import json_dumps, print_json
 def prepare_draft(payload): return payload
 
-from competitor_benchmark import build_competitor_benchmark_model
+from competitor_benchmark import build_competitor_benchmark_model, enrich_benchmark_structural_ratios
 from comp_forensics import build_comp_forensics
 from deliver_matrix_workbook import build_benchmark_workbook
 from deliver_deck import build_benchmark_deck
@@ -59,7 +59,7 @@ def _safe_filename(name: str) -> str:
 
 
 def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
-    """Produce 5-Sheet Matrix Excel, 9-slide 16:9 PPTX deck & offline Radar Sandbox HTML."""
+    """Produce 5-Sheet Matrix Excel, 10-slide 16:9 PPTX deck & offline Radar Sandbox HTML."""
     out_dir.mkdir(parents=True, exist_ok=True)
     subject = payload.get("subject") or {}
     ds = payload.get("data_source") or {}
@@ -70,20 +70,40 @@ def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> Lis
         core["competitor_benchmark"] = build_competitor_benchmark_model(
             payload, dry_run=bool(ds.get("dry_run"))
         )
+    core["competitor_benchmark"] = enrich_benchmark_structural_ratios(dict(core["competitor_benchmark"]))
     if "comp_forensics" not in core:
         core["comp_forensics"] = build_comp_forensics(
             core["competitor_benchmark"], dry_run=bool(ds.get("dry_run")), deep_probe_enabled=deep_on
         )
+    elif isinstance(core["comp_forensics"], dict) and not any(
+        g.get("metric") == "发明专利占比" for g in (core["comp_forensics"].get("gap_matrix") or [])
+    ):
+        existing_f = core["comp_forensics"]
+        refreshed = build_comp_forensics(
+            core["competitor_benchmark"],
+            probe_result={
+                "probed_entities": existing_f.get("probed_entities", 0),
+                "hidden_links": existing_f.get("hidden_links", []),
+                "bidding_clashes": existing_f.get("bidding_clashes", []),
+                "errors": existing_f.get("probe_errors", []),
+            },
+            dry_run=bool(ds.get("dry_run")),
+            deep_probe_enabled=deep_on,
+        )
+        if "synthesized_conclusions" in existing_f:
+            refreshed["synthesized_conclusions"] = existing_f["synthesized_conclusions"]
+        core["comp_forensics"] = refreshed
     safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
     xlsx_path = out_dir / f"竞品多维横向对标矩阵_{safe_name}.xlsx"
     pptx_path = out_dir / f"竞品多维业态攻防汇报_{safe_name}.pptx"
     html_path = out_dir / f"竞品雷达对比沙盘_{safe_name}.html"
+    sandbox_html = render_sandbox_html(payload)
+    html_path.write_text(sandbox_html, encoding="utf-8")
     build_benchmark_workbook(payload, xlsx_path)
-    build_benchmark_deck(payload, pptx_path)
-    html_path.write_text(render_sandbox_html(payload), encoding="utf-8")
+    build_benchmark_deck(payload, pptx_path, html_text=sandbox_html)
     deliverables = [
         {"kind": "xlsx", "title": "竞品多维横向对标矩阵", "path": str(xlsx_path)},
-        {"kind": "pptx", "title": "竞品多维业态攻防汇报（9页PPTX）", "path": str(pptx_path)},
+        {"kind": "pptx", "title": "竞品多维业态攻防汇报（10页PPTX）", "path": str(pptx_path)},
         {"kind": "sandbox_html", "title": "竞品雷达对比沙盘（离线交互HTML）", "path": str(html_path)},
     ]
     payload["deliverables"] = deliverables
