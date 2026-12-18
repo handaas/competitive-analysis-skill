@@ -12,24 +12,24 @@ import re
 import tempfile
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
-DOMAIN_NAME = '1 vs N 竞品业态对标与攻防分析'
-DOMAIN_REF_BASIS = '跨 7 大公开业务域（工商资本、招投标交锋、专利技术、招聘人才、融资经营、风控红线、渠道/电商）对主企业与 N 家指定竞品执行同口径横向拉齐对比。'
-BRIEF_PREFIX = '竞品攻防速报'
+DOMAIN_NAME = '竞争对手比较分析'
+DOMAIN_REF_BASIS = '按同一口径比较企业的九类公开资料，包括工商与股权、榜单及融资、专利、45类商标、资质、招投标、招聘、司法与行政风险及舆情。'
+BRIEF_PREFIX = '竞争对手比较摘要'
 LAYOUT_MODE = 'standard'
 
 DOMAIN_GLOSSARY: List[Tuple[str, str]] = [
-    ('1 vs N 横向差距矩阵', '围绕规模、研发、标讯、人才、融资、风控等关键指标对标主企业与竞品，量化领先与短板项。'),
-    ('结构性质量比率', '在绝对规模之外引入发明专利占比、有效商标率与近一年获证活跃度等推算比率（标“约”），避免专精企业与大型集团仅按总量对比失真。'),
-    ('Battlecard 攻防作战卡', '针对每家竞品提炼定量优势、潜在短板与业务核查重点，便于管理层评估与市场应对。'),
-    ('同标交锋与隐性关联', '排查主企业与竞品在同一招投标项目中的正面交锋频次，同时核验双方是否存在隐性共同股东或高管交叉。'),
-    ('自比与重名清洗', '自动剔除竞品列表中的主企业自身及中英文括号变体重复名，防止对标矩阵失真。'),
-    ('同口径可比原则', '各主体均按同一时间窗口与公开维度采集，单家未披露项标注为“-”且不补零拉低均值。'),
+    ('近期风险与历史记录', '当前存续及近12个月新增的司法或行政风险与12个月前或已移出记录分别列示。'),
+    ('共同采购单位', '从招投标记录中排除招标代理机构和项目管理公司，统计两家或以上企业共同参与的采购单位。'),
+    ('比例指标', '同时列出总量、发明授权占比、发明专利合计占比（授权与申请）、有效商标率和近一年获证占比，推算值标明「约」。'),
+    ('商标类别', '按国际商标分类的45类统计已注册或申请的类别。'),
+    ('各企业的优势与差距', '列出各企业较高或较低的指标，并对照招聘、司法和舆情记录。'),
+    ('对比口径', '重复企业只计一次，目标企业不重复列入对比名单；未披露的指标标为「-」。'),
 ]
 
 _LEGACY_COPY_REPLACEMENTS: Tuple[Tuple[str, str], ...] = (
     (
         "明细含未完整采集的来源，数量与范围详见查询口径；不能据此推断总体。",
-        "明细部分展示按分页范围获取的近期核心样本，具体覆盖条数与统计口径详见「口径与边界」。",
+        "明细选自本次查阅的记录，具体条数和统计范围见“口径与边界”。",
     ),
     ("；不能据此推断总体。", "。"),
     ("不能据此推断总体。", ""),
@@ -95,10 +95,11 @@ _SKILL_META_PATTERNS = (
     (re.compile(r"本\s*Skill\s*绝不", re.I), "本报告不"),
     (re.compile(r"，?如需可联动专项\s*Skill", re.I), "，可按需开展专项核查"),
     (re.compile(r"[，,]?\s*建议\s*--max-pages\s*\d+\s*扩样", re.I), "，建议扩大样本覆盖范围"),
-    (re.compile(r"[，,]?\s*建议(?:扩大[^\n，。；]{0,10}至)?\s*--max-pages\s*\d+", re.I), "，建议扩大分页采样范围"),
+    (re.compile(r"[，,]?\s*建议(?:扩大[^\n，。；]{0,10}至)?\s*--max-pages\s*\d+", re.I), "，建议按需补充核验"),
     (re.compile(r"[（(]--max-pages\s*\d+[）)]", re.I), ""),
-    (re.compile(r"(?:可提高|请使用|可通过)\s*--max-pages(?:\s*\d+|\s*参数)?(?:\s*或更高预算)?(?:\s*扩展)?", re.I), "可扩大分页采样范围"),
+    (re.compile(r"(?:可提高|请使用|可通过)\s*--max-pages(?:\s*\d+|\s*参数)?(?:\s*或更高预算)?(?:\s*扩展)?", re.I), "可按需补充核验"),
     (re.compile(r"--max-pages(?:\s*\d+)?", re.I), "分页采样范围"),
+    (re.compile(r"--auto-peers(?:\s*\d+)?", re.I), "同赛道竞品自动发现"),
     (re.compile(r"（(?:招投标市场关键词检索模式|企业主体全维度分析模式)）"), ""),
     (re.compile(r"(?<![A-Za-z0-9-])L[1-4]\s*/\s*L[1-4]\s*"), ""),
     (re.compile(r"(?<![A-Za-z0-9-])L[34]\s*(?=[\u4e00-\u9fa5])"), ""),
@@ -182,7 +183,8 @@ def highlight_conclusion_markdown(val: Any) -> str:
     raw = sanitize_scope_copy(val)
     if not raw or raw == "-":
         return raw
-    return _HL_PATTERN.sub(lambda m: f"**{m.group(0)}**", raw)
+    highlighted = _HL_PATTERN.sub(lambda m: f"**{m.group(0)}**", raw)
+    return highlighted.replace("****", "")
 
 
 def _extract_exec_cards(payload: Mapping[str, Any]) -> List[Dict[str, str]]:
@@ -252,7 +254,7 @@ def _extract_exec_cards(payload: Mapping[str, Any]) -> List[Dict[str, str]]:
         if i_idx in used_insight_idx:
             continue
         feat = re.sub(r"^\[[^\]]+\]\s*", "", sanitize_scope_copy(ins.get("feature") or "").strip())
-        ev = sanitize_scope_copy(ins.get("evidence") or "").strip()
+        ev = sanitize_scope_copy(ins.get("evidence") or "").strip().rstrip("。；")
         interp = sanitize_scope_copy(ins.get("interpretation") or "").strip()
         body = f"{ev}；{interp}" if (ev and interp and ev not in interp) else (interp or ev)
         if not body:
@@ -279,7 +281,7 @@ def _extract_exec_cards(payload: Mapping[str, Any]) -> List[Dict[str, str]]:
         ano_c = hyg.get("anomaly_count") or len(hyg.get("anomalies") or [])
         h_body = str(hyg.get("summary_text") or "").strip()
         if not h_body:
-            h_body = f"本次共核查原始记录 {raw_c} 条，清洗可用 {cln_c} 条，去重 {ded_c} 条，标记异常/风险字段 {ano_c} 处，已按统一口径完成数据预处理。"
+            h_body = f"原始记录 {raw_c} 条，其中重复记录 {ded_c} 条。整理后可用 {cln_c} 条，另有 {ano_c} 处需核实。"
         cards.append({"tone": "accent", "tag": "数据核查结论", "title": "数据清洁度与异常处置", "body": h_body})
 
     return cards[:4]
@@ -315,17 +317,17 @@ def _extract_caliber(payload: Mapping[str, Any]) -> Dict[str, Any]:
         ref = DOMAIN_REF_BASIS
 
     attn_points = [
-        "公开性边界：本交付物基于公开可查的权威登记、公示与统计平台数据形成，未公开的线下协议、内部台账及涉密记录不在覆盖范围内，公开渠道亦存在一定更新时滞。",
-        "统计口径分层：全量历史统计/聚合维度与本次分页抽样明细分层呈现，阅读时请按「全量趋势看总体、近期样本看特征」对照使用；如需扩展明细深度，可按需扩大分页采样范围。",
-        "数值与空值口径：比例、金额与持股数值均保留接口原始精度；“-”代表公开渠道未披露该字段，“0”代表经核查确认的真实零值。",
-        "适用场景：报告结论与关联线索服务于商业研判、尽调初筛与合规排查，涉及重大授信、签约或合规事项请结合原件凭证与现场核查进一步确认。",
+        "资料范围：报告采用公开登记、公告和统计资料。未公开的协议及内部台账不在本次查阅范围内，部分公示可能晚于实际变更。",
+        "统计范围：汇总数字按来源公布的范围列示。明细只反映本次查阅的记录，条数可能少于汇总数。",
+        "数字说明：比例和金额保留原披露精度。“-”表示缺少该项数据，“0”表示已知数值为零。",
+        "使用建议：签约或授信前，请核对相关凭证原件及最新变更情况。",
     ]
     return {
         "target": target,
         "data_scope": scope,
         "reference_basis": ref,
         "attention_points": attn_points,
-        "attention_text": " ".join(f"{i}. {pt}" for i, pt in enumerate(attn_points, start=1)),
+        "attention_text": "\n".join(f"{i}. {pt}" for i, pt in enumerate(attn_points, start=1)),
     }
 
 
@@ -556,6 +558,10 @@ def _render_top_v2_blocks(payload: Mapping[str, Any]) -> Tuple[str, str]:
         f'<div class="bv-attn-item"><span class="bv-attn-num">{i:02d}</span><span>{highlight_conclusion_html(pt)}</span></div>'
         for i, pt in enumerate(cal["attention_points"], start=1)
     )
+    attn_block_html = (
+        f'<div class="bv-cal-attn"><div class="bv-cal-k">需要注意的点</div><div class="bv-attn-grid">{attn_cards}</div></div>'
+        if attn_cards else ''
+    )
     cal_html = (
         '<section class="v2-sec" id="v2-caliber">'
         '<div class="bv-sec-head"><div>'
@@ -567,7 +573,7 @@ def _render_top_v2_blocks(payload: Mapping[str, Any]) -> Tuple[str, str]:
         f'<div class="bv-cal-box"><div class="bv-cal-k">数据范围</div><div class="bv-cal-v">{highlight_conclusion_html(cal["data_scope"])}</div></div>'
         f'<div class="bv-cal-box ref"><div class="bv-cal-k">参考依据</div><div class="bv-cal-v">{highlight_conclusion_html(cal["reference_basis"])}</div></div>'
         '</div>'
-        f'<div class="bv-cal-attn"><div class="bv-cal-k">需要注意的点</div><div class="bv-attn-grid">{attn_cards}</div></div>'
+        f'{attn_block_html}'
         '</div></section>'
     )
 
@@ -615,6 +621,124 @@ def _render_top_v2_blocks(payload: Mapping[str, Any]) -> Tuple[str, str]:
     return exec_html + cal_html + issues_html, bottom_html
 
 
+
+def _extract_or_compute_risk_dual(payload: Mapping[str, Any]) -> Dict[str, Any]:
+    """Read precomputed payload['risk_dual_track'] or auto-derive Current vs Historical risk split from core_analysis."""
+    existing = payload.get("risk_dual_track")
+    if isinstance(existing, Mapping) and (existing.get("current_items") or existing.get("historical_items")):
+        return dict(existing)
+    try:
+        import risk_time_split as _rts
+    except Exception:
+        try:
+            from scripts import risk_time_split as _rts  # type: ignore
+        except Exception:
+            return {}
+    ca = payload.get("core_analysis") if isinstance(payload.get("core_analysis"), Mapping) else {}
+    raw_src = payload.get("raw_risk") if isinstance(payload.get("raw_risk"), Mapping) else {}
+    def _pick(*keys: str) -> Any:
+        for src in (raw_src, ca, payload):
+            if not isinstance(src, Mapping):
+                continue
+            for k in keys:
+                v = src.get(k)
+                if v:
+                    return v
+        return None
+    dual = _rts.analyze_risk_bundle_dual(
+        litigation_profile=_pick("litigation_risk_profile", "litigation", "risk_litigation", "司法涉诉概况", "litigation_raw"),
+        penalties=_pick("penalties", "risk_penalties", "punishments", "行政处罚", "penalties_raw"),
+        anomalies=_pick("business_anomalies", "anomalies", "risk_anomalies", "经营异常", "anomalies_raw"),
+        serious_violations=_pick("serious_violations", "risk_serious_violations", "严重违法"),
+        consumption_restrictions=_pick("consumption_restrictions", "risk_restrictions", "限制高消费"),
+        tax_arrears=_pick("tax_arrears", "risk_tax_arrears", "欠税公告"),
+        court_hearings=_pick("court_hearings", "risk_hearings", "开庭公告"),
+        court_announcements=_pick("court_announcements", "法院公告"),
+        bankruptcy=_pick("bankruptcy", "破产重整"),
+        chattel_mortgage=_pick("chattel_mortgage", "risk_mortgage", "动产抵押"),
+        ip_pledge=_pick("ip_pledge", "intellectual_property_pledge", "知识产权质押"),
+    )
+    if dual.get("current_items") or dual.get("historical_items"):
+        return dual
+    return {}
+
+
+def _render_risk_dual_section_html(payload: Mapping[str, Any]) -> str:
+    dual = _extract_or_compute_risk_dual(payload)
+    ca = payload.get("core_analysis") if isinstance(payload.get("core_analysis"), Mapping) else {}
+    forensics = ca.get("comp_forensics") if isinstance(ca.get("comp_forensics"), Mapping) else {}
+    rdm = [r for r in (forensics.get("risk_dual_matrix") or []) if isinstance(r, Mapping) and str(r.get("verdict") or "-") != "-"]
+    if not dual and not rdm:
+        return ""
+    try:
+        import risk_time_split as _rts
+    except Exception:
+        try:
+            from scripts import risk_time_split as _rts  # type: ignore
+        except Exception:
+            _rts = None
+
+    blocks: List[str] = []
+    # Multi-competitor side-by-side dual-track comparison table (when >= 2 entities)
+    if len(rdm) >= 2:
+        rows_html: List[str] = []
+        for r in rdm:
+            verdict = str(r.get("verdict") or "-")
+            if "高风险" in verdict:
+                badge_style = "background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;"
+            elif "中度" in verdict:
+                badge_style = "background:#fef3c7;color:#92400e;border:1px solid #fde68a;"
+            else:
+                badge_style = "background:#dcfce7;color:#166534;border:1px solid #bbf7d0;"
+            cur_c = r.get("current_count") if r.get("current_count") is not None else "-"
+            hist_c = r.get("historical_count") if r.get("historical_count") is not None else "-"
+            neg_n = r.get("news_negative") if r.get("news_negative") is not None else "-"
+            rows_html.append(
+                "<tr>"
+                f"<td><strong>{_esc(r.get('entity'))}</strong><div style='font-size:11px;color:var(--muted,#64748b);'>{_esc(r.get('role'))}</div></td>"
+                f"<td><span style='display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;{badge_style}'>{_esc(verdict.split('（')[0])}</span></td>"
+                f"<td style='color:#991b1b;font-weight:600;'><div>近12月/存续：{cur_c} 类</div><div style='font-weight:400;font-size:11.5px;margin-top:2px;'>{highlight_conclusion_html(r.get('current_summary') or '-')}</div></td>"
+                f"<td style='color:#334155;'><div>12月前/已移出：{hist_c} 类</div><div style='font-size:11.5px;margin-top:2px;'>{_esc(r.get('historical_summary') or '-')}</div></td>"
+                f"<td style='text-align:right;font-weight:700;'>{_esc(neg_n)}</td>"
+                "</tr>"
+            )
+        if rows_html:
+            cutoff_show = str(rdm[0].get("cutoff_date") or (dual.get("cutoff_date") if dual else "-"))
+            blocks.append(
+                f'<div style="font-size:12px;color:var(--muted,#64748b);margin-bottom:8px;">统一时间窗口切分点：<strong>{_esc(cutoff_show)}</strong>（近12个月新增及当前在列存续风险优先核验；12个月前历史陈案独立剥离作背景参考，负面舆情单列不抵消）。</div>'
+                '<div style="overflow-x:auto;"><table><thead><tr>'
+                '<th style="min-width:160px;">对比主体</th><th style="min-width:110px;">双轨研判</th>'
+                '<th style="min-width:250px;">当前存续 / 近12个月新增风险</th><th style="min-width:240px;">历史已结 / 12个月前风险</th>'
+                '<th style="min-width:85px;">负面舆情</th></tr></thead>'
+                f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+            )
+
+    if _rts and dual:
+        inner = _rts.render_risk_dual_track_html(dual)
+        if inner:
+            blocks.append(inner)
+
+    if not blocks:
+        return ""
+    return (
+        '<section class="v2-sec" id="v2-risk-dual">'
+        '<div class="bv-sec-head"><div>'
+        '<div class="bv-sec-title-row"><span class="bv-sec-num">03</span><h2 class="bv-sec-h2">风险时效分层对照（当前存续 / 近12月 vs 历史已结）</h2></div>'
+        '<p class="bv-sec-sub">严格区分当前仍在列/近12个月新增实质风险与12个月前/已移出历史风险，避免历史陈案掩盖当前真实经营与履约状态。</p>'
+        '</div><span class="v2-badge">当前风险与历史记录</span></div>'
+        f'{"".join(blocks)}'
+        '</section>'
+    )
+
+
+
+def _apply_flow_safe(_d: str, _payload: Mapping[str, Any]) -> str:
+    try:
+        from report_layout_flow import apply_institutional_html_flow as _af
+        return _af(_d, _payload, fallback_glossary=DOMAIN_GLOSSARY)
+    except Exception:
+        return _d
+
 def enhance_flagship_html(raw_html: str, payload: Mapping[str, Any]) -> str:
     """Upgrade domain HTML into a V2 Flagship Dual-Mode HTML (Interactive + A4 Print/PDF)."""
     def _sanitize_html_visible(src: str) -> str:
@@ -624,16 +748,22 @@ def enhance_flagship_html(raw_html: str, payload: Mapping[str, Any]) -> str:
         return "".join(parts)
     doc = _sanitize_html_visible(raw_html)
     if 'id="v2-exec"' in doc:
-        return doc
+        return _apply_flow_safe(doc, payload)
 
     top_blocks, bottom_blocks = _render_top_v2_blocks(payload)
+    _rd_html = _render_risk_dual_section_html(payload)
+    if _rd_html and 'id="v2-risk-dual"' not in doc:
+        top_blocks = top_blocks + _rd_html
+    risk_nav = '<a class="v2-qlink" href="#v2-risk-dual">近期与历史风险</a>' if _rd_html else ''
+    ov_nav = '<a class="v2-qlink" href="#comp-buyer-overlap">共同采购方</a>' if 'id="comp-buyer-overlap"' in doc else ''
     quicknav = (
-        '<nav class="v2-quicknav" aria-label="板块直达"><div class="v2-quicknav-in">'
-        '<span style="font-size:11.5px;font-weight:700;color:var(--muted,#64748b);">板块直达：</span>'
-        '<a class="v2-qlink" href="#v2-exec">核心决策研判</a>'
+        '<nav class="v2-quicknav" aria-label="报告目录"><div class="v2-quicknav-in">'
+        '<a class="v2-qlink" href="#v2-exec">主要发现</a>'
         '<a class="v2-qlink" href="#v2-caliber">口径与边界</a>'
         '<a class="v2-qlink" href="#v2-issues">数据问题与处理</a>'
-        '<a class="v2-qlink" href="#v2-domain">专业分析看板</a>'
+        f'{risk_nav}'
+        f'{ov_nav}'
+        '<a class="v2-qlink" href="#v2-domain">企业比较资料</a>'
         '<a class="v2-qlink" href="#v2-glossary">术语注释</a>'
         '</div></nav>'
     )
@@ -654,7 +784,7 @@ def enhance_flagship_html(raw_html: str, payload: Mapping[str, Any]) -> str:
             doc = doc[:idx] + v2_bundle + "\n" + doc[idx:]
         elif "</body>" in doc:
             doc = doc.replace("</body>", v2_bundle + "\n</body>", 1)
-        return doc
+        return _apply_flow_safe(doc, payload)
 
     m_main = re.search(r"<(?:main|div)\s+[^>]*class=[\"'][^\"']*wrap[^\"']*[\"'][^>]*>", doc)
     if m_main:
@@ -677,7 +807,12 @@ def enhance_flagship_html(raw_html: str, payload: Mapping[str, Any]) -> str:
         if "</body>" in doc:
             doc = doc.replace("</body>", wrapped_bot + "\n</body>", 1)
 
-    return doc
+    try:
+        from report_layout_flow import apply_institutional_html_flow as _apply_flow
+        doc = _apply_flow(doc, payload, fallback_glossary=DOMAIN_GLOSSARY)
+    except Exception:
+        pass
+    return _apply_flow_safe(doc, payload)
 
 
 def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
@@ -704,12 +839,88 @@ def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
         "",
         f"- **数据范围**：{highlight_conclusion_markdown(cal['data_scope'])}",
         f"- **参考依据**：{cal['reference_basis']}",
-        f"- **需要注意的点**：{cal['attention_text']}",
+        *([f"- **需要注意的点**：{cal['attention_text']}"] if cal.get("attention_text") and str(cal.get("attention_text")).strip() not in ("", "-", "无", "暂无") else []),
         "",
     ])
 
+    _dual = _extract_or_compute_risk_dual(payload)
+    ca = payload.get("core_analysis") if isinstance(payload.get("core_analysis"), Mapping) else {}
+    bench = ca.get("competitor_benchmark") if isinstance(ca.get("competitor_benchmark"), Mapping) else {}
+    forensics = ca.get("comp_forensics") if isinstance(ca.get("comp_forensics"), Mapping) else {}
+    rdm = [r for r in (forensics.get("risk_dual_matrix") or []) if isinstance(r, Mapping) and str(r.get("verdict") or "-") != "-"]
+
+    if rdm or _dual:
+        lines.extend(["## 三、风险时效分层对照（当前存续/近12月 vs 历史已结）", ""])
+        if len(rdm) >= 2:
+            cutoff_s = str(rdm[0].get("cutoff_date") or (_dual.get("cutoff_date") if _dual else "-"))
+            lines.append(f"- **统一时间切分点**：`{cutoff_s}`（近12个月新增及当前在列存续风险优先核验；12个月前历史陈案单列参考）")
+            lines.append("")
+            lines.extend(["| 对比主体 | 风险分层研判 | 当前存续 / 近12个月新增风险 | 历史已结 / 12个月前风险 | 负面舆情 |", "| --- | --- | --- | --- | --- |"])
+            for r in rdm:
+                en = str(r.get("entity") or "-").replace("|", "\\|")
+                vd = str(r.get("verdict") or "-").split("（")[0].replace("|", "\\|")
+                cs = sanitize_scope_copy(r.get("current_summary") or "-").replace("|", "\\|")
+                hs = sanitize_scope_copy(r.get("historical_summary") or "-").replace("|", "\\|")
+                nn = str(r.get("news_negative") if r.get("news_negative") is not None else "-")
+                lines.append(f"| **{en}** | {vd} | {cs} | {hs} | `{nn}` |")
+            lines.append("")
+        elif _dual:
+            lines.append(f"- **综合研判**：{_dual.get('verdict', '-')}（时间切分点：{_dual.get('cutoff_date', '-')}）")
+            _cur = _dual.get("current_items") or []
+            _hist = _dual.get("historical_items") or []
+            lines.append("- **当前存续 / 近12个月新增风险**：" + ("；".join(str(x.get("label") or "") for x in _cur[:6]) if _cur else "未检出当前在列或近12个月新增实质风险"))
+            if _hist:
+                lines.append("- **历史已结 / 12个月前风险**：" + "；".join(str(x.get("label") or "") for x in _hist[:6]))
+            lines.append("")
+
+    # Terminal Bidding Client Overlap & Exclusive Strongholds
+    ov = forensics.get("bidding_overlap") if isinstance(forensics.get("bidding_overlap"), Mapping) else {}
+    overlaps = list(ov.get("overlapping_buyers") or forensics.get("bidding_clashes") or [])
+    strongholds = list(ov.get("exclusive_strongholds") or [])
+    funnel = list(ov.get("bid_funnel") or [])
+    ag_filt = int(ov.get("agencies_filtered_total") or 0)
+    if overlaps or strongholds or funnel:
+        lines.extend(["## 四、重合终端甲方争夺与招采交锋速览", ""])
+        if ag_filt:
+            lines.append(f"- **代理过滤口径**：已从多页标讯中自动剥离招标代理机构/项目管理公司 `{ag_filt}` 条次，仅统计真实终端采购单位。")
+        if overlaps:
+            lines.append(f"- **正面重合终端甲方（共 `{len(overlaps)}` 家）**：")
+            lines.append("")
+            lines.extend(["| 重合终端采购单位 | 地区 | 各方中标/参标对照 | 合计频次 | 最近日期 | 代表标的 |", "| --- | --- | --- | --- | --- | --- |"])
+            for o in overlaps[:10]:
+                lines.append(
+                    f"| **{str(o.get('buyer') or '-').replace('|', ' ')}** | {o.get('region') or '-'} | "
+                    f"{str(o.get('participants') or '-').replace('|', ' ')} | `{o.get('total_bids') or 0}` | "
+                    f"{o.get('latest_date') or '-'} | {str(o.get('subjects') or '-').replace('|', ' ')} |"
+                )
+            lines.append("")
+        else:
+            lines.append("- **正面重合终端甲方**：当前多页标讯样本内未检出重合终端采购单位（各方客群错位分布或采购/供应商角色不同）。")
+        if strongholds:
+            lines.append("- **代表独占核心终端甲方阵地**：" + "；".join(
+                f"{str(s.get('entity') or '')[:8]}→「{s.get('buyer')}」({s.get('bid_count')}次)"
+                for s in strongholds[:6]
+            ))
+        lines.append("")
+
+    # Multi-competitor key metrics matrix (in multi_benchmark mode)
+    entities = [e for e in (bench.get("entities") or []) if isinstance(e, Mapping)]
+    if len(entities) >= 2:
+        lines.extend(["## 五、多维核心指标与结构比率横向对照", ""])
+        lines.extend(["| 对比主体 | 专利总数(发明占比) | 45类商标覆盖(有效率) | 资质证书(权威认定) | 累计中标(标讯总量) | 在招岗位(均薪) | 榜单数 |", "| --- | --- | --- | --- | --- | --- | --- |"])
+        for e in entities:
+            en = str(e.get("name") or "-").replace("|", " ")
+            pat_s = f"{e.get('patent_total') if e.get('patent_total') is not None else '-'} ({e.get('inv_patent_ratio_display', '-')})"
+            tm_s = f"{e.get('tm_class_display', '-')} ({e.get('tm_valid_ratio_display', '-')})"
+            q_s = f"{e.get('cert_total') if e.get('cert_total') is not None else '-'} ({e.get('ent_qual_total') if e.get('ent_qual_total') is not None else '-'})"
+            b_s = f"{e.get('winbid_total') if e.get('winbid_total') is not None else '-'} ({e.get('bidding_total') if e.get('bidding_total') is not None else '-'})"
+            r_s = f"{e.get('rec_current_jobs') if e.get('rec_current_jobs') is not None else '-'} ({e.get('rec_avg_salary_display', '-')})"
+            rnk_s = str(e.get("ranking_count") if e.get("ranking_count") is not None else "-")
+            lines.append(f"| **{en}** | {pat_s} | {tm_s} | {q_s} | {b_s} | {r_s} | {rnk_s} |")
+        lines.append("")
+
     if metrics:
-        lines.extend(["## 三、核心量化指标一览", "", "| 指标 | 数值 | 口径说明 |", "| --- | --- | --- |"])
+        lines.extend(["## 六、主企业核心量化指标一览", "", "| 指标 | 数值 | 口径说明 |", "| --- | --- | --- |"])
         for m in metrics[:12]:
             lbl = str(m.get("label") or "-").replace("|", "\\|")
             val = str(m.get("value") or "-").replace("|", "\\|")
@@ -718,13 +929,13 @@ def render_domain_brief_md(payload: Mapping[str, Any]) -> str:
         lines.append("")
 
     lines.extend([
-        "## 四、数据问题发现以及处理方式",
+        "## 七、数据问题发现以及处理方式",
         "",
         f"- **核查总览**：{highlight_conclusion_markdown(hyg['summary_text'])}",
     ])
     for it in hyg["findings"]:
         lines.append(f"- **{it.get('问题类型', '-')}**：{highlight_conclusion_markdown(it.get('发现情况', '-'))} → 处理方式：{highlight_conclusion_markdown(it.get('处理方式', '-'))}")
-    lines.extend(["", "## 五、指标口径与专业术语注释", ""])
+    lines.extend(["", "## 八、指标口径与专业术语注释", ""])
     for term, defn in DOMAIN_GLOSSARY:
         lines.append(f"- **{term}**：{defn}")
     lines.extend([
@@ -745,13 +956,19 @@ def cockpit_html_to_pdf(html_str: str, pdf_path: pathlib.Path) -> pathlib.Path:
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            try:
-                browser = p.chromium.launch(channel="chrome", headless=True)
-            except Exception:
+            browser = None
+            for _lkw in ({"headless": True}, {"channel": "chrome", "headless": True}, {"channel": "msedge", "headless": True}):
+                try:
+                    browser = p.chromium.launch(**_lkw)
+                    break
+                except Exception:
+                    continue
+            if browser is None:
                 browser = p.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": 1240, "height": 900})
             page.goto(f"file://{tmp_path.resolve()}", wait_until="load")
             page.wait_for_timeout(450)
+            page.evaluate("document.querySelectorAll('details.v2-appendix-details').forEach(function(d){ d.open = true; })")
             page.pdf(
                 path=str(pdf_path),
                 format="A4",

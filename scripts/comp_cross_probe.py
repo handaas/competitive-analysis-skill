@@ -23,6 +23,41 @@ import sys
 from collections import defaultdict
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
+from common import format_source_ratio
+from multi_mcp_client import _make_sse_safe_http_client
+
+from mcp_server_wrapper import local_stdio_env
+
+_AGENCY_RE = re.compile(
+    r"(?:招标代理|招标有限|招标咨询|招标公司|项目管理|工程咨询|造价咨询|工程代理|咨询有限|咨询服务"
+    r"|招采中心|交易中心|政府采购中心|公共资源交易|拍卖有限|采购代理|招标服务中心|国际招标|机电设备招标)"
+)
+
+
+def is_agency_name(name: str) -> bool:
+    s = str(name or "").strip()
+    if not s or len(s) < 4:
+        return True
+    return bool(_AGENCY_RE.search(s))
+
+
+def _short_label(name: str) -> str:
+    s = str(name or "").strip()
+    if len(s) <= 8:
+        return s
+    s2 = re.sub(r"^(?:深圳|上海|北京|杭州|浙江|广州|江苏|合肥|成都|武汉|惠州|福建|中国)", "", s)
+    for suf in (
+        "生物医疗电子股份有限公司", "新能源科技股份有限公司", "医疗科技股份有限公司",
+        "数字技术股份有限公司", "技术股份有限公司", "科技股份有限公司",
+        "股份有限公司", "集团有限公司", "有限责任公司", "有限公司",
+    ):
+        if s2.endswith(suf) and len(s2) - len(suf) >= 2:
+            return s2[: -len(suf)]
+    for suf in ("股份有限公司", "集团有限公司", "有限责任公司", "有限公司"):
+        if s.endswith(suf) and len(s) - len(suf) >= 2:
+            return s[: -len(suf)]
+    return s[:10]
+
 
 _SERVER_MAP = {
     "enterprise": ("ENTERPRISE", "enterprise-mcp-server"),
@@ -245,7 +280,7 @@ class _SiblingClient:
                 if tok and "token=" not in conn["url"]:
                     headers["Authorization"] = f"Bearer {tok}"
                 hc = await self._stack.enter_async_context(
-                    httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
+                    _make_sse_safe_http_client(httpx, headers=headers, timeout=httpx.Timeout(60, read=120), follow_redirects=True)
                 )
                 streams = await self._stack.enter_async_context(streamable_http_client(url=conn["url"], http_client=hc))
                 r, w, *_ = streams
@@ -254,8 +289,8 @@ class _SiblingClient:
 
                 spath = pathlib.Path(conn["server_path"])
                 cwd = str(spath.resolve().parents[1])
-                wrapper = str(pathlib.Path(__file__).resolve().parents[2] / "assets" / "mcp_server_wrapper.py")
-                params = StdioServerParameters(command=_sys_exec(), args=[wrapper, str(spath)], env=None, cwd=cwd)
+                wrapper = str(pathlib.Path(__file__).resolve().parent / "mcp_server_wrapper.py")
+                params = StdioServerParameters(command=_sys_exec(), args=[wrapper, str(spath)], env=local_stdio_env(), cwd=cwd)
                 streams = await self._stack.enter_async_context(stdio_client(params))
                 r, w, *_ = streams
             session = await self._stack.enter_async_context(ClientSession(r, w))
@@ -358,52 +393,233 @@ def analyze_competitor_links_and_clashes(profiles: Mapping[str, Mapping[str, Any
                     "evidence": f"同名高管：{ex_desc}（须核验是否为同一自然人）",
                 })
 
-    # 4. Head-to-head shared buyer bidding clashes
-    buyer_hits: Dict[str, Dict[str, Any]] = defaultdict(lambda: {"buyer": "", "entities": defaultdict(list)})
+    # 4. Head-to-head shared terminal buyer bidding overlap + exclusive strongholds + bidding funnel
+    buyer_hits: Dict[str, Dict[str, Any]] = defaultdict(
+        lambda: {"buyer": "", "region": "", "entities": defaultdict(list), "dates": [], "subjects": []}
+    )
+    bid_funnel: List[Dict[str, Any]] = []
+    agencies_filtered_total = 0
+
     for ename, prof in profiles.items():
-        for b in (prof.get("bids") or []):
-            buyer = _text(b.get("buyer"))
-            bk = _norm(buyer)
-            if not bk or len(buyer) < 4:
+        enorm = _norm(ename)
+        raw_bids = list(prof.get("bids") or [])
+        wins = 0
+        cands = 0
+        tenders = 0
+        agencies_filtered = 0
+        ent_unique_buyers: set[str] = set()
+        for b in raw_bids:
+            role = _text(b.get("role"))
+            itype = _text(b.get("infoType") or b.get("info_type"))
+            is_tender = role == "招标"
+            if is_tender:
+                tenders += 1
+            elif "中标" in role or ("中标" in itype and "候选" not in role):
+                wins += 1
+            elif "候选" in role:
+                cands += 1
+
+            # Extract buyer(s) only for non-buyer-side records (vendor wins / bids)
+            if is_tender:
                 continue
-            buyer_hits[bk]["buyer"] = buyer_hits[bk]["buyer"] or buyer
-            buyer_hits[bk]["entities"][ename].append(b.get("title") or "-")
+            buyer = _text(b.get("buyer"))
+            if not buyer:
+                continue
+            bk = _norm(buyer)
+            if not bk or bk == enorm:
+                continue
+            if is_agency_name(buyer):
+                agencies_filtered += 1
+                continue
+            ent_unique_buyers.add(bk)
+            slot = buyer_hits[bk]
+            slot["buyer"] = slot["buyer"] or buyer
+            reg = _text(b.get("region"))
+            if reg and not slot["region"]:
+                slot["region"] = reg
+            pdate = _text(b.get("date"))[:10]
+            if pdate:
+                slot["dates"].append(pdate)
+            subj = _text(b.get("subject"))
+            if subj and subj not in slot["subjects"] and len(slot["subjects"]) < 5:
+                slot["subjects"].append(subj)
+            slot["entities"][ename].append({
+                "title": _text(b.get("title"), limit=55) or "-",
+                "date": pdate,
+                "role": role or ("中标" if "中标" in itype else "参标"),
+                "amount": b.get("amount"),
+                "subject": subj,
+            })
+
+        agencies_filtered_total += agencies_filtered
+        vendor_total = wins + cands
+        if vendor_total > 0:
+            rate_str = "0%" if wins == 0 else f"约 {wins / vendor_total * 100:.1f}%"
+        else:
+            rate_str = "-"
+        bid_funnel.append({
+            "entity": ename,
+            "sample_count": int(prof.get("raw_bid_count") if prof.get("raw_bid_count") is not None else len(raw_bids)),
+            "vendor_wins": wins,
+            "vendor_candidates": cands,
+            "buyer_tenders": tenders,
+            "sample_win_rate_display": rate_str,
+            "unique_terminal_buyers": len(ent_unique_buyers),
+            "agencies_filtered": agencies_filtered,
+        })
 
     clashes: List[Dict[str, Any]] = []
+    exclusive_by_entity: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+
     for bk, info in buyer_hits.items():
         ents = info["entities"]
+        latest = max(info["dates"]) if info["dates"] else "-"
+        subj_str = "、".join(info["subjects"][:3]) or "-"
         if len(ents) >= 2:
-            ent_parts = [f"{en}({len(titles)}次)" for en, titles in ents.items()]
-            sample_titles = [t for titles in ents.values() for t in titles[:1] if t and t != "-"][:2]
+            breakdown = {en: len(recs) for en, recs in ents.items()}
+            ent_parts = [f"{_short_label(en)}({len(recs)}次)" for en, recs in ents.items()]
+            sample_titles = [
+                r["title"] for recs in ents.values() for r in recs[:1] if r.get("title") and r["title"] != "-"
+            ][:2]
             clashes.append({
                 "buyer": info["buyer"],
+                "region": info["region"] or "-",
                 "competitor_count": len(ents),
+                "breakdown": breakdown,
                 "participants": " vs ".join(ent_parts),
                 "total_bids": sum(len(v) for v in ents.values()),
+                "latest_date": latest,
+                "subjects": subj_str,
                 "sample_projects": "；".join(sample_titles) or "-",
             })
+        elif len(ents) == 1:
+            en, recs = next(iter(ents.items()))
+            win_c = sum(1 for r in recs if "中标" in str(r.get("role") or ""))
+            amt_vals = [float(r["amount"]) for r in recs if isinstance(r.get("amount"), (int, float)) and float(r["amount"]) > 0]
+            amt_sum = round(sum(amt_vals), 2) if amt_vals else None
+            exclusive_by_entity[en].append({
+                "entity": en,
+                "buyer": info["buyer"],
+                "region": info["region"] or "-",
+                "bid_count": len(recs),
+                "win_count": win_c,
+                "total_amount_wan": amt_sum,
+                "latest_date": latest,
+                "subjects": subj_str,
+            })
+
     clashes.sort(key=lambda x: (-x["competitor_count"], -x["total_bids"], x["buyer"]))
+    exclusive_strongholds: List[Dict[str, Any]] = []
+    for ename in names:
+        items = sorted(
+            exclusive_by_entity.get(ename) or [],
+            key=lambda x: (-x["bid_count"], -(x["total_amount_wan"] or 0.0), x["latest_date"] or "", x["buyer"]),
+        )
+        exclusive_strongholds.extend(items[:5])
 
     return {
         "probed_entities": len(names),
         "hidden_links": hidden_links,
-        "bidding_clashes": clashes[:20],
+        "bidding_clashes": clashes[:25],
+        "bidding_overlap": {
+            "overlapping_buyers": clashes[:25],
+            "overlapping_count": len(clashes),
+            "exclusive_strongholds": exclusive_strongholds,
+            "bid_funnel": bid_funnel,
+            "agencies_filtered_total": agencies_filtered_total,
+        },
     }
 
 
-async def _probe_async(entity_names: Sequence[str]) -> Dict[str, Any]:
+def _extract_bid_rows_for_probe(raw_rows: Sequence[Mapping[str, Any]]) -> tuple[List[Dict[str, Any]], int]:
+    """Normalize raw bid_bigdata_bidding_info records into buyer-attributed entries for overlap analysis."""
+    bids: List[Dict[str, Any]] = []
+    raw_count = 0
+    for b in raw_rows or []:
+        if not isinstance(b, Mapping) or b.get("text") == "查询数据为空":
+            continue
+        raw_count += 1
+        role = _text(b.get("role"))
+        itype = _text(b.get("infoType"))
+        pdate = _text(b.get("publishDate") or b.get("biddingPublishTime"))[:10]
+        reg_obj = b.get("projectRegion")
+        if isinstance(reg_obj, Mapping):
+            prov = str(reg_obj.get("province") or "").strip()
+            city = str(reg_obj.get("city") or "").strip()
+            if prov and city and (city.startswith(prov) or prov.startswith(city)):
+                reg = city if len(city) >= len(prov) else prov
+            else:
+                reg = f"{prov}{city}".strip()
+        else:
+            reg = _text(reg_obj)
+        matters = b.get("subjectMatterList")
+        if isinstance(matters, list):
+            subj = "、".join(_text(x) for x in matters[:2] if _text(x))
+        else:
+            subj = _text(matters)
+        amt = b.get("projectAmount")
+        try:
+            amt_num = float(amt) if amt not in (None, "", "-") else None
+        except (TypeError, ValueError):
+            amt_num = None
+        ttl = _text(b.get("title") or b.get("projectName"), limit=55) or "-"
+
+        buyers: List[str] = []
+        for lk in ("purchasingBidderList", "biddingPurchasingInfoList"):
+            plist = b.get(lk)
+            if isinstance(plist, list):
+                for bp in plist:
+                    bn = _text(bp.get("name") if isinstance(bp, Mapping) else bp)
+                    if bn and bn not in buyers:
+                        buyers.append(bn)
+        if not buyers:
+            for fk in ("purchasingUnit", "buyerName", "purchaser", "biddingUnit"):
+                bn = _text(b.get(fk))
+                if bn:
+                    buyers.append(bn)
+                    break
+
+        if buyers:
+            for buyer in buyers:
+                bids.append({
+                    "buyer": buyer, "title": ttl, "role": role, "infoType": itype,
+                    "date": pdate, "region": reg, "subject": subj, "amount": amt_num,
+                })
+        else:
+            bids.append({
+                "buyer": "", "title": ttl, "role": role, "infoType": itype,
+                "date": pdate, "region": reg, "subject": subj, "amount": amt_num,
+            })
+    return bids, raw_count
+
+
+async def _probe_async(
+    entity_names: Sequence[str],
+    precollected_bids: Optional[Mapping[str, Sequence[Mapping[str, Any]]]] = None,
+) -> Dict[str, Any]:
     errors: List[str] = []
     profiles: Dict[str, Dict[str, Any]] = {}
+    pre_map = precollected_bids or {}
+    need_bidding = any(not pre_map.get(en) for en in entity_names)
+    domains = ["enterprise", "bidding"] if need_bidding else ["enterprise"]
 
-    async with _SiblingClient(["enterprise", "bidding"]) as cli:
+    async with _SiblingClient(domains) as cli:
         async def _one(name: str) -> tuple[str, Dict[str, Any]]:
-            g4_res, mp_res, bid_res = await asyncio.gather(
-                cli.call("enterprise", "enterprise_get_four_level_graph", {"matchKeyword": name, "keywordType": "name"}),
-                cli.call("enterprise", "enterprise_get_enterprise_main_person_info", {"keyword": name}),
-                cli.call("bidding", "bid_bigdata_bidding_info", {"matchKeyword": name, "keywordType": "name", "pageIndex": 1, "pageSize": 20}),
-            )
+            pre_rows = pre_map.get(name)
+            if pre_rows:
+                g4_res, mp_res = await asyncio.gather(
+                    cli.call("enterprise", "enterprise_get_four_level_graph", {"matchKeyword": name, "keywordType": "name"}),
+                    cli.call("enterprise", "enterprise_get_enterprise_main_person_info", {"keyword": name}),
+                )
+                bid_res: Any = None
+            else:
+                g4_res, mp_res, bid_res = await asyncio.gather(
+                    cli.call("enterprise", "enterprise_get_four_level_graph", {"matchKeyword": name, "keywordType": "name"}),
+                    cli.call("enterprise", "enterprise_get_enterprise_main_person_info", {"keyword": name}),
+                    cli.call("bidding", "bid_bigdata_bidding_info", {"matchKeyword": name, "keywordType": "name", "pageIndex": 1, "pageSize": 50}),
+                )
             for lbl, r in (("四级股权图谱", g4_res), ("主要人员", mp_res), ("招投标明细", bid_res)):
-                if _is_err(r):
+                if r is not None and _is_err(r):
                     errors.append(f"{lbl}失败({name}): {r.get('_error')}")
 
             g4 = _as_result(g4_res) if not _is_err(g4_res) else {}
@@ -412,10 +628,11 @@ async def _probe_async(entity_names: Sequence[str]) -> Dict[str, Any]:
             if isinstance(g4, Mapping):
                 for h in (g4.get("calHolderList") or g4.get("holders") or []):
                     if isinstance(h, Mapping) and _text(h.get("name")):
+                        raw_r = h.get("ratio") if h.get("ratio") is not None else h.get("fundedRatio")
                         holders.append({
                             "name": _text(h.get("name")),
                             "level": h.get("level") or 1,
-                            "ratio": _text(h.get("ratio") or h.get("fundedRatio")) or "-",
+                            "ratio": format_source_ratio(raw_r),
                         })
                 for ck in ("actualController", "controller", "controllerName"):
                     cv = g4.get(ck)
@@ -433,24 +650,16 @@ async def _probe_async(entity_names: Sequence[str]) -> Dict[str, Any]:
                 if nm:
                     executives.append({"name": nm, "position": _text(p.get("position") or p.get("job") or p.get("职务")) or "-"})
 
-            bids: List[Dict[str, str]] = []
-            for b in (_first_list(bid_res) if not _is_err(bid_res) else []):
-                buyers: List[str] = []
-                plist = b.get("biddingPurchasingInfoList")
-                if isinstance(plist, list):
-                    for bp in plist:
-                        bn = _text(bp.get("name") if isinstance(bp, Mapping) else bp)
-                        if bn:
-                            buyers.append(bn)
-                if not buyers:
-                    bn = _text(b.get("purchaser") or b.get("buyerName") or b.get("biddingUnit"))
-                    if bn:
-                        buyers.append(bn)
-                ttl = _text(b.get("title") or b.get("projectName"), limit=50) or "-"
-                for buyer in buyers:
-                    bids.append({"buyer": buyer, "title": ttl})
+            bid_source_rows = list(pre_rows) if pre_rows else (_first_list(bid_res) if (bid_res is not None and not _is_err(bid_res)) else [])
+            bids, raw_bid_count = _extract_bid_rows_for_probe(bid_source_rows)
 
-            return name, {"holders": holders, "controllers": controllers, "executives": executives, "bids": bids}
+            return name, {
+                "holders": holders,
+                "controllers": controllers,
+                "executives": executives,
+                "bids": bids,
+                "raw_bid_count": raw_bid_count,
+            }
 
         results = await asyncio.gather(*[_one(en) for en in entity_names])
         for en, prof in results:
@@ -461,17 +670,34 @@ async def _probe_async(entity_names: Sequence[str]) -> Dict[str, Any]:
     return analyzed
 
 
-def probe_competitor_links_and_clashes(entity_names: Sequence[str], *, max_entities: int = 10) -> Dict[str, Any]:
-    """Synchronously cross-probe target + peer competitors for hidden equity/exec links & bidding clashes."""
+def analyze_precollected_bidding_overlap(
+    bids_by_entity: Mapping[str, Sequence[Mapping[str, Any]]],
+) -> Dict[str, Any]:
+    """Offline/zero-extra-call terminal buyer overlap analyzer using already-collected multi-page bids."""
+    profiles: Dict[str, Dict[str, Any]] = {}
+    for ename, rows in bids_by_entity.items():
+        bids, raw_cnt = _extract_bid_rows_for_probe(rows)
+        profiles[ename] = {"holders": [], "controllers": [], "executives": [], "bids": bids, "raw_bid_count": raw_cnt}
+    return analyze_competitor_links_and_clashes(profiles).get("bidding_overlap") or {}
+
+
+def probe_competitor_links_and_clashes(
+    entity_names: Sequence[str],
+    *,
+    max_entities: int = 10,
+    precollected_bids: Optional[Mapping[str, Sequence[Mapping[str, Any]]]] = None,
+) -> Dict[str, Any]:
+    """Synchronously cross-probe target + peer competitors for hidden equity/exec links & terminal buyer overlap."""
     uniq = [n.strip() for n in entity_names if str(n or "").strip()][:max_entities]
     if len(uniq) < 2:
-        return {"probed_entities": len(uniq), "hidden_links": [], "bidding_clashes": [], "errors": []}
+        return {"probed_entities": len(uniq), "hidden_links": [], "bidding_clashes": [], "bidding_overlap": {}, "errors": []}
     try:
-        return asyncio.run(_probe_async(uniq))
+        return asyncio.run(_probe_async(uniq, precollected_bids=precollected_bids))
     except Exception as exc:
         return {
             "probed_entities": 0,
             "hidden_links": [],
             "bidding_clashes": [],
-            "errors": [f"跨MCP竞品关联与招采交锋探测异常: {exc}"],
+            "bidding_overlap": analyze_precollected_bidding_overlap(precollected_bids or {}) if precollected_bids else {},
+            "errors": [f"竞品关联与招采交锋探测异常: {exc}"],
         }

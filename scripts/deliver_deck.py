@@ -1,72 +1,30 @@
 #!/usr/bin/env python3
-"""10-slide 16:9 PowerPoint competitive briefing deck generator with 2x Retina charts for competitive-analysis-skill."""
+"""Editable competitive briefings with projection charts from the benchmark matrix."""
 from __future__ import annotations
 
 import html as _html
 import io
 import pathlib
 import re
-import struct
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Any, Dict, List, Mapping, Sequence, Tuple
+from unicodedata import east_asian_width
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import PP_ALIGN
+from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
 
 from competitor_benchmark import build_competitor_benchmark_model, enrich_benchmark_structural_ratios
 from comp_forensics import build_comp_forensics
-from deliver_sandbox import render_sandbox_html
-
-NAVY = RGBColor(0x0B, 0x25, 0x45)
-ROYAL = RGBColor(0x1D, 0x4E, 0xD8)
-SKY = RGBColor(0x02, 0x84, 0xC7)
-SLATE = RGBColor(0x1E, 0x29, 0x3B)
-MUTED = RGBColor(0x64, 0x74, 0x8B)
-BG_LIGHT = RGBColor(0xF8, 0xFA, 0xFC)
-CARD_BG = RGBColor(0xFF, 0xFF, 0xFF)
-BORDER_CLR = RGBColor(0xCB, 0xD5, 0xE1)
-ZEBRA = RGBColor(0xF1, 0xF5, 0xF9)
-AMBER_BG = RGBColor(0xFF, 0xFB, 0xEB)
-RED_TXT = RGBColor(0xDC, 0x26, 0x26)
-GREEN_TXT = RGBColor(0x05, 0x96, 0x69)
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-
-_CHART_SVG_RE = re.compile(
-    r'<div class="panel-title">(?P<title>.*?)</div>\s*'
-    r'<div class="chart-frame"[^>]*>\s*'
-    r'<div class="chart-static">(?P<svg><svg\b.*?</svg>)</div>',
-    re.S,
-)
-_FALLBACK_SVG_RE = re.compile(r'<div class="chart-static">(?P<svg><svg\b.*?</svg>)</div>', re.S)
-
-
-def _clip(val: Any, limit: int = 80) -> str:
-    s = str(val if val is not None else "-").strip()
-    if len(s) > limit:
-        return s[: limit - 1].rstrip() + "…"
-    return s
-
-
-def _extract_static_svgs(html_text: str) -> List[Tuple[str, str, str, int]]:
-    """Extract (key, title, svg_str, css_width_px) from pre-rendered HTML static charts."""
-    results: List[Tuple[str, str, str, int]] = []
-    seen_svgs: set[int] = set()
-    for idx, m in enumerate(_CHART_SVG_RE.finditer(html_text or "")):
-        title = _html.unescape(re.sub(r"<[^>]+>", "", m.group("title")).strip())
-        svg = m.group("svg")
-        width_px = 520 if 'width="360"' in svg[:220] else 984
-        results.append((f"chart_{idx}", title, svg, width_px))
-        seen_svgs.add(hash(svg[:200]))
-    if not results:
-        for idx, m in enumerate(_FALLBACK_SVG_RE.finditer(html_text or "")):
-            svg = m.group("svg")
-            if hash(svg[:200]) in seen_svgs:
-                continue
-            width_px = 520 if 'width="360"' in svg[:220] else 984
-            results.append((f"chart_{idx}", f"核心数据图表 {idx + 1}", svg, width_px))
-    return results
+from chart_evidence import launch_chart_browser
+from data_insights_engine import INSIGHTS_INSUFFICIENT_NOTICE, _compose_one_sentence, build_data_insights
+from report_layout_flow import has_ordered_insight_copy
+from deck_art import cover_svg
 
 
 def _rasterize_svgs_to_png_bytes(items: Sequence[Tuple[str, str, int]]) -> Dict[str, bytes]:
@@ -76,7 +34,7 @@ def _rasterize_svgs_to_png_bytes(items: Sequence[Tuple[str, str, int]]) -> Dict[
     blocks: List[str] = []
     for idx, (key, svg, width_px) in enumerate(items):
         wrap_style = (
-            f"display:inline-block;background:#ffffff;padding:8px 10px;width:{int(width_px)}px;box-sizing:border-box;"
+            f"display:block;background:#ffffff;width:{int(width_px)}px;box-sizing:border-box;"
         )
         blocks.append(
             f'<div class="svg-wrap" id="svg_{idx}" data-key="{_html.escape(key, quote=True)}" style="{wrap_style}">'
@@ -85,7 +43,7 @@ def _rasterize_svgs_to_png_bytes(items: Sequence[Tuple[str, str, int]]) -> Dict[
     doc_html = (
         "<!doctype html><html><head><meta charset='utf-8'><style>"
         "body{margin:0;padding:12px;background:#ffffff;"
-        "font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;}"
+        "font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','WenQuanYi Micro Hei',sans-serif;}"
         ".svg-wrap{margin-bottom:16px;}"
         ".svg-wrap svg{display:block;width:100%;height:auto;}"
         "</style></head><body>" + "".join(blocks) + "</body></html>"
@@ -97,12 +55,9 @@ def _rasterize_svgs_to_png_bytes(items: Sequence[Tuple[str, str, int]]) -> Dict[
 
     png_map: Dict[str, bytes] = {}
     with sync_playwright() as p:
+        browser = launch_chart_browser(p)
         try:
-            browser = p.chromium.launch(channel="chrome", headless=True)
-        except Exception:
-            browser = p.chromium.launch(headless=True)
-        try:
-            ctx = browser.new_context(viewport={"width": 1120, "height": 1800}, device_scale_factor=2)
+            ctx = browser.new_context(viewport={"width": 1640, "height": 1800}, device_scale_factor=2)
             page = ctx.new_page()
             page.set_content(doc_html, wait_until="load")
             for idx, (key, _, _) in enumerate(items):
@@ -115,560 +70,703 @@ def _rasterize_svgs_to_png_bytes(items: Sequence[Tuple[str, str, int]]) -> Dict[
     return png_map
 
 
-def _png_size(png_bytes: bytes) -> Tuple[int, int]:
-    """Read (width, height) from PNG IHDR chunk without extra imaging dependencies."""
-    if len(png_bytes) >= 24 and png_bytes[:8] == b"\x89PNG\r\n\x1a\n":
-        w, h = struct.unpack(">II", png_bytes[16:24])
-        if w > 0 and h > 0:
-            return w, h
-    return 984, 300
+SLIDE_WIDTH = 13.333
+SLIDE_HEIGHT = 7.5
+LEFT = 0.74
+RIGHT = 12.59
+WHITE = RGBColor.from_string("FFFFFF")
 
 
-def _add_chart_card(
-    slide,
-    left: float,
-    top: float,
-    width: float,
-    height: float,
-    title: str,
-    png_bytes: bytes,
-) -> None:
-    """Draw a clean card frame and embed a 2x Retina chart PNG preserving aspect ratio with zero overlap."""
-    card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
-    card.fill.solid()
-    card.fill.fore_color.rgb = CARD_BG
-    card.line.color.rgb = BORDER_CLR
-    card.line.width = Pt(1)
-
-    title_tb = slide.shapes.add_textbox(Inches(left + 0.16), Inches(top + 0.08), Inches(width - 0.32), Inches(0.32))
-    ttf = title_tb.text_frame
-    ttf.word_wrap = True
-    ttf.margin_left = Inches(0)
-    ttf.margin_top = Inches(0)
-    ttf.margin_right = Inches(0)
-    ttf.margin_bottom = Inches(0)
-    tp = ttf.paragraphs[0]
-    tp.text = _clip(title, 46)
-    tp.font.name = "Microsoft YaHei"
-    tp.font.size = Pt(11.5)
-    tp.font.bold = True
-    tp.font.color.rgb = NAVY
-
-    inner_l = left + 0.14
-    inner_t = top + 0.42
-    inner_w = max(0.5, width - 0.28)
-    inner_h = max(0.5, height - 0.52)
-
-    px_w, px_h = _png_size(png_bytes)
-    scale = min(inner_w / px_w, inner_h / px_h)
-    draw_w = px_w * scale
-    draw_h = px_h * scale
-    draw_l = inner_l + (inner_w - draw_w) / 2.0
-    draw_t = inner_t + (inner_h - draw_h) / 2.0
-
-    slide.shapes.add_picture(
-        io.BytesIO(png_bytes),
-        Inches(draw_l),
-        Inches(draw_t),
-        width=Inches(draw_w),
-        height=Inches(draw_h),
-    )
+@dataclass(frozen=True)
+class Theme:
+    paper: RGBColor
+    ink: RGBColor
+    muted: RGBColor
+    rule: RGBColor
+    accent: RGBColor
+    wash: RGBColor
 
 
-def _add_header(slide, title: str, subtitle: str, slide_num: int, total_slides: int = 10) -> None:
-    bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(7.5))
-    bg.fill.solid()
-    bg.fill.fore_color.rgb = BG_LIGHT
-    bg.line.fill.background()
+DUEL = Theme(*map(RGBColor.from_string, ("FFFEFB", "321E24", "705D5B", "DFD2C7", "AF3526", "F5EDE6")))
+COHORT = Theme(*map(RGBColor.from_string, ("FFFFFF", "082F34", "486268", "CFDEDD", "007967", "EDF5F3")))
 
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.95))
-    bar.fill.solid()
-    bar.fill.fore_color.rgb = NAVY
-    bar.line.fill.background()
 
-    tb = slide.shapes.add_textbox(Inches(0.55), Inches(0.14), Inches(11.4), Inches(0.42))
-    tf = tb.text_frame
+def _highlight(theme):
+    return RGBColor.from_string("FFAE8A" if theme is DUEL else "A2F0C7")
+
+
+def _display(value: Any) -> str:
+    return "-" if value in (None, "") else str(value)
+
+
+def _font_size(copy: str, width: float, height: float, size: int) -> int:
+    # Leave headroom for East Asian font substitution and paragraph leading in Office.
+    weights = [
+        sum(1 if east_asian_width(ch) in "WFA" else 0.58 for ch in line)
+        for line in copy.replace("\v", "\n").splitlines()
+    ]
+    for pt in range(size, 9, -1):
+        line_capacity = width * 72 / (pt * 1.04)
+        lines = sum(1 + int(weight / line_capacity) for weight in weights) or 1
+        if lines * pt * 1.24 <= height * 72:
+            return pt
+    return 10
+
+
+def _put(slide, copy, x, y, w, h, theme, size=18, *, bold=False, color=None, align=PP_ALIGN.LEFT):
+    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = box.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Pt(0)
+    _format_text(tf, _display(copy), w, h, theme, size, bold=bold, color=color, align=align)
+    return box
+
+
+def _format_text(tf, text, w, h, theme, size, *, bold=False, color=None, align=PP_ALIGN.LEFT):
+    tf.auto_size = MSO_AUTO_SIZE.NONE
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf.word_wrap = True
-    p = tf.paragraphs[0]
-    p.text = _clip(title, 48)
-    p.font.name = "Microsoft YaHei"
-    p.font.size = Pt(20)
-    p.font.bold = True
-    p.font.color.rgb = WHITE
-
-    sub_tb = slide.shapes.add_textbox(Inches(0.55), Inches(0.56), Inches(11.4), Inches(0.28))
-    stf = sub_tb.text_frame
-    stf.word_wrap = True
-    sp = stf.paragraphs[0]
-    sp.text = _clip(subtitle, 96)
-    sp.font.name = "Microsoft YaHei"
-    sp.font.size = Pt(11)
-    sp.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
-
-    num_tb = slide.shapes.add_textbox(Inches(12.2), Inches(7.12), Inches(0.7), Inches(0.28))
-    ntf = num_tb.text_frame
-    np = ntf.paragraphs[0]
-    np.alignment = PP_ALIGN.RIGHT
-    np.text = f"{slide_num} / {total_slides}"
-    np.font.size = Pt(9)
-    np.font.color.rgb = MUTED
+    paragraph = tf.paragraphs[0]
+    paragraph.alignment = align
+    paragraph.space_before = paragraph.space_after = Pt(0)
+    # A paragraph translates vertical tabs into native breaks, unlike a literal run.
+    paragraph.text = text
+    font_size = Pt(_font_size(text, w, h, size))
+    for run in paragraph.runs:
+        run.font.name = "Microsoft YaHei"
+        run.font.size = font_size
+        run.font.bold = bold
+        run.font.color.rgb = color if color is not None else theme.ink
+        family = OxmlElement("a:ea")
+        family.set("typeface", "Microsoft YaHei")
+        props = run._r.get_or_add_rPr()
+        props.set("lang", "zh-CN")
+        props.append(family)
 
 
-def _add_card(
-    slide,
-    left: float,
-    top: float,
-    width: float,
-    height: float,
-    title: str,
-    lines: List[str],
-    *,
-    fill_color: RGBColor = CARD_BG,
-    max_lines: int = 6,
-    font_pt: float = 10.5,
-) -> None:
-    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
+def _rect(slide, x, y, w, h, color):
+    shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    style = shape._element.find(qn("p:style"))
+    if style is not None:
+        shape._element.remove(style)
     shape.fill.solid()
-    shape.fill.fore_color.rgb = fill_color
-    shape.line.color.rgb = BORDER_CLR
-    shape.line.width = Pt(1)
-
-    tf = shape.text_frame
-    tf.word_wrap = True
-    tf.margin_left = Inches(0.16)
-    tf.margin_right = Inches(0.16)
-    tf.margin_top = Inches(0.10)
-    tf.margin_bottom = Inches(0.08)
-
-    p0 = tf.paragraphs[0]
-    p0.text = _clip(title, 38)
-    p0.font.name = "Microsoft YaHei"
-    p0.font.size = Pt(12.5)
-    p0.font.bold = True
-    p0.font.color.rgb = NAVY
-
-    for item in lines[:max_lines]:
-        p = tf.add_paragraph()
-        p.text = "• " + _clip(item, 95)
-        p.font.name = "Microsoft YaHei"
-        p.font.size = Pt(font_pt)
-        p.font.color.rgb = SLATE
-        p.space_before = Pt(3.5)
+    shape.fill.fore_color.rgb = color
+    shape.line.fill.background()
+    shape.shadow.inherit = False
 
 
-def _add_table(slide, left: float, top: float, width: float, headers: List[str], rows: List[List[str]], row_h: float = 0.38) -> None:
-    n_rows = len(rows) + 1
-    n_cols = len(headers)
-    shape = slide.shapes.add_table(n_rows, n_cols, Inches(left), Inches(top), Inches(width), Inches(row_h * n_rows))
-    table = shape.table
-    col_w = width / max(1, n_cols)
-    for idx in range(n_cols):
-        table.columns[idx].width = Inches(col_w)
-
-    for c_i, h in enumerate(headers):
-        cell = table.cell(0, c_i)
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = NAVY
-        tf = cell.text_frame
-        tf.word_wrap = True
-        p = tf.paragraphs[0]
-        p.text = _clip(h, 24)
-        p.font.name = "Microsoft YaHei"
-        p.font.size = Pt(9.5)
-        p.font.bold = True
-        p.font.color.rgb = WHITE
-        p.alignment = PP_ALIGN.CENTER
-
-    for r_i, r_vals in enumerate(rows, start=1):
-        bg = ZEBRA if r_i % 2 == 0 else CARD_BG
-        for c_i in range(n_cols):
-            val = r_vals[c_i] if c_i < len(r_vals) else "-"
-            cell = table.cell(r_i, c_i)
-            cell.fill.solid()
-            cell.fill.fore_color.rgb = bg
-            tf = cell.text_frame
-            tf.word_wrap = True
-            p = tf.paragraphs[0]
-            p.text = _clip(val, 28)
-            p.font.name = "Microsoft YaHei"
-            p.font.size = Pt(9)
-            p.font.color.rgb = SLATE
-            p.alignment = PP_ALIGN.LEFT if c_i == 0 else PP_ALIGN.RIGHT
+def _rule(slide, y, theme, *, left=LEFT, right=RIGHT):
+    _rect(slide, left, y, right - left, 0.018, theme.rule)
 
 
-def _pick_chart(
-    charts: List[Tuple[str, str, bytes]],
-    used: set[str],
-    keywords: Sequence[str],
-) -> Optional[Tuple[str, str, bytes]]:
-    for key, title, data in charts:
-        if key in used:
+def _new_slide(prs, theme):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = theme.paper
+    return slide
+
+
+def _page(prs, theme, section, title, note=""):
+    slide = _new_slide(prs, theme)
+    _put(slide, section, LEFT, 0.36, 9.0, 0.28, theme, 13, bold=True, color=theme.accent)
+    _put(slide, f"{len(prs.slides):02}", 11.75, 0.31, 0.84, 0.36, theme, 14,
+         align=PP_ALIGN.RIGHT, color=theme.muted)
+    _put(slide, title, LEFT, 0.78, 11.85, 0.69, theme, 31, bold=True)
+    if note:
+        _put(slide, note, LEFT, 1.47, 11.85, 0.45, theme, 14, color=theme.muted)
+    return slide
+
+
+def _short_names(names):
+    shortened = [re.sub(r"(股份有限公司|有限责任公司|有限公司)$", "", name) or name for name in names]
+    return dict(zip(names, [short if shortened.count(short) == 1 else full for full, short in zip(names, shortened)]))
+
+
+def _cover(prs, theme, names, scope, source, art):
+    slide = _new_slide(prs, theme)
+    duo = theme is DUEL
+    slide.background.fill.fore_color.rgb = RGBColor.from_string("FAF6ED" if duo else "082F34")
+    if art:
+        image = slide.shapes.add_picture(io.BytesIO(art), 0, 0, prs.slide_width, prs.slide_height)
+        image.name = "双企业对照封面" if duo else "同行研究封面"
+    ink, accent = (theme.ink, theme.accent) if duo else (WHITE, _highlight(theme))
+    mode = "双企业同口径比较" if duo else "同行样本比较" if len(names) > 1 else "企业资料概况"
+    label = "竞争分析简报" if len(names) > 1 else "企业资料简报"
+    primary = names[0] if names else scope
+    short = _short_names(names)
+    _put(slide, label, LEFT, 0.70, 5.8, 0.36, theme, 16, bold=True, color=accent)
+    _put(slide, short.get(primary, primary), LEFT, 1.81, 6.49, 1.04, theme, 43, bold=True, color=ink)
+    _put(slide, mode, LEFT, 2.91, 6.49, 0.93, theme, 46, bold=True, color=accent)
+    _put(slide, primary, LEFT, 4.46, 6.45, 0.57, theme, 18, color=ink)
+    if len(names) > 1:
+        peers = "、".join(short[name] for name in names[1:4])
+        if len(names) > 4:
+            peers += f"等 {len(names) - 1} 家企业"
+        _put(slide, f"比较对象    {peers}", LEFT, 5.07, 6.38, 0.65, theme, 16, color=ink)
+    stamp = str(source.get("generated_at") or "")[:10]
+    footer = "    /    ".join(part for part in ("样例演练" if source.get("dry_run") else "", stamp) if part)
+    if footer:
+        _put(slide, footer, LEFT, 6.51, 6.2, 0.32, theme, 14, color=ink)
+
+
+_METRIC_COPY = {
+    "注册资本(万元)": "注册资本",
+    "实缴资本(万元)": "实缴资本",
+    "上榜/荣誉榜单数": "入选榜单数",
+    "发明总占比(授权+申请)": "发明授权与申请合计占比",
+    "45类商标覆盖数": "商标类别覆盖",
+    "近一年获证活跃度": "近一年获证占比",
+    "累计中标统计(全量)": "累计中标次数",
+    "当前/近12月风险项数": "存续及近12个月风险类别数",
+    "历史已结风险项数": "历史已结风险类别数",
+    "负面舆情条数(单列)": "负面舆情条数",
+}
+_DOMAIN_COPY = {
+    "工商基础": "工商登记", "经营成长": "经营资料", "人才招聘": "招聘记录", "专利创新": "专利结构",
+    "商标品牌": "商标登记", "资质壁垒": "资质认定", "市场标讯": "招投标记录", "司法风险": "司法与行政记录",
+    "舆情声誉": "公开舆情",
+}
+
+
+def _metric_name(row):
+    metric = row["metric"]
+    return _METRIC_COPY.get(metric, metric)
+
+
+def _metric_unit(row):
+    unit = row.get("unit", "")
+    if row.get("is_ratio"):
+        return ""
+    if unit.startswith("类("):
+        return "" if row.get("num_key") == "tm_class_count" else "类"
+    return unit if unit in {"万元", "次", "项", "个", "城", "件", "条", "类"} else ""
+
+
+def _value(row, name):
+    value = _display(row["displays"].get(name))
+    unit = _metric_unit(row)
+    if unit == "万元" and re.search(r"(?:[万亿]元?|元)(?:\s*(?:人民币|美元|港币|港元|欧元))?$", value.strip()):
+        return value
+    return f"{value} {unit}" if value != "-" and unit and not value.endswith(unit) else value
+
+
+def _grid(slide, theme, headers, rows, widths, *, y=2.06, rh=0.56, size=15, emphasize=1):
+    # Alternate row shading keeps long names traceable without a grid of rules.
+    for idx, values in enumerate([headers, *rows]):
+        if idx == 0 or idx % 2 == 0:
+            _rect(slide, LEFT, y, sum(widths), rh, theme.ink if idx == 0 else theme.wash)
+        x = LEFT
+        for col, (value, width) in enumerate(zip(values, widths)):
+            ink = WHITE if idx == 0 else theme.accent if col == emphasize else theme.ink
+            if value == "":
+                x += width
+                continue
+            _put(slide, value, x + 0.12, y + 0.04, width - 0.24, rh - 0.08, theme,
+                 size - 1 if idx == 0 else size, bold=idx == 0 or col == emphasize, color=ink,
+                 align=PP_ALIGN.LEFT if col == 0 else PP_ALIGN.CENTER)
+            x += width
+        y += rh
+
+
+_LEAD_KEYS = (
+    "patent_total", "invention_lic", "inv_patent_ratio_num", "winbid_total", "cert_total", "tm_valid",
+)
+
+
+def _numeric_value(row, name):
+    key = "raw_values" if row.get("is_ratio") else "values"
+    value = row.get(key, {}).get(name)
+    return value if type(value) in (int, float) and float("-inf") < value < float("inf") else None
+
+
+def _pair_gap(row, names):
+    a, b = (_numeric_value(row, name) for name in names)
+    if a is None or b is None:
+        return "-"
+    a, b = (Decimal(str(value)) for value in (a, b))
+    if row.get("is_ratio"):
+        return f"约 {abs(a - b):.1f} 个百分点"
+    unit = f" {_metric_unit(row)}" if _metric_unit(row) else ""
+    delta = format(abs(a - b), "f").removesuffix(".0")
+    return f"{delta}{unit}"
+
+
+def _comparison_title(metrics, names, default):
+    for key in ("winbid_total", "patent_total", "invention_lic"):
+        row = metrics.get(key)
+        if not row:
             continue
-        if any(kw in title for kw in keywords):
-            used.add(key)
-            return key, title, data
-    for key, title, data in charts:
-        if key not in used:
-            used.add(key)
-            return key, title, data
-    return None
+        target, *others = [_numeric_value(row, name) for name in names]
+        if target is None or not others or None in others:
+            continue
+        if target > max(others) or target < min(others):
+            direction = "高于" if target > max(others) else "低于"
+            peer = "比较企业" if len(names) == 2 else f"其余 {len(others)} 家企业"
+            label = "累计中标" if key == "winbid_total" else _metric_name(row)
+            return f"{label} {_value(row, names[0])}，{direction}{peer}"
+    return default
+
+
+def _range_plot(page, theme, row, names, x, y, width):
+    # All points on a row share the same zero and maximum, including the target.
+    target, *peers = [_numeric_value(row, name) for name in names]
+    disclosed = [value for value in peers if value is not None]
+    if target is None or not disclosed:
+        return
+    peak = max(target, *disclosed) or 1
+    start = x + width * min(disclosed) / peak
+    end = x + width * max(disclosed) / peak
+    _rect(page, x, y - 0.009, width, 0.018, theme.rule)
+    _rect(page, start - 0.025, y - 0.055, end - start + 0.05, 0.11, theme.muted)
+    _rect(page, x + width * target / peak - 0.037, y - 0.148, 0.074, 0.296, theme.accent)
+
+
+def _summary_page(prs, theme, names, short_names, rows):
+    metrics = {row["num_key"]: row for row in rows}
+    rows = [metrics[key] for key in _LEAD_KEYS
+            if key in metrics and any(metrics[key]["displays"].get(name) not in (None, "-") for name in names)]
+    if not rows:
+        return
+    if len(names) == 2:
+        page = _page(prs, theme, "关键指标并列比较    /    " + short_names[names[0]],
+                     _comparison_title(metrics, names, "两家企业的披露值与差额"),
+                     "差值为两家企业数值之差的绝对值。比例差值由原始计数推算。")
+        results = [(_metric_name(row), *(_value(row, name) for name in names), _pair_gap(row, names)) for row in rows]
+        _grid(page, theme, ("指标", *(short_names[name] for name in names), "差值"), results,
+              (3.22, 2.89, 2.89, 2.85), rh=0.68, size=18)
+    elif len(names) > 2:
+        page = _page(prs, theme, "同行披露区间    /    " + short_names[names[0]],
+                     _comparison_title(metrics, names, "目标企业与同行的披露区间"),
+                     "每行从零起算。绿色竖线表示研究企业的数值，灰色线段表示同行的最低值至最高值。")
+        results = []
+        for row in rows:
+            peer_values = [(v, name) for name in names[1:] if (v := _numeric_value(row, name)) is not None]
+            values = [_value(row, name) for _, name in sorted(peer_values)]
+            interval = "-" if not values else values[0] if values[0] == values[-1] else f"{values[0]} 至 {values[-1]}"
+            results.append((_metric_name(row), _value(row, names[0]), "", interval, f"{len(values)} / {len(names)-1} 家"))
+        _grid(page, theme, ("指标", short_names[names[0]], "相对位置", "同行披露区间", "同行覆盖"), results,
+              (2.08, 2.58, 2.32, 3.38, 1.49), rh=0.68, size=17)
+        for i, row in enumerate(rows):
+            _range_plot(page, theme, row, names, LEFT + 4.81, 2.06 + (i + 1.5) * 0.68, 2.02)
+
+
+def _insight_page(prs, theme, payload):
+    items = payload.get("data_insights") or build_data_insights(payload)
+    ordered = []
+    for item in items:
+        if not isinstance(item, Mapping):
+            continue
+        evidence, conclusion = (str(item.get(key) or "") for key in ("evidence", "conclusion"))
+        if not evidence or not conclusion:
+            continue
+        # The deck uses the most direct, already-confirmed facts rather than duplicating the full report.
+        sentence = _compose_one_sentence(evidence, conclusion, 0)
+        if has_ordered_insight_copy(sentence, {"data_insights": [item]}):
+            ordered.append((str(item.get("topic") or ""), sentence))
+    page = _new_slide(prs, theme)
+    page.background.fill.fore_color.rgb = theme.ink
+    accent = _highlight(theme)
+    _put(page, "数据洞察", LEFT, 0.47, 9.6, 0.36, theme, 15, bold=True, color=accent)
+    _put(page, f"{len(prs.slides):02}", 11.75, 0.47, 0.84, 0.36, theme, 14, align=PP_ALIGN.RIGHT, color=WHITE)
+    if not ordered:
+        _put(page, INSIGHTS_INSUFFICIENT_NOTICE, LEFT, 2.24, 11.7, 1.85, theme, 23, color=WHITE)
+        return
+    preferred = [sentence for topic, sentence in ordered if topic in {"交叉核验", "补充核查"}]
+    excerpts = preferred[:2] or [min(ordered, key=lambda item: len(item[1]))[1]]
+    _put(page, "哪些差异还需要核实", LEFT, 1.08, 11.72, 0.78, theme, 34, bold=True, color=WHITE)
+    for idx, sentence in enumerate(excerpts):
+        y = 2.18 + idx * 2.26 if len(excerpts) == 2 else 2.75
+        label = "专利权属" if "专利" in sentence else "采购项目" if "采购" in sentence else "比较依据"
+        _put(page, f"{idx + 1:02}", LEFT, y + 0.10, 1.81, 0.85, theme, 42, bold=True, color=accent)
+        _put(page, label, LEFT, y + 1.02, 2.08, 0.44, theme, 17, color=WHITE)
+        sentence = re.sub(r"。(?=\S)", "。\v", sentence, count=1)
+        _put(page, sentence, 3.00, y, 9.58, 1.92, theme, 20, color=WHITE)
+
+
+def _figure_plan(theme, rows, names):
+    """Scale each metric independently from zero. Keep the numbers in editable text."""
+    metrics = {row["num_key"]: row for row in rows
+               if any(_numeric_value(row, name) is not None for name in names)}
+    groups = [
+        ("专利结构", ("patent_total", "inv_patent_ratio_num")),
+        ("招投标记录", ("winbid_total",)) if "winbid_total" in metrics else ("标讯记录", ("bidding_total",)),
+        ("招聘情况", ("rec_current_jobs", "rec_avg_salary")),
+    ]
+    # Use other disclosed metrics when a sparse sample cannot fill two plots.
+    for alternative in (
+        ("商标登记", ("tm_valid", "tm_valid_ratio_num")),
+        ("资质认定", ("cert_total", "cert_active_ratio_num")),
+        ("公开舆情", ("news_total", "news_negative")),
+    ):
+        if sum(key in metrics for _, keys in groups for key in keys) >= 2:
+            break
+        groups.append(alternative)
+    graphics = [("cover", cover_svg(theme is DUEL), 1600)]
+    pages = []
+    for section, keys in groups:
+        group = [metrics[k] for k in keys if k in metrics]
+        if not group:
+            continue
+        for start in range(1, max(len(names), 2), 4):
+            chosen = names[:1] + names[start:start + 4]
+            if not chosen:
+                continue
+            plots = []
+            for row in group:
+                key = f"{row['num_key']}-{start}"
+                values = [_numeric_value(row, name) for name in chosen]
+                if all(x is None for x in values):
+                    continue
+                high = max((x for x in values if x is not None), default=0) or 1
+                marks = []
+                for idx, val in enumerate(values):
+                    if val is None:
+                        continue
+                    y = idx * 100 + 69
+                    color = theme.accent if idx == 0 else ("CF9987" if theme is DUEL else "82AAA9")
+                    marks.append(f'<rect x="0" y="{y}" width="660" height="14" fill="#{theme.wash}"/>')
+                    if val > 0:
+                        marks.append(f'<rect x="0" y="{y}" width="{660 * val / high}" height="14" fill="#{color}"/>')
+                height = 100 * len(values)
+                svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="660" height="{height}" '
+                       f'viewBox="0 0 660 {height}"><rect width="660" height="{height}" fill="#{theme.paper}"/>'
+                       + "".join(marks) + "</svg>")
+                graphics.append((key, svg, 660))
+                plots.append((key, row))
+            if plots:
+                pages.append((section, chosen, plots))
+    return pages, graphics
+
+
+def _chart_pages(prs, theme, pages, png_map, short_names):
+    notes = {
+        "专利结构": "发明授权占比按发明授权数除以专利总数推算。两图分别从零起算。",
+        "招投标记录": "按公开统计汇总各年度中标次数。采购方明细另按取得的标讯样本统计。",
+        "标讯记录": "按公开披露的招投标记录计数，同一项目可能发布多条公告。",
+        "商标登记": "有效商标率按有效商标数除以商标总数推算。",
+        "资质认定": "近一年获证占比按近一年取得的证书数除以证书总数推算。",
+        "公开舆情": "只计入已判定情感的公开报道。",
+        "招聘情况": "在招岗位为查询日仍开放的职位。平均薪资按招聘信息统计，单位为元／月。",
+    }
+    for section, names, plots in pages:
+        primary = names[0]
+        first = plots[0][1]
+        title = "与".join(_metric_name(row) for _, row in plots)
+        if section == "专利结构" and len(plots) == 2:
+            share = _value(plots[1][1], primary)
+            if share != "-" and _value(first, primary) != "-":
+                title = f"专利共 {_value(first, primary)}，其中发明授权占比{share}"
+        elif section == "招聘情况" and len(plots) == 2:
+            salary = _value(plots[1][1], primary)
+            if salary != "-" and _value(first, primary) != "-":
+                title = f"在招岗位 {_value(first, primary)}，平均薪资 {salary}"
+        single = len(plots) == 1
+        if single:
+            title = _metric_name(first)
+            if len(names) > 1:
+                title = f"各企业的{title}"
+        note = notes[section]
+        if single and section == "专利结构":
+            note = "按公开专利统计汇总。" if first["num_key"] == "patent_total" else "发明授权占比按发明授权数除以专利总数推算。"
+        page = _page(prs, theme, section + "    /    " + short_names[primary], title, note)
+        if single:
+            label, figure, caption = short_names[primary], _value(first, primary), _metric_name(first)
+            if section == "招投标记录" and len(names) > 1:
+                eligible = [n for n in names[1:] if _numeric_value(first, n) is not None]
+                target = _numeric_value(first, primary)
+                if eligible and target is not None:
+                    peer = min(eligible, key=lambda n: abs(target - _numeric_value(first, n)))
+                    label = "与" + short_names[peer] + "相比"
+                    figure = _pair_gap(first, (primary, peer))
+                    caption = "中标次数相同" if target == _numeric_value(first, peer) else (
+                        "研究企业多中标" if target > _numeric_value(first, peer) else "研究企业少中标")
+            _put(page, label, LEFT, 2.86, 4.45, 0.74, theme, 19, bold=True)
+            _put(page, caption, LEFT, 3.75, 4.38, 0.48, theme, 18, color=theme.muted)
+            _put(page, figure, LEFT, 4.32, 4.38, 1.12, theme, 54,
+                 bold=True, color=theme.accent)
+        for i, (key, row) in enumerate(plots):
+            x, width = (5.51, 7.08) if single else (LEFT + 6.24 * i, 5.61)
+            if not single:
+                heading = "发明授权占比" if row["num_key"] == "inv_patent_ratio_num" else _metric_name(row)
+                _put(page, heading, x, 2.32, width, 0.46, theme, 20, bold=True)
+            top, bottom = (2.31, 6.76) if single else (2.98, 6.84)
+            step = min((bottom - top) / len(names), 1.59)
+            if key in png_map:
+                pic = page.shapes.add_picture(io.BytesIO(png_map[key]), Inches(x), Inches(top),
+                                              Inches(width), Inches(step * len(names)))
+                pic.name = _metric_name(row)
+            for j, name in enumerate(names):
+                y = top + step * j
+                h = step * 0.60
+                color = theme.accent if j == 0 else theme.ink
+                _put(page, short_names[name], x, y, width * 0.57, h, theme, 17, bold=j == 0, color=color)
+                _put(page, _value(row, name), x + width * 0.58, y, width * 0.42, h, theme, 20,
+                     align=PP_ALIGN.RIGHT, color=color, bold=True)
+
+
+def _market_pages(prs, theme, forensics, short_names):
+    overlap = forensics.get("bidding_overlap") or {}
+    missing = overlap.get("missing_terminal_buyer_samples") or []
+    buyers = overlap.get("overlapping_buyers") or forensics.get("bidding_clashes") or []
+    funnels = overlap.get("bid_funnel") or []
+    distinct = overlap.get("exclusive_strongholds") or []
+    if not (missing or buyers or funnels or distinct):
+        return
+    if missing:
+        note = "部分企业缺少可识别的终端采购方，当前样本无法完整比较采购方交集。"
+    elif buyers:
+        n = overlap.get("overlapping_count") or len(buyers)
+        note = f"已识别 {n} 家重合采购方。重合仅反映采购方相同，具体项目需核对标段。"
+    elif len(funnels) > 1 and all((row.get("unique_terminal_buyers") or 0) > 0 for row in funnels) and not forensics.get("probe_errors"):
+        note = "在已识别的终端采购方样本中未见重合记录。"
+    else:
+        note = "当前样本不足以比较采购方交集。"
+    for start in range(0, max(1, len(funnels)), 6):
+        page = _page(prs, theme, "采购方样本", "哪些采购方可以比较", note)
+        if funnels:
+            funnel_rows = [(
+                short_names.get(row.get("entity"), row.get("entity")), row.get("sample_count"),
+                row.get("unique_terminal_buyers"), row.get("agencies_filtered"),
+            ) for row in funnels[start:start + 6]]
+            _grid(page, theme, ("企业", "标讯样本（条）", "终端采购方（家）", "排除代理记录（条次）"),
+                  funnel_rows, (4.38, 2.13, 2.35, 2.99), y=2.35, rh=min(0.84, 3.78 / (len(funnel_rows) + 1)), size=17)
+        if missing:
+            labels = "、".join(short_names.get(name, name) for name in missing)
+            _put(page, f"缺少采购方样本的企业 · {labels}", LEFT, 6.29, 11.85, 0.46, theme, 15,
+                 color=theme.accent)
+    if buyers:
+        page = _page(prs, theme, "采购方样本", "重合采购方举例",
+                     "按已识别样本列出代表记录。最近日期和记录数按本次样本统计。")
+        rows = [(row.get("buyer"), row.get("region"), row.get("competitor_count"), row.get("total_bids"),
+                 row.get("latest_date")) for row in buyers[:7]]
+        _grid(page, theme, ("终端采购方", "地区", "涉及企业（家）", "标讯（条）", "最近日期"),
+              rows, (5.30, 1.35, 1.62, 1.42, 2.16), rh=0.57, size=15, emphasize=0)
+    if distinct:
+        page = _page(prs, theme, "采购方样本", "仅与一家企业有记录的采购方",
+                     "下列采购方在本次标讯样本中只对应一家企业，其他合作关系需查阅更多公告。")
+        rows = [(row.get("buyer"), short_names.get(row.get("entity"), row.get("entity")), row.get("bid_count"),
+                 row.get("win_count"), row.get("latest_date")) for row in distinct[:7]]
+        _grid(page, theme, ("终端采购方", "对应企业", "标讯（条）", "中标（次）", "最近日期"),
+              rows, (4.32, 2.75, 1.44, 1.44, 1.90), rh=0.57, size=15, emphasize=0)
+
+
+def _risk_pages(prs, theme, forensics, short_names):
+    records = [
+        row for row in (forensics.get("risk_dual_matrix") or [])
+        if row.get("current_items") or row.get("historical_items")
+    ]
+    for start in range(0, len(records), 3):
+        page = _page(prs, theme, "司法与行政记录", "近期记录与历史记录",
+                     "每家列示近期和历史记录各最多两类。裁判、公告及执行记录应按原文核对案件角色。")
+        for idx, row in enumerate(records[start:start + 3]):
+            y = 2.10 + idx * 1.53
+            name = row.get("entity")
+            _put(page, short_names.get(name, name), LEFT, y, 2.85, 0.65, theme, 18, bold=True)
+            for key, heading, x in (("current_items", "近期及存续", 3.79), ("historical_items", "历史记录", 8.34)):
+                _put(page, heading, x, y, 2.78, 0.29, theme, 12, bold=True, color=theme.accent)
+                labels = [str(item["label"]) for item in (row.get(key) or [])[:2] if item.get("label")]
+                # A dedicated date column keeps both engines from wrapping ISO dates at a hyphen.
+                entries: list[tuple[str, str]] = []
+                for label in labels or ["-"]:
+                    match = re.fullmatch(r"(.+?)（(?:历史)?最新\s+(\d{4}-\d{2}-\d{2})(?:[；;]\s*([^）]+))?）", label)
+                    if match:
+                        record, date, detail = match.groups()
+                        entries.append((f"{record}（{detail}）" if detail else record, date))
+                    else:
+                        entries.append((label, ""))
+                if any(date for _, date in entries):
+                    _put(page, "最近日期", x + 2.86, y, 1.38, 0.29, theme, 12, bold=True,
+                         color=theme.accent, align=PP_ALIGN.RIGHT)
+                for i, (label, date) in enumerate(entries):
+                    top = y + 0.34 + i * 0.50
+                    _put(page, label, x, top, 2.78 if date else 4.24, 0.46, theme, 14)
+                    if date:
+                        _put(page, date, x + 2.86, top, 1.38, 0.46, theme, 13,
+                             color=theme.muted, align=PP_ALIGN.RIGHT)
+            _rule(page, y + 1.42, theme)
+
+
+_OFFICIAL_SCOPE = {
+    "专利总数": "公开专利统计合计",
+    "商标总数": "公开商标统计合计",
+    "有效商标数": "按商标的有效状态统计",
+    "45类商标覆盖数": "已覆盖的国际商标分类数／全部 45 类",
+    "资质证书数": "已披露的资质证书数量",
+    "近一年获证数": "按获证日期统计近一年数量",
+    "招投标记录总量": "公开招投标活动记录，含采购和中标角色",
+    "累计中标统计": "各年度中标统计合计",
+    "在招岗位数": "按查询时仍开放的岗位统计",
+    "舆情统计总量": "含正面、中立、负面和情感未知记录。同业比较使用已判定情感的记录。",
+    "负面舆情统计": "按已判定为负面的记录单独统计",
+}
+
+
+def _metric_heading(rows):
+    subjects = {
+        "专利": "专利", "商标": "商标", "资质": "资质", "获证": "资质", "中标": "招投标",
+        "招投标": "招投标", "在招": "招聘", "舆情": "舆情",
+    }
+    domains = [domain for word, domain in subjects.items() if any(word in label for label, *_ in rows)]
+    return "、".join(dict.fromkeys(domains)) or "公开指标及统计口径"
+
+
+def _official_metrics_pages(prs, theme, metrics, primary):
+    rows = [
+        (str(item["label"]), _display(item.get("value")), _OFFICIAL_SCOPE.get(item["label"], item.get("hint") or ""))
+        for item in metrics if isinstance(item, Mapping) and item.get("label")
+    ]
+    widths = (2.85, 3.25, 5.75)
+    row_height = 0.68
+    for start in range(0, len(rows), 6):
+        slide = _page(prs, theme, "目标企业公开统计", _metric_heading(rows[start:start + 6]), primary)
+        values = [("指标", "披露值", "统计口径"), *rows[start:start + 6]]
+        table = slide.shapes.add_table(len(values), 3, Inches(LEFT), Inches(2.07), Inches(sum(widths)),
+                                       Inches(row_height * len(values))).table
+        table.first_row = table.horz_banding = False
+        for column, width in zip(table.columns, widths):
+            column.width = Inches(width)
+        for idx, row in enumerate(values):
+            table.rows[idx].height = Inches(row_height)
+            for col, text in enumerate(row):
+                cell = table.cell(idx, col)
+                # PowerPoint reads alignment from tcPr and expects borders before the fill.
+                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+                for side in ("lnL", "lnR", "lnT", "lnB"):
+                    line = OxmlElement(f"a:{side}")
+                    line.append(OxmlElement("a:noFill"))
+                    cell._tc.get_or_add_tcPr().append(line)
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = theme.ink if idx == 0 else theme.wash if idx % 2 == 0 else theme.paper
+                cell.margin_left = cell.margin_right = Inches(0.12)
+                cell.margin_top = cell.margin_bottom = Inches(0.04)
+                _format_text(cell.text_frame, text, widths[col] - 0.24, row_height - 0.08, theme,
+                             15, bold=idx == 0 or col == 1, color=WHITE if idx == 0 else theme.accent if col == 1 else None)
+
+
+
+_INDEX_LABELS = {
+    "资本规模(注册)": "注册资本", "专利存量规模": "专利总数", "发明授权深度": "发明授权",
+    "有效商标品牌": "有效商标", "资质证书壁垒": "资质证书", "招投标活跃度": "招投标",
+    "招聘人才动能": "在招岗位", "行业榜单认可": "入选榜单", "团队与经营体量": "人员规模",
+}
+
+
+def _appendix(prs, theme, entities, short_names, rows, radar=None):
+    if not entities:
+        return
+    axes = [item["name"] for item in (radar or {}).get("indicators", [])]
+    series = {item["name"]: item.get("raw_scores", {}) for item in (radar or {}).get("series", [])}
+    for start in range(0, len(entities), 5):
+        page = _page(prs, theme, "比较范围", "纳入比较的企业", "企业名称下方列出有数据的业务主题占比。")
+        batch = entities[start:start + 5]
+        width = 7.34 / max(1, len(axes))
+        for i, key in enumerate(axes):
+            _put(page, _INDEX_LABELS.get(key, key), 5.25 + i * width, 2.11, width, 0.48,
+                 theme, 14, bold=True, align=PP_ALIGN.CENTER)
+        for i, entity in enumerate(batch):
+            y = 2.78 + i * min(1.06, 3.65 / len(batch))
+            label = "研究企业" if start + i == 0 else "同行企业"
+            _put(page, entity["name"], LEFT, y, 4.41 if axes else 11.8, 0.36, theme, 16, bold=True)
+            pct = entity.get("coverage_pct")
+            coverage = "-" if pct is None else f"{pct}%"
+            _put(page, f"{label}    /    主题覆盖 {coverage}", LEFT, y + 0.38, 4.41, 0.29, theme, 12, color=theme.muted)
+            for j, key in enumerate(axes):
+                value = series.get(entity["name"], {}).get(key)
+                x = 5.25 + j * width
+                strong = value == 100
+                if value is not None:
+                    _rect(page, x + 0.026, y, width - 0.052, 0.64, theme.accent if strong else theme.wash)
+                _put(page, _display(value), x, y, width, 0.64, theme, 17, align=PP_ALIGN.CENTER,
+                     color=WHITE if strong else theme.ink, bold=strong)
+        if axes:
+            _put(page, "各列按样本内最高值折算为 100。最高值大于零时，低于 10 的刻度按 10 显示。横杠表示无披露值。",
+                 LEFT, 6.58, 11.85, 0.49, theme, 13, color=theme.muted)
+    # Similar domains share a page. Keeping the target in each column group makes large comparisons readable.
+    domain_groups = (
+        ("工商基础", "经营成长"), ("人才招聘",), ("专利创新",), ("商标品牌",), ("资质壁垒",),
+        ("市场标讯", "司法风险", "舆情声誉"),
+    )
+    names = [entity["name"] for entity in entities]
+    for start in range(1, max(2, len(names)), 3):
+        selected = [names[0], *names[start:start + 3]]
+        for domains in domain_groups:
+            relevant = [row for row in rows if row["category"] in domains and row["metric"] != "风险时效分层研判"
+                        and any(row["displays"].get(name) not in (None, "-") for name in selected)]
+            # Avoid isolated two- or three-line continuations on an otherwise empty slide.
+            span = (len(relevant) + 1) // 2 if 8 <= len(relevant) <= 14 else 7
+            for offset in range(0, len(relevant), span):
+                subset = relevant[offset:offset + span]
+                title = "、".join(_DOMAIN_COPY[domain] for domain in dict.fromkeys(row["category"] for row in subset))
+                page = _page(prs, theme, "指标附录", title, "横杠表示本次未取得对应数值。0 表示原始统计为零。")
+                results = [(_metric_name(row), *(_value(row, name) for name in selected)) for row in subset]
+                _grid(page, theme, ("指标", *(short_names[name] for name in selected)), results,
+                      (3.60, *((11.85 - 3.60) / len(selected),) * len(selected)), rh=min(0.81, 4.90 / (len(subset) + 1)), size=16)
+
+
+def _scope_pages(prs, theme, source):
+    quality = source.get("quality_report") or {}
+    coverage = quality.get("detail_coverage") or []
+    sections, total = quality.get("populated_sections"), quality.get("total_sections")
+    hygiene = source.get("data_hygiene") or {}
+    note = str(quality.get("scope_note") or "").strip()
+    if not note and sections is not None and total:
+        note = f"已有记录的业务主题 {sections} / {total} 项。"
+    for start in range(0, max(1, len(coverage)), 6):
+        page = _page(prs, theme, "数据说明", "数据来源与口径", note)
+        stamp = str(source.get("generated_at") or "")[:10]
+        _put(page, "公开工商资料、专利及商标登记、资质认定、招投标公告、招聘、司法及舆情记录"
+             + (f" · 整理日期 {stamp}" if stamp else ""),
+             LEFT, 2.08, 11.83, 0.46, theme, 17, bold=True)
+        if coverage:
+            rows = [(row.get("scope"), row.get("fetched"), row.get("total"),
+                     "本次明细已取齐" if row.get("status") == "complete" else "按已取得的明细解读")
+                    for row in coverage[start:start + 6]]
+            _grid(page, theme, ("明细类型", "本次取得", "统计总量", "范围说明"), rows,
+                  (4.29, 1.62, 1.62, 4.32), y=2.61, rh=0.44, size=15)
+        agencies = hygiene.get("agencies_filtered")
+        notes = [
+            "比例由原始计数推算，以「约」标示。公开累计中标次数和标讯明细样本分别列示。",
+            "重合采购方统计排除识别为代理机构的记录。"
+            if agencies is None else f"重合采购方统计已排除识别为代理机构的记录 {agencies} 条次。",
+        ]
+        _put(page, "\v".join(notes), LEFT, 6.04, 11.85, 0.65, theme, 14, color=theme.muted)
 
 
 def build_benchmark_deck(
     payload: Mapping[str, Any],
     output_path: pathlib.Path,
     *,
-    html_text: Optional[str] = None,
+    html_text: str | None = None,
 ) -> pathlib.Path:
-    """Build 10-slide 16:9 Executive Competitive Benchmark Deck (.pptx) with embedded 2x Retina charts."""
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    """Build a scene-specific 16:9 report without changing the chart or data contracts."""
+    source = payload.get("data_source") or {}
     core = payload.get("core_analysis") or {}
-    data_source = payload.get("data_source") or {}
-    en = data_source.get("enabled_modules") or {}
-    dry_run = bool(data_source.get("dry_run"))
+    dry_run = bool(source.get("dry_run"))
     model = core.get("competitor_benchmark") or build_competitor_benchmark_model(payload, dry_run=dry_run)
     model = enrich_benchmark_structural_ratios(dict(model))
     forensics = core.get("comp_forensics")
-    deep_on = bool(
-        forensics.get("deep_probe_enabled")
-        if isinstance(forensics, Mapping) and "deep_probe_enabled" in forensics
-        else en.get("deep_probe_enabled", True)
-    )
     if not isinstance(forensics, Mapping):
-        forensics = build_comp_forensics(model, dry_run=dry_run, deep_probe_enabled=deep_on)
-    elif not any(g.get("metric") == "发明专利占比" for g in (forensics.get("gap_matrix") or [])):
-        forensics = build_comp_forensics(
-            model,
-            probe_result={
-                "probed_entities": forensics.get("probed_entities", 0),
-                "hidden_links": forensics.get("hidden_links", []),
-                "bidding_clashes": forensics.get("bidding_clashes", []),
-                "errors": forensics.get("probe_errors", []),
-            },
-            dry_run=dry_run,
-            deep_probe_enabled=deep_on,
-        )
+        enabled = (source.get("enabled_modules") or {}).get("deep_probe_enabled", True)
+        forensics = build_comp_forensics(model, dry_run=dry_run, deep_probe_enabled=bool(enabled))
 
-    # Extract pre-rendered static SVGs from HTML dashboard and batch-rasterize in ONE Playwright call (2x Retina)
-    src_html = html_text if (isinstance(html_text, str) and "<svg" in html_text) else render_sandbox_html(payload)
-    svg_entries = _extract_static_svgs(src_html)
-    png_map = _rasterize_svgs_to_png_bytes([(k, svg, w) for k, _, svg, w in svg_entries])
-    charts: List[Tuple[str, str, bytes]] = [
-        (k, title, png_map[k]) for k, title, _, _ in svg_entries if k in png_map
-    ]
-    used_charts: set[str] = set()
-
-    hygiene_text = str((data_source.get("data_hygiene") or {}).get("summary_text") or "")
-    entities: List[Dict[str, Any]] = list(model.get("entities") or [])
-    entity_names: List[str] = list(model.get("entity_names") or [])
-    matrix_rows: List[Dict[str, Any]] = list(model.get("matrix_rows") or [])
-    battlecards: List[Dict[str, Any]] = list(model.get("battlecards") or [])
-    mode = model.get("mode", "single_baseline")
-    primary_name = str(model.get("primary_name") or "目标企业")
-    status_tag = "样例演练" if data_source.get("dry_run") else "真实采集"
-    total_slides = 10
-
+    entities = model.get("entities") or []
+    names = [entity["name"] for entity in entities]
+    short_names = _short_names(names)
+    rows = model.get("matrix_rows") or []
+    theme = DUEL if len(names) == 2 else COHORT
+    # html_text remains accepted for existing callers; both formats use the benchmark model.
+    pages, graphics = _figure_plan(theme, rows, names)
+    png_map = _rasterize_svgs_to_png_bytes(graphics)
     prs = Presentation()
-    prs.slide_width = Inches(13.333)
-    prs.slide_height = Inches(7.5)
-    blank = prs.slide_layouts[6]
-
-    # Slide 1: Cover
-    s1 = prs.slides.add_slide(blank)
-    cov_bg = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(7.5))
-    cov_bg.fill.solid()
-    cov_bg.fill.fore_color.rgb = NAVY
-    cov_bg.line.fill.background()
-    accent = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.8), Inches(1.7), Inches(0.14), Inches(3.3))
-    accent.fill.solid()
-    accent.fill.fore_color.rgb = SKY
-    accent.line.fill.background()
-
-    title_tb = s1.shapes.add_textbox(Inches(1.2), Inches(1.8), Inches(11.0), Inches(1.5))
-    ttf = title_tb.text_frame
-    ttf.word_wrap = True
-    tp = ttf.paragraphs[0]
-    tp.text = f"{_clip(primary_name, 30)}\n{'竞品多维业态攻防汇报' if mode == 'multi_benchmark' else '单企业竞争基准事实画像'}"
-    tp.font.name = "Microsoft YaHei"
-    tp.font.size = Pt(34)
-    tp.font.bold = True
-    tp.font.color.rgb = WHITE
-
-    sub_tb = s1.shapes.add_textbox(Inches(1.2), Inches(3.85), Inches(10.8), Inches(1.3))
-    stf = sub_tb.text_frame
-    stf.word_wrap = True
-    sp1 = stf.paragraphs[0]
-    scope_desc = f"对比主体：{' vs '.join(entity_names[:5])}" if mode == "multi_benchmark" else "单企业 7 域客观基准（工商 / 经营 / 专利 / 商标 / 资质 / 标讯 / 舆情）"
-    sp1.text = _clip(scope_desc, 90)
-    sp1.font.name = "Microsoft YaHei"
-    sp1.font.size = Pt(15)
-    sp1.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
-
-    sp2 = stf.add_paragraph()
-    sp2.text = f"生成时间：{str(data_source.get('generated_at', '-'))[:19]}  |  状态：{status_tag}  |  数据来源：7 大业务域公开数据"
-    sp2.font.name = "Microsoft YaHei"
-    sp2.font.size = Pt(11)
-    sp2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
-    sp2.space_before = Pt(12)
-
-    # Slide 2: Executive Overview & Scope
-    s2 = prs.slides.add_slide(blank)
-    _add_header(s2, "管理层摘要与对标口径", "严守客观口径：总量与结构性质量比率并重，缺失标注 '-'，单企基准不做排名定级", 2, total_slides)
-    _add_card(
-        s2, 0.55, 1.18, 12.23, 1.38, "核心口径与首步核查声明",
-        [
-            str(model.get("methodology_note") or "-"),
-            hygiene_text or f"纳入分析主体共 {len(entities)} 家：{', '.join(entity_names)}",
-        ],
-        fill_color=AMBER_BG,
-        max_lines=3,
-        font_pt=10.0,
-    )
-    card_w = 12.23 / max(1, min(4, len(entities))) - 0.12
-    for idx, ent in enumerate(entities[:4]):
-        _add_card(
-            s2, 0.55 + idx * (card_w + 0.15), 2.75, card_w, 4.18,
-            ent["name"],
-            [
-                f"角色：{'研究主企' if ent['role'] == 'primary' else '对标竞品'}（{ent['source_tag']}）",
-                f"工商确认：{'已确认' if ent['resolved'] else '待核验'} | 覆盖 {ent['coverage_pct']}%",
-                f"专利：{ent.get('patent_total') if ent.get('patent_total') is not None else '-'} 件 | 发明占比 {ent.get('inv_patent_ratio_display', '-')}",
-                f"商标：有效 {ent.get('tm_valid') if ent.get('tm_valid') is not None else '-'} 件 | 有效率 {ent.get('tm_valid_ratio_display', '-')}",
-                f"资质：{ent.get('cert_total') if ent.get('cert_total') is not None else '-'} 项 | 近一年获证率 {ent.get('cert_active_ratio_display', '-')}",
-                f"标讯：{ent.get('bidding_total') if ent.get('bidding_total') is not None else '-'} 条 | 负面舆情 {ent.get('news_negative') if ent.get('news_negative') is not None else '-'} 条",
-            ],
-            max_lines=6,
-            font_pt=10.0,
-        )
-
-    # Slide 3: 7-Dim Matrix Table (Raw Totals + Structural Quality Ratios)
-    s3 = prs.slides.add_slide(blank)
-    _add_header(s3, "7 维核心指标与结构性质量比率总表", "兼顾绝对规模与结构比率（发明专利占比 / 有效商标率 / 近一年获证活跃度），客观衡量专精与大型主体", 3, total_slides)
-    key_metrics = [
-        r for r in matrix_rows
-        if r["metric"] in {
-            "注册资本(万元)", "人员规模", "公开融资次数",
-            "专利总数", "发明授权数", "发明专利占比",
-            "商标总数", "有效商标数", "有效商标率",
-            "资质证书总数", "近一年获证活跃度",
-            "招投标记录总量", "负面舆情条数(单列)",
-        }
-    ][:13]
-    t3_headers = ["分类", "指标", "单位/口径"] + [e[:12] for e in entity_names[:4]]
-    t3_rows = [
-        [r["category"], r["metric"], r["unit"]] + [str(r["displays"].get(en, "-")) for en in entity_names[:4]]
-        for r in key_metrics
-    ]
-    _add_table(s3, 0.55, 1.15, 12.23, t3_headers, t3_rows, row_h=0.38)
-
-    # Slide 4: Multi-Dimension Radar / Primary Factual Profile (2x Retina Chart #1)
-    s4 = prs.slides.add_slide(blank)
-    _add_header(
-        s4,
-        "多维能力刻度雷达与结构性比率总览" if mode == "multi_benchmark" else "单企业外部域公开事实概览",
-        "雷达仅反映样本池内部归一化相对刻度，不构成全行业排名；下方同步列出结构性质量比率",
-        4,
-        total_slides,
-    )
-    ch1 = _pick_chart(charts, used_charts, ("雷达", "公开事实数量", "覆盖度"))
-    if ch1:
-        _add_chart_card(s4, 0.55, 1.15, 12.23, 3.85, ch1[1], ch1[2])
-    else:
-        _add_card(s4, 0.55, 1.15, 12.23, 3.85, "多维能力概览", ["当前未返回足够可绘制图表数据。"])
-
-    ratio_lines = [
-        f"{e['name'][:14]}：发明占比 {e.get('inv_patent_ratio_display', '-')} ｜ 有效商标率 {e.get('tm_valid_ratio_display', '-')} ｜ 近一年获证率 {e.get('cert_active_ratio_display', '-')}"
-        for e in entities[:4]
-    ]
-    _add_card(
-        s4, 0.55, 5.15, 7.15, 1.80, "结构性质量比率横向对照（标“约”为推算值）",
-        ratio_lines or ["暂无结构性质量比率数据。"],
-        max_lines=4,
-        font_pt=9.5,
-    )
-    _add_card(
-        s4, 7.90, 5.15, 4.88, 1.80, "口径防误读提示",
-        [
-            "发明申请与发明授权分列统计，不混为一谈。",
-            "结构性比率从原始计数推算，便于专精企业与大型集团公平对标。",
-            "缺失指标保留“-”，绝不补零拉低均值。",
-        ],
-        fill_color=AMBER_BG,
-        max_lines=3,
-        font_pt=9.5,
-    )
-
-    # Slide 5: Patent Scale & Structural Quality Visuals (2x Retina Charts #2 & #3)
-    s5 = prs.slides.add_slide(blank)
-    _add_header(s5, "知识产权规模与结构含金量可视化", "总量对比识别体量差距，结构比率对比识别技术含金量与资产有效率", 5, total_slides)
-    ch2 = _pick_chart(charts, used_charts, ("专利总量", "结构性质量比率", "舆情情感"))
-    ch3 = _pick_chart(charts, used_charts, ("发明专利占比", "有效商标率", "舆情情感", "覆盖度"))
-
-    pat_notes = [
-        f"{e['name'][:12]}：专利 {e.get('patent_total') if e.get('patent_total') is not None else '-'} 件 / 发明授权 {e.get('invention_lic') if e.get('invention_lic') is not None else '-'} 件"
-        for e in entities[:4]
-    ]
-    qual_notes = [
-        f"{e['name'][:12]}：发明占比 {e.get('inv_patent_ratio_display', '-')} / 有效商标率 {e.get('tm_valid_ratio_display', '-')} / 近一年获证率 {e.get('cert_active_ratio_display', '-')}"
-        for e in entities[:4]
-    ]
-    if ch2:
-        _add_chart_card(s5, 0.55, 1.15, 8.20, 2.82, ch2[1], ch2[2])
-    else:
-        _add_card(s5, 0.55, 1.15, 8.20, 2.82, "专利与知产规模基线", pat_notes)
-    _add_card(s5, 8.95, 1.15, 3.83, 2.82, "知产体量核心事实", pat_notes or ["暂无专利计数。"], max_lines=5, font_pt=9.5)
-
-    if ch3:
-        _add_chart_card(s5, 0.55, 4.12, 8.20, 2.82, ch3[1], ch3[2])
-    else:
-        _add_card(s5, 0.55, 4.12, 8.20, 2.82, "结构性质量比率基线", qual_notes)
-    _add_card(s5, 8.95, 4.12, 3.83, 2.82, "结构性质量比率解读", qual_notes or ["暂无比率数据。"], max_lines=5, font_pt=9.5)
-
-    # Slide 6: Operation Scale & Bidding Activity (Table + 2x Retina Chart #4)
-    s6 = prs.slides.add_slide(blank)
-    _add_header(s6, "经营体量、融资历程与市场标讯活跃度", "公开招投标总量反映市场收录活跃度，不等同企业营收或中标份额", 6, total_slides)
-    t6_headers = ["主体名称", "注册资本", "人员规模", "年营业额", "融资次数", "招投标总量"]
-    t6_rows = [
-        [
-            e["name"], e["reg_capital_display"], e["staff_display"], e["turnover_display"],
-            str(e["financing_count"]) if e["financing_count"] is not None else "-",
-            str(e["bidding_total"]) if e["bidding_total"] is not None else "-",
-        ]
-        for e in entities[:5]
-    ]
-    t6_row_h = 0.36
-    _add_table(s6, 0.55, 1.15, 12.23, t6_headers, t6_rows, row_h=t6_row_h)
-    y_bot = min(3.75, 1.15 + (len(t6_rows) + 1) * t6_row_h + 0.22)
-    h_bot = max(2.90, 6.95 - y_bot)
-
-    ch4 = _pick_chart(charts, used_charts, ("招投标", "标讯", "舆情", "覆盖度"))
-    if ch4:
-        _add_chart_card(s6, 0.55, y_bot, 8.20, h_bot, ch4[1], ch4[2])
-        _add_card(
-            s6, 8.95, y_bot, 3.83, h_bot, "标讯与经营交叉提示",
-            [
-                "公开营业额/人员区间与标讯活跃度来自不同统计口径，不可直接相除估算人均产值。",
-                "高标讯活跃度应结合中标区域与标的物明细核查实际交付半径。",
-                "如标讯数量与近一年获证活跃度同向走高，通常对应政企/行业客户拓展加速。",
-            ],
-            fill_color=AMBER_BG,
-            max_lines=4,
-            font_pt=9.5,
-        )
-    else:
-        _add_card(
-            s6, 0.55, y_bot, 12.23, min(2.0, h_bot), "标讯与经营交叉提示",
-            [
-                "公开营业额/人员区间与招投标活跃度可能来自不同统计年度与工商/公示来源，不可直接相除得出人均产值。",
-                "高标讯活跃度应结合中标区域与标的物明细核查实际交付半径。",
-            ],
-            fill_color=AMBER_BG,
-        )
-
-    # Slide 7: News Sentiment & Risk Matrix (No netting!)
-    s7 = prs.slides.add_slide(blank)
-    _add_header(s7, "舆情声誉与风险红黄灯矩阵", "严格遵从负面单列核验原则：绝不使用正面声量抵消负面舆情记录", 7, total_slides)
-    t7_headers = ["主体名称", "舆情统计总量", "正面舆情", "中立舆情", "负面舆情(重点核验)", "覆盖与合规提示"]
-    t7_rows = [
-        [
-            e["name"],
-            str(e["news_total"]) if e["news_total"] is not None else "-",
-            str(e["news_positive"]) if e["news_positive"] is not None else "-",
-            str(e["news_neutral"]) if e["news_neutral"] is not None else "-",
-            str(e["news_negative"]) if e["news_negative"] is not None else "-",
-            "需抽样核查负面正文" if isinstance(e["news_negative"], int) and e["news_negative"] > 0 else ("明确返回 0 条负面" if e["news_negative"] == 0 else "舆情维度未返回"),
-        ]
-        for e in entities[:6]
-    ]
-    _add_table(s7, 0.55, 1.25, 12.23, t7_headers, t7_rows, row_h=0.52)
-
-    # Slide 8: Competitor Battlecards
-    s8 = prs.slides.add_slide(blank)
-    _add_header(s8, "竞品深度攻防 Battlecard", "逐家提炼定量差异事实、结构比率信号与一线核查重点", 8, total_slides)
-    if battlecards:
-        bw = 12.23 / max(1, min(3, len(battlecards))) - 0.14
-        for idx, b in enumerate(battlecards[:3]):
-            _add_card(
-                s8, 0.55 + idx * (bw + 0.18), 1.25, bw, 5.7, b["enterprise"],
-                [
-                    f"来源与覆盖：{b['source_tag']} / 维度覆盖 {b['coverage_pct']}%",
-                    f"竞品数值较高项：{b['higher_count_facts']}",
-                    f"主企数值较高项：{b['primary_higher_facts']}",
-                    f"风险与缺口：{b['risk_and_gaps']}",
-                    f"核查重点：{b['field_focus']}",
-                ],
-                max_lines=6,
-                font_pt=10.0,
-            )
-    else:
-        _add_card(
-            s8, 0.55, 1.35, 12.23, 5.2, "单企业基线事实观察（未纳入同行对标池）",
-            [
-                "当前报告仅针对目标单企开展 7 域事实梳理，不生成竞品攻防 Battlecard 或相对差异结论。",
-                "如需开展 1 vs N 横向对标，可补充 1–4 家对标竞品名单后重新生成完整攻防矩阵。",
-            ],
-        )
-
-    # Slide 9: Action Roadmap + Multi-Dim Gap Highlights (+ Opt-In Hidden Links & Bidding Clashes)
-    s9 = prs.slides.add_slide(blank)
-    if deep_on:
-        hlinks = list(forensics.get("hidden_links") or [])
-        clashes = list(forensics.get("bidding_clashes") or [])
-        probed_n = int(forensics.get("probed_entities") or 0)
-        _add_header(s9, "差异化定位与隐蔽关联/招采交锋核验", "结合多维差距亮点与工商股权/招投标深度排查线索", 9, total_slides)
-        gap_lines = (
-            [f"相对优势：{x}" for x in (forensics.get("strength_highlights") or [])[:3]]
-            + [f"客观差距：{x}" for x in (forensics.get("gap_highlights") or [])[:3]]
-        ) or [
-            "核查对标池中维度覆盖率低于 80% 主体的关键字段缺口。",
-            "对舆情负面大于 0 的主体，进一步调取公开舆情明细区分诉讼/合规与传播噪音。",
-            "核对招投标明细中的主要客户与单笔金额区间，区分代理或联合体中标。",
-        ]
-        _add_card(s9, 0.55, 1.3, 5.9, 5.5, "多维差距亮点与尽调重点", gap_lines)
-        probe_lines: List[str] = []
-        if hlinks:
-            probe_lines.extend([f"【表面竞品关联】{x['pair']}：{x['link_type']}（{x['evidence']}）" for x in hlinks[:3]])
-        else:
-            probe_lines.append(f"股权/高管关联排查：已穿透 {probed_n} 家主体，暂未检出表面竞品实为关联方线索。" if probed_n >= 2 else "单企基线模式无跨主体配对关联核验。")
-        if clashes:
-            probe_lines.extend([f"【同买家交锋】{c['buyer']}：{c['participants']}" for c in clashes[:3]])
-        else:
-            probe_lines.append("招采正面交锋排查：当前样本暂未检出同买家直接交锋记录。" if probed_n >= 2 else "补充对标竞品后可自动穿透共同采购买家。")
-        _add_card(s9, 6.8, 1.3, 5.98, 5.5, "表面竞品关联方与同买家交锋排查", probe_lines, fill_color=AMBER_BG if (hlinks or clashes) else CARD_BG)
-    else:
-        _add_header(s9, "差异化竞争定位与下一步尽调路线", "围绕多维差距、结构比率与高频标讯区域开展精准业务核验", 9, total_slides)
-        gap_lines = (
-            [f"相对优势：{x}" for x in (forensics.get("strength_highlights") or [])[:3]]
-            + [f"客观差距：{x}" for x in (forensics.get("gap_highlights") or [])[:3]]
-        ) or [
-            "核查对标池中维度覆盖率低于 80% 主体的关键字段缺口。",
-            "对舆情负面大于 0 的主体，进一步调取公开舆情明细区分诉讼/合规与传播噪音。",
-            "核对招投标明细中的主要客户与单笔金额区间，区分代理或联合体中标。",
-        ]
-        _add_card(s9, 0.55, 1.3, 5.9, 5.5, "阶段一：多维差距与口径校准", gap_lines)
-        _add_card(
-            s9, 6.8, 1.3, 5.98, 5.5, "阶段二：商业协同与客群跟进",
-            [
-                "使用同目录《竞品多维横向对标矩阵.xlsx》在商务/产品评审会直接复核定量与结构比率差异。",
-                "打开《竞品雷达对比沙盘.html》交互勾选核心竞品进行管理层实时推演。",
-                "若发现新竞品主体，随时追加至对标名单并重渲染终稿。",
-            ],
-        )
-
-    # Slide 10: Scope & Compliance
-    s10 = prs.slides.add_slide(blank)
-    _add_header(s10, "数据来源、审计口径与免责边界", "确保交付内容满足证据可回溯与不跨边界外推要求", 10, total_slides)
-    _add_card(
-        s10, 0.55, 1.3, 12.23, 5.4, "合规与客观性声明",
-        [
-            "1. 数据来源：公开企业大数据服务（工商 / 经营 / 专利 / 商标 / 标讯 / 舆情 / 资质）。",
-            "2. 缺失与零值：'-' 表示接口未返回或未披露；'0' 表示接口明确返回为零，绝不混用。",
-            "3. 结构比率口径：发明专利占比、有效商标率、近一年获证活跃度均基于原始计数推算并标注“约”，不得再二次舍入计算。",
-            "4. 单企基线防线：仅有单个分析主体时，本套件严禁生成排名、领先性、份额或竞争力定级结论。",
-            "5. 负面舆情原则：负面舆情记录单列警示，不使用正面新闻数量抵消负面风险。",
-        ],
-        fill_color=AMBER_BG,
-    )
-
-    prs.save(output_path)
+    prs.slide_width, prs.slide_height = Inches(SLIDE_WIDTH), Inches(SLIDE_HEIGHT)
+    _cover(prs, theme, names, model.get("primary_name") or (payload.get("subject") or {}).get("enterprise"), source, png_map.get("cover"))
+    _summary_page(prs, theme, names, short_names, rows)
+    _chart_pages(prs, theme, pages, png_map, short_names)
+    _insight_page(prs, theme, payload)
+    _market_pages(prs, theme, forensics, short_names)
+    _risk_pages(prs, theme, forensics, short_names)
+    _official_metrics_pages(prs, theme, payload.get("metrics") or [], names[0] if names else "")
+    _appendix(prs, theme, entities, short_names, rows, model.get("radar"))
+    _scope_pages(prs, theme, source)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    prs.save(str(output_path))
     return output_path

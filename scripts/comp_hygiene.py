@@ -87,11 +87,14 @@ def clean_raw_domain_data(data: Mapping[str, Any]) -> Tuple[Dict[str, Any], Dict
     removed_rows = 0
 
     for domain, list_key, kfields in (
+        ("bidding", "bidding_info", ("biddingId", "title", "publishDate")),
         ("bidding", "bids", ("biddingId", "title", "biddingPublishTime")),
         ("enterprise", "holders", ("name", "holderName", "股东名称")),
         ("enterprise", "investments", ("name", "entName", "被投资企业")),
+        ("enterprise", "persons", ("name", "personName", "姓名", "position")),
         ("enterprise", "main_persons", ("name", "personName", "姓名", "position")),
         ("operation", "rankings", ("rankingName", "name", "year")),
+        ("qualification", "enterpriseQualifications", ("qualificationType", "qualificationLevel", "publishYear", "agency")),
     ):
         sub = cleaned.get(domain)
         if isinstance(sub, Mapping) and isinstance(sub.get(list_key), list):
@@ -111,6 +114,7 @@ def audit_benchmark_entities(
     *,
     peer_audit: Optional[Mapping[str, Any]] = None,
     raw_list_stats: Optional[Mapping[str, int]] = None,
+    agencies_filtered: int = 0,
 ) -> Dict[str, Any]:
     """Validate comparable metrics across benchmark entities without fabricating missing values."""
     anomalies: List[Dict[str, str]] = list((peer_audit or {}).get("anomalies") or [])
@@ -123,8 +127,12 @@ def audit_benchmark_entities(
             ("invention_lic", "发明授权数"),
             ("tm_total", "商标总数"),
             ("tm_valid", "有效商标数"),
+            ("tm_class_count", "45类商标覆盖数"),
             ("cert_total", "资质证书总数"),
+            ("ent_qual_total", "权威资质认定数"),
             ("bidding_total", "招投标总量"),
+            ("winbid_total", "累计中标统计"),
+            ("rec_current_jobs", "在招岗位数"),
             ("news_total", "舆情总量"),
             ("news_negative", "负面舆情数"),
             ("financing_count", "融资次数"),
@@ -151,9 +159,38 @@ def audit_benchmark_entities(
     dedup_removed = int(rl.get("removed_rows") or 0) + int(pa.get("self_removed") or 0) + int(pa.get("peer_duplicates_removed") or 0)
     clean_records = max(0, raw_records - dedup_removed)
 
+    findings_and_actions: List[Dict[str, str]] = []
+    if dedup_removed > 0:
+        findings_and_actions.append({
+            "问题类型": "自比与重复明细去重",
+            "发现情况": f"在原始 {raw_records} 条记录及竞品名单中检出 {dedup_removed} 条重复、自比或变体条目。",
+            "处理方式": f"已按主体主键与公告/资质主键自动去重归并，保留 {clean_records} 条唯一有效记录进入对比矩阵。",
+        })
+    if agencies_filtered > 0:
+        findings_and_actions.append({
+            "问题类型": "招标代理机构剥离",
+            "发现情况": f"在多页标讯采购方字段中检出 {agencies_filtered} 条次招标代理机构、项目管理公司或采购中心记录。",
+            "处理方式": "已通过规范代理词典自动剥离，确保重合终端甲方统计仅反映真实医院/高校/企事业单位客户。",
+        })
+    if anomalies:
+        sample_issues = "；".join(f"{a.get('item', '')}:{a.get('issue', '')}" for a in anomalies[:3])
+        findings_and_actions.append({
+            "问题类型": "名单与逻辑边界校准",
+            "发现情况": f"共标注 {len(anomalies)} 处名单或指标校验异常（{sample_issues}）。",
+            "处理方式": "已按同口径原则完成剔除或保留原始空值标记“-”，不进行人为补零或估算。",
+        })
+    if not findings_and_actions:
+        findings_and_actions.append({
+            "问题类型": "多维数据质量核查通过",
+            "发现情况": f"已对 {len(entities)} 家对比主体的 {clean_records} 条有效记录与 {metric_checks} 项指标执行一致性、空值与去重校验。",
+            "处理方式": "全部有效数据按统一口径直接进入多维对标矩阵、双轨风控分层与可视化看板。",
+        })
+
     parts = [f"核查竞品主体 {len(entities)} 家及明细记录（原始 {raw_records} 条，清洗后有效 {clean_records} 条），校验可比指标 {metric_checks} 项（缺失原样标'-'不补0）"]
     if dedup_removed:
         parts.append(f"剔除自比/重名/明细重复 {dedup_removed} 条")
+    if agencies_filtered:
+        parts.append(f"剥离招标代理机构记录 {agencies_filtered} 条次")
     if anomalies:
         parts.append(f"标注逻辑/名单异常 {len(anomalies)} 处")
 
@@ -163,8 +200,10 @@ def audit_benchmark_entities(
         "clean_records": clean_records,
         "self_removed": int(pa.get("self_removed") or 0),
         "peer_duplicates_removed": int(pa.get("peer_duplicates_removed") or 0),
+        "agencies_filtered": int(agencies_filtered),
         "metric_checks": metric_checks,
         "anomaly_count": len(anomalies),
         "anomalies": anomalies[:12],
+        "findings_and_actions": findings_and_actions,
         "summary_text": "；".join(parts) + "。",
     }

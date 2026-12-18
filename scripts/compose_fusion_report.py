@@ -34,10 +34,6 @@ from typing import Any, Dict, List
 def render_html(payload): return ''
 def render_markdown(payload): return ''
 def html_to_pdf(h, p): return None
-# V2 compatibility guard: legacy V1 report.html/report.md renderer removed.
-def render_html(payload): return ''
-def render_markdown(payload): return ''
-def html_to_pdf(h, p): return None
 
 
 
@@ -59,7 +55,7 @@ def _safe_filename(name: str) -> str:
 
 
 def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> List[Dict[str, str]]:
-    """Produce 5-Sheet Matrix Excel, 10-slide 16:9 PPTX deck & offline Radar Sandbox HTML."""
+    """Produce 11-slide 16:9 PPTX deck & offline Radar Sandbox HTML (V3: HTML + PPTX + data.json only)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     subject = payload.get("subject") or {}
     ds = payload.get("data_source") or {}
@@ -85,6 +81,7 @@ def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> Lis
                 "probed_entities": existing_f.get("probed_entities", 0),
                 "hidden_links": existing_f.get("hidden_links", []),
                 "bidding_clashes": existing_f.get("bidding_clashes", []),
+                "bidding_overlap": existing_f.get("bidding_overlap", {}),
                 "errors": existing_f.get("probe_errors", []),
             },
             dry_run=bool(ds.get("dry_run")),
@@ -94,17 +91,14 @@ def generate_deliverables(payload: Dict[str, Any], out_dir: pathlib.Path) -> Lis
             refreshed["synthesized_conclusions"] = existing_f["synthesized_conclusions"]
         core["comp_forensics"] = refreshed
     safe_name = _safe_filename(str(subject.get("enterprise") or subject.get("match_raw") or "目标企业"))
-    xlsx_path = out_dir / f"竞品多维横向对标矩阵_{safe_name}.xlsx"
-    pptx_path = out_dir / f"竞品多维业态攻防汇报_{safe_name}.pptx"
-    html_path = out_dir / f"竞品雷达对比沙盘_{safe_name}.html"
+    pptx_path = out_dir / f"竞争对手比较分析报告_{safe_name}.pptx"
+    html_path = out_dir / f"竞争对手指标对比_{safe_name}.html"
     sandbox_html = render_sandbox_html(payload)
     html_path.write_text(sandbox_html, encoding="utf-8")
-    build_benchmark_workbook(payload, xlsx_path)
     build_benchmark_deck(payload, pptx_path, html_text=sandbox_html)
     deliverables = [
-        {"kind": "xlsx", "title": "竞品多维横向对标矩阵", "path": str(xlsx_path)},
-        {"kind": "pptx", "title": "竞品多维业态攻防汇报（10页PPTX）", "path": str(pptx_path)},
-        {"kind": "sandbox_html", "title": "竞品雷达对比沙盘（离线交互HTML）", "path": str(html_path)},
+        {"kind": "pptx", "title": "竞争对手比较分析报告（11页PPTX）", "path": str(pptx_path)},
+        {"kind": "sandbox_html", "title": "竞争对手指标对比（离线交互HTML）", "path": str(html_path)},
     ]
     payload["deliverables"] = deliverables
     return deliverables
@@ -157,12 +151,13 @@ def main() -> None:
     parser.add_argument("--enterprise", required=True, help="企业全称或关键词（关键词自动模糊补全）")
     parser.add_argument("--keyword-type", default="name", help="主体类型：name/nameId/regNumber/socialCreditCode")
     parser.add_argument("--competitors", default="", help="可选对标竞品名称（英文逗号分隔，最多 4 家），启动 1 vs N 横向对比")
-    parser.add_argument("--discover-peers", action="store_true", help="联网按需探测同赛道相似项目企业并拉取对比（最多 3 家）")
+    parser.add_argument("--auto-peers", type=int, default=0, help="自动发现同赛道前 N 家对标竞品（1–4 家，基于相似项目接口并按 pageSize<=10 采样）")
+    parser.add_argument("--discover-peers", action="store_true", help="联网按需探测同赛道相似项目企业并拉取对比（等价于 --auto-peers 3）")
     parser.add_argument("--max-pages", type=int, default=None,
-                        help="每个分页明细接口最多请求的页数（正整数，默认 1 页）；每页均计费，先规划结论与数据维度再定预算")
+                        help="每项明细的严格页数上限（正整数）。省略时以 5 页为基础预算，按可取全范围补采")
     parser.add_argument("--dry-run", action="store_true", help="不调真实 MCP，读缓存报告做交叉分析")
-    parser.add_argument("--probe-top", type=int, default=10, help="L4跨工商/招投标MCP深挖前N家主体隐蔽股权高管关联与同买家交锋（默认10）")
-    parser.add_argument("--no-deep-probe", action="store_true", help="禁用L4表面竞品关联方与同买家交锋穿透（交付物自动隐藏对应板块）")
+    parser.add_argument("--probe-top", type=int, default=10, help="跨工商/招投标深挖前N家主体隐蔽股权高管关联与同买家交锋（默认10）")
+    parser.add_argument("--no-deep-probe", action="store_true", help="禁用表面竞品关联方穿透（交付物自动隐藏股权关联板块）")
     parser.add_argument("--no-direct-mcp", action="store_true", help="禁用多 MCP 直连，改用旧融合引擎聚合原子报告")
     parser.add_argument("--reports-dir", help="[旧模式] 读取已有原子报告 JSON 的目录")
     parser.add_argument("--skills-dir", help="[旧模式] 运行各原子 skill 生成报告")
@@ -174,7 +169,9 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.max_pages is not None and (args.max_pages < 1):
-        parser.error("--max-pages 必须为正整数（默认 1）")
+        parser.error("--max-pages 必须为正整数")
+    if args.auto_peers < 0 or args.auto_peers > 4:
+        parser.error("--auto-peers 必须在 0–4 之间")
 
     import re as _re
     competitor_list = [x.strip() for x in _re.split(r"[,，;；]+", args.competitors or "") if x.strip()][:4]
@@ -192,6 +189,7 @@ def main() -> None:
             max_pages=args.max_pages,
             competitors=competitor_list,
             discover_peers=args.discover_peers,
+            auto_peers=args.auto_peers,
             deep_probe=not args.no_deep_probe,
             probe_top=max(0, args.probe_top),
         )

@@ -30,9 +30,69 @@ def _num(v: Any) -> Optional[float]:
 
 def _build_dry_run_cross_probe(entity_names: Sequence[str]) -> Dict[str, Any]:
     if len(entity_names) < 2:
-        return {"probed_entities": len(entity_names), "hidden_links": [], "bidding_clashes": [], "errors": []}
+        return {
+            "probed_entities": len(entity_names),
+            "hidden_links": [],
+            "bidding_clashes": [],
+            "bidding_overlap": {
+                "overlapping_buyers": [],
+                "overlapping_count": 0,
+                "exclusive_strongholds": [],
+                "bid_funnel": [],
+                "agencies_filtered_total": 0,
+            },
+            "errors": [],
+        }
     p0, p1 = entity_names[0], entity_names[1]
     p2 = entity_names[2] if len(entity_names) >= 3 else p1
+    clashes = [
+        {
+            "buyer": "某省级数字化转型建设集团（样例终端甲方）",
+            "region": "广东省深圳市",
+            "competitor_count": 2,
+            "breakdown": {p0: 2, p1: 3},
+            "participants": f"{p0[:6]}(2次) vs {p1[:6]}(3次)",
+            "total_bids": 5,
+            "latest_date": "2026-08-15",
+            "subjects": "智慧园区管控平台、数字化产线升级",
+            "sample_projects": "智慧园区综合管控平台升级招标；智能制造产线数字化改造项目（样例）",
+        }
+    ]
+    exclusive = [
+        {
+            "entity": p0,
+            "buyer": "某市级智能制造示范基地（样例独占甲方）",
+            "region": "广东省广州市",
+            "bid_count": 4,
+            "win_count": 4,
+            "total_amount_wan": 680.0,
+            "latest_date": "2026-09-10",
+            "subjects": "工业物联网平台",
+        },
+        {
+            "entity": p1,
+            "buyer": "某华东新能源装备集团（样例独占甲方）",
+            "region": "江苏省苏州市",
+            "bid_count": 5,
+            "win_count": 4,
+            "total_amount_wan": 920.0,
+            "latest_date": "2026-09-22",
+            "subjects": "自动化检测系统",
+        },
+    ]
+    funnel = [
+        {
+            "entity": en,
+            "sample_count": 50,
+            "vendor_wins": 32 - i * 4,
+            "vendor_candidates": 6,
+            "buyer_tenders": 12 + i * 4,
+            "sample_win_rate_display": f"约 {(32 - i * 4) / (38 - i * 4) * 100:.1f}%",
+            "unique_terminal_buyers": 18 - i * 2,
+            "agencies_filtered": 3,
+        }
+        for i, en in enumerate(entity_names[:4])
+    ]
     return {
         "probed_entities": len(entity_names),
         "hidden_links": [
@@ -43,15 +103,14 @@ def _build_dry_run_cross_probe(entity_names: Sequence[str]) -> Dict[str, Any]:
                 "evidence": "共同上层机构股东：华创产业投资合伙企业(第2层/12.5% vs 第2层/8.0%)（样例演示）",
             }
         ],
-        "bidding_clashes": [
-            {
-                "buyer": "某省级数字化转型建设集团（样例买家）",
-                "competitor_count": 2,
-                "participants": f"{p0}(2次) vs {p1}(3次)",
-                "total_bids": 5,
-                "sample_projects": "智慧园区综合管控平台升级招标；智能制造产线数字化改造项目（样例）",
-            }
-        ],
+        "bidding_clashes": clashes,
+        "bidding_overlap": {
+            "overlapping_buyers": clashes,
+            "overlapping_count": len(clashes),
+            "exclusive_strongholds": exclusive,
+            "bid_funnel": funnel,
+            "agencies_filtered_total": 3 * len(entity_names[:4]),
+        },
         "errors": [],
     }
 
@@ -60,10 +119,11 @@ def build_comp_forensics(
     benchmark_model: Mapping[str, Any],
     *,
     probe_result: Optional[Mapping[str, Any]] = None,
+    bidding_overlap: Optional[Mapping[str, Any]] = None,
     dry_run: bool = False,
     deep_probe_enabled: bool = True,
 ) -> Dict[str, Any]:
-    """Compute multi-dim gap matrix/strength-gap/structural quality ratios + hidden links & bidding clashes."""
+    """Compute multi-dim gap matrix, dual-track risk matrix, structural quality ratios, hidden links & terminal buyer overlap."""
     mode = str(benchmark_model.get("mode") or "single_baseline")
     entities = [attach_structural_ratios(dict(e)) for e in (benchmark_model.get("entities") or []) if isinstance(e, Mapping)]
     entity_names = [str(e.get("name") or "-") for e in entities]
@@ -71,17 +131,24 @@ def build_comp_forensics(
     peers = entities[1:] if len(entities) > 1 else []
 
     # 1. Objective multi-dimension gap matrix (raw totals + structural quality ratios; zero fabrication for missing values)
-    # Tuple: (label, raw_key, display_key_or_none, domain_hint, lower_better, is_pct)
     gap_dims: Sequence[tuple[str, str, Optional[str], str, bool, bool]] = (
         ("专利总量(件)", "patent_total", None, "创新广度", False, False),
         ("发明授权数(件)", "invention_lic", None, "专利硬核质量", False, False),
         ("发明专利占比", "inv_patent_ratio_raw", "inv_patent_ratio_display", "研发结构质量", False, True),
+        ("发明总占比(授权+申请)", "inv_all_ratio_raw", "inv_all_ratio_display", "研发布局纵深", False, True),
         ("有效商标数(件)", "tm_valid", None, "品牌资产沉淀", False, False),
         ("有效商标率", "tm_valid_ratio_raw", "tm_valid_ratio_display", "品牌资产效率", False, True),
+        ("45类商标覆盖数", "tm_class_count", None, "全类品牌防护", False, False),
         ("资质证书数(项)", "cert_total", None, "行业准入壁垒", False, False),
         ("近一年获证活跃度", "cert_active_ratio_raw", "cert_active_ratio_display", "资质更新动能", False, True),
+        ("权威资质认定数(项)", "ent_qual_total", None, "政策与行业资质", False, False),
+        ("累计中标统计(次)", "winbid_total", None, "终端中标产出", False, False),
         ("招投标总量(条)", "bidding_total", None, "公开市场活跃度", False, False),
+        ("在招岗位数(个)", "rec_current_jobs", None, "人才扩张动能", False, False),
+        ("招聘平均薪资(元/月)", "rec_avg_salary", None, "薪酬与人才定位", False, False),
+        ("上榜/荣誉榜单数", "ranking_count", None, "外部榜单认可", False, False),
         ("融资次数(轮)", "financing_count", None, "资本扩张节奏", False, False),
+        ("当前/近12月风险项数", "risk_current_items_count", None, "当前风控压力（越低越优）", True, False),
         ("负面舆情(条)", "news_negative", None, "声誉风险暴露（越低越优）", True, False),
     )
 
@@ -166,36 +233,87 @@ def build_comp_forensics(
                 "position": "单企基线客观事实（无横向对标池，不作排名）" if p_val is not None else "未披露/未返回",
             })
 
-    # Structural quality ratios & expansion cadence per entity (reusing exact display strings)
+    # Structural quality ratios, IP/qualification & hiring momentum per entity
     expansion_cadence: List[Dict[str, Any]] = []
+    risk_dual_matrix: List[Dict[str, Any]] = []
     for e in entities:
         expansion_cadence.append({
             "entity": e.get("name", "-"),
             "role": "研究主企" if e.get("role") == "primary" else "对标竞品",
             "inv_quality_ratio": e.get("inv_patent_ratio_display", "-"),
+            "inv_all_ratio": e.get("inv_all_ratio_display", "-"),
             "tm_valid_ratio": e.get("tm_valid_ratio_display", "-"),
+            "tm_class_display": e.get("tm_class_display", "-"),
             "cert_active_ratio": e.get("cert_active_ratio_display", "-"),
             "cert_recent_year": e.get("cert_year") if e.get("cert_year") is not None else "-",
+            "ent_qual_total": e.get("ent_qual_total") if e.get("ent_qual_total") is not None else "-",
+            "nat_qual_count": e.get("nat_qual_count") if e.get("nat_qual_count") is not None else "-",
+            "qual_highlights": e.get("qual_highlights_display", "-"),
+            "ranking_count": e.get("ranking_count") if e.get("ranking_count") is not None else "-",
             "financing_count": e.get("financing_count") if e.get("financing_count") is not None else "-",
+            "winbid_total": e.get("winbid_total") if e.get("winbid_total") is not None else "-",
             "bidding_total": e.get("bidding_total") if e.get("bidding_total") is not None else "-",
+            "rec_current_jobs": e.get("rec_current_jobs") if e.get("rec_current_jobs") is not None else "-",
+            "rec_3m_jobs": e.get("rec_3m_jobs") if e.get("rec_3m_jobs") is not None else "-",
+            "rec_avg_salary": e.get("rec_avg_salary_display", "-"),
+            "rec_cities_count": e.get("rec_cities_count") if e.get("rec_cities_count") is not None else "-",
             "staff": e.get("staff_display", "-"),
         })
+        rd = e.get("risk_dual_track") if isinstance(e.get("risk_dual_track"), Mapping) else {}
+        risk_dual_matrix.append({
+            "entity": e.get("name", "-"),
+            "role": "研究主企" if e.get("role") == "primary" else "对标竞品",
+            "cutoff_date": str(rd.get("cutoff_date") or "-"),
+            "verdict": str(e.get("risk_verdict") or "-"),
+            "current_count": e.get("risk_current_items_count"),
+            "historical_count": e.get("risk_historical_items_count"),
+            "current_summary": str(e.get("risk_current_summary") or "-"),
+            "historical_summary": str(e.get("risk_historical_summary") or "-"),
+            "enforcement_current": e.get("risk_enforcement_current"),
+            "enforcement_historical": e.get("risk_enforcement_historical"),
+            "judgment_current": e.get("risk_judgment_current"),
+            "judgment_historical": e.get("risk_judgment_historical"),
+            "hearing_current": e.get("risk_hearing_current"),
+            "penalty_current": e.get("risk_penalty_current"),
+            "anomaly_active": e.get("risk_anomaly_active"),
+            "news_negative": e.get("news_negative"),
+            "current_items": list(rd.get("current_items") or []),
+            "historical_items": list(rd.get("historical_items") or []),
+        })
 
-    # Cross-domain hidden links & bidding clashes
-    if not deep_probe_enabled:
-        cross_probe = {"probed_entities": 0, "hidden_links": [], "bidding_clashes": [], "errors": []}
-    elif probe_result is not None:
+    # Cross-domain hidden links & terminal buyer bidding overlap
+    if probe_result is not None:
         cross_probe = {
-            "probed_entities": int(probe_result.get("probed_entities") or 0),
-            "hidden_links": list(probe_result.get("hidden_links") or []),
+            "probed_entities": int(probe_result.get("probed_entities") or 0) if deep_probe_enabled else 0,
+            "hidden_links": list(probe_result.get("hidden_links") or []) if deep_probe_enabled else [],
             "bidding_clashes": list(probe_result.get("bidding_clashes") or []),
-            "errors": list(probe_result.get("errors") or []),
+            "bidding_overlap": dict(probe_result.get("bidding_overlap") or {}),
+            "errors": list(probe_result.get("errors") or []) if deep_probe_enabled else [],
         }
     elif dry_run and mode == "multi_benchmark":
-        cross_probe = _build_dry_run_cross_probe(entity_names)
+        cp = _build_dry_run_cross_probe(entity_names)
+        cross_probe = {
+            "probed_entities": cp["probed_entities"] if deep_probe_enabled else 0,
+            "hidden_links": cp["hidden_links"] if deep_probe_enabled else [],
+            "bidding_clashes": cp["bidding_clashes"],
+            "bidding_overlap": cp["bidding_overlap"],
+            "errors": [],
+        }
     else:
-        cross_probe = {"probed_entities": len(entity_names) if mode == "multi_benchmark" else 0, "hidden_links": [], "bidding_clashes": [], "errors": []}
+        ov = dict(bidding_overlap or {})
+        cross_probe = {
+            "probed_entities": len(entity_names) if (deep_probe_enabled and mode == "multi_benchmark") else 0,
+            "hidden_links": [],
+            "bidding_clashes": list(ov.get("overlapping_buyers") or []),
+            "bidding_overlap": ov,
+            "errors": [],
+        }
+    if bidding_overlap and not cross_probe.get("bidding_overlap"):
+        cross_probe["bidding_overlap"] = dict(bidding_overlap)
+        if not cross_probe["bidding_clashes"]:
+            cross_probe["bidding_clashes"] = list(bidding_overlap.get("overlapping_buyers") or [])
 
+    ov_obj = cross_probe.get("bidding_overlap") or {}
     return {
         "deep_probe_enabled": bool(deep_probe_enabled),
         "mode": mode,
@@ -203,8 +321,10 @@ def build_comp_forensics(
         "strength_highlights": strengths,
         "gap_highlights": gaps,
         "expansion_cadence": expansion_cadence,
+        "risk_dual_matrix": risk_dual_matrix,
         "hidden_links": cross_probe["hidden_links"],
         "bidding_clashes": cross_probe["bidding_clashes"],
+        "bidding_overlap": ov_obj,
         "probed_entities": cross_probe["probed_entities"],
         "probe_errors": cross_probe["errors"],
         "summary_kpis": {
@@ -212,7 +332,9 @@ def build_comp_forensics(
             "strength_dims": len(strengths),
             "gap_dims": len(gaps),
             "hidden_links_count": len(cross_probe["hidden_links"]) if deep_probe_enabled else 0,
-            "bidding_clashes_count": len(cross_probe["bidding_clashes"]) if deep_probe_enabled else 0,
+            "bidding_clashes_count": len(cross_probe["bidding_clashes"]),
+            "overlapping_buyers_count": int(ov_obj.get("overlapping_count") or len(cross_probe["bidding_clashes"])),
+            "agencies_filtered_total": int(ov_obj.get("agencies_filtered_total") or 0),
             "probed_entities": cross_probe["probed_entities"] if deep_probe_enabled else 0,
         },
     }

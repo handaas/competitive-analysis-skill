@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 import datetime as dt
+from pathlib import Path
+import runpy
 import json
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 import mcp_orchestration as orch
@@ -10,35 +12,44 @@ from competitor_benchmark import build_competitor_benchmark_model
 from comp_hygiene import clean_peer_list, clean_raw_domain_data, audit_benchmark_entities
 from comp_forensics import build_comp_forensics
 from comp_conclusions import synthesize_comp_conclusions
-from comp_cross_probe import probe_competitor_links_and_clashes
+from comp_cross_probe import analyze_precollected_bidding_overlap, probe_competitor_links_and_clashes
+
+
+repair_fusion_caliber = runpy.run_path(str(Path(__file__).with_name("fusion_evidence.py")))["repair_fusion_caliber"]
 
 REPORT_TYPE = "competitive_analysis_direct"
-BANNER = "企业竞争基准事实画像"
+BANNER = "企业竞争比较与风险分析"
 SERVERS = [
     "enterprise-mcp-server",
     "enterprise-operation-mcp-server",
+    "enterprise-risk-mcp-server",
     "patent-mcp-server",
     "trademark-mcp-server",
     "bidding-mcp-server",
     "news-mcp-server",
     "qualification-mcp-server",
+    "recruitment-mcp-server",
 ]
 PRODUCTS = [
-    "企业基础信息",
-    "经营公开线索",
-    "专利统计",
-    "商标统计",
-    "招投标统计",
-    "舆情统计",
-    "资质证书概况",
+    "企业工商与股权信息",
+    "经营体量与上榜榜单",
+    "专利结构统计",
+    "45类商标与品牌防护",
+    "招投标与终端甲方明细",
+    "资质证书与权威认定",
+    "招聘岗位与薪酬动能",
+    "司法与行政风险",
+    "舆情情感统计",
 ]
 DOMAINS = [
     ("enterprise", "主体与工商基础"),
     ("patent", "专利事实"),
-    ("trademark", "商标事实"),
-    ("bidding", "招投标公开活动"),
-    ("operation", "经营公开线索"),
-    ("qualification", "资质证书事实"),
+    ("trademark", "商标与45类防护"),
+    ("bidding", "招投标与终端客户"),
+    ("operation", "经营与行业榜单"),
+    ("qualification", "资质证书与权威认定"),
+    ("recruitment", "人才招聘动能"),
+    ("risk_dual_track", "司法与行政风险"),
     ("news", "舆情统计"),
 ]
 
@@ -166,6 +177,7 @@ _ORGANIZED_KEYS = {
         "有效商标数",
         "无效商标数",
         "本年新增",
+        "45类覆盖数",
         "商标类别",
         "商标状态",
         "状态统计",
@@ -178,11 +190,14 @@ _ORGANIZED_KEYS = {
         "中标区域分布",
         "中标金额分布",
         "中标趋势",
+        "累计中标统计",
         "招投标明细",
         "招投标记录总量",
     ),
     "news": ("情感分布", "月度情感趋势"),
-    "operation": ("人员规模", "年营业额", "融资轮次", "融资记录", "上榜记录"),
+    "operation": ("人员规模", "年营业额", "融资轮次", "融资记录", "上榜总数", "上榜记录"),
+    "qualification": ("证书数量", "近一年获证数", "企业资质认定数", "国家级认定数", "省级认定数", "代表权威资质"),
+    "recruitment": ("在招岗位数", "近三月岗位数", "平均薪资", "招聘城市数", "热门岗位关键词"),
 }
 
 
@@ -307,6 +322,7 @@ def _organized_core(core: Mapping[str, Any]) -> Dict[str, Any]:
             "有效商标数": tm.get("tmValidNumber"),
             "无效商标数": tm.get("tmInvalidNumber"),
             "本年新增": tm.get("tmNumberThisYear"),
+            "45类覆盖数": tm.get("tmClassCount"),
             "商标类别": _one_line(tm.get("tmTypeList")),
             "商标状态": _one_line(tm.get("tmStatusList")),
             "状态统计": _one_line(tm.get("tmStatusStat")),
@@ -324,7 +340,8 @@ def _organized_core(core: Mapping[str, Any]) -> Dict[str, Any]:
             "中标区域分布": _one_line(bid.get("winbidAreaStat")),
             "中标金额分布": _one_line(bid.get("winbidAmountStatList")),
             "中标趋势": _one_line(bid.get("winbidTrend")),
-            "招投标明细": _one_line(bid.get("bidding_info")),
+            "累计中标统计": bid.get("winbid_total"),
+            "招投标明细": _one_line((bid.get("bidding_info") or [])[:20]),
             "招投标记录总量": bid.get("bidding_total"),
         }
         out["bidding"] = {k: v for k, v in organized.items() if v not in (None, "", "-", [], {})}
@@ -347,9 +364,39 @@ def _organized_core(core: Mapping[str, Any]) -> Dict[str, Any]:
             "年营业额": scale.get("turnover"),
             "融资轮次": op.get("financing_count"),
             "融资记录": _one_line(op.get("financing_list")),
-            "上榜记录": _one_line(op.get("rankings")),
+            "上榜总数": op.get("rankings_total"),
+            "上榜记录": _one_line((op.get("rankings") or [])[:15]),
         }
         out["operation"] = {k: v for k, v in organized.items() if v not in (None, "", "-", [], {})}
+    qual = core.get("qualification")
+    if isinstance(qual, dict) and not any(
+        k in qual for k in _ORGANIZED_KEYS["qualification"]
+    ):
+        organized = {
+            "证书数量": qual.get("certificateCount"),
+            "近一年获证数": qual.get("certNumberThisYear"),
+            "荣誉资质数": qual.get("honorCount"),
+            "企业资质数": qual.get("enterpriseCount"),
+            "行政许可数": qual.get("licenseCount"),
+            "高新企业认证数": qual.get("highTechCount"),
+            "企业资质认定数": qual.get("enterpriseQualTotal"),
+            "国家级认定数": qual.get("nationalQualCount"),
+            "省级认定数": qual.get("provincialQualCount"),
+            "代表权威资质": _one_line(qual.get("qualHighlights")),
+        }
+        out["qualification"] = {k: v for k, v in organized.items() if v not in (None, "", "-", [], {})}
+    rec = core.get("recruitment")
+    if isinstance(rec, dict) and not any(
+        k in rec for k in _ORGANIZED_KEYS["recruitment"]
+    ):
+        organized = {
+            "在招岗位数": rec.get("current_jobs"),
+            "近三月岗位数": rec.get("recent_3m_jobs"),
+            "平均薪资": rec.get("avg_salary"),
+            "招聘城市数": rec.get("cities_count"),
+            "热门岗位关键词": _one_line(rec.get("position_keywords")),
+        }
+        out["recruitment"] = {k: v for k, v in organized.items() if v not in (None, "", "-", [], {})}
     return out
 
 
@@ -453,6 +500,7 @@ def build_direct_payload(
     calls: Any = None,
     competitors: Optional[Sequence[str]] = None,
     discover_peers: bool = False,
+    auto_peers: int = 0,
     deep_probe: bool = False,
     probe_top: int = 10,
 ) -> Dict[str, Any]:
@@ -469,15 +517,19 @@ def build_direct_payload(
         evidence = meta.get("calls")
     errors = meta.get("errors") or {}
     canon, confirmed, reason = _identity(data, enterprise)
+    primary_raw_bids = list((data.get("bidding") or {}).get("bidding_info") or [])
+    primary_risk_dual = dict(data.get("risk_dual_track") or {})
     sections: List[Dict[str, Any]] = []
     core: Dict[str, Any] = {}
     for key, title in (
         ("enterprise", "主体与工商基础"),
         ("patent", "专利事实"),
-        ("trademark", "商标事实"),
-        ("bidding", "招投标公开活动"),
-        ("operation", "经营公开线索"),
-        ("qualification", "资质证书事实"),
+        ("trademark", "商标与45类防护"),
+        ("bidding", "招投标与终端客户"),
+        ("operation", "经营与行业榜单"),
+        ("qualification", "资质证书与权威认定"),
+        ("recruitment", "人才招聘动能"),
+        ("risk_dual_track", "司法与行政风险"),
         ("news", "舆情情感统计"),
     ):
         _section(
@@ -492,22 +544,29 @@ def build_direct_payload(
     bid = data.get("bidding") or {}
     qual = data.get("qualification") or {}
     news = data.get("news") or {}
+    rec = data.get("recruitment") or {}
     metrics = []
     insights = []
     records = []
     pt = _patent_total(patent)
     tmn = _int(tm.get("tmCount"))
     valid_tm = _int(tm.get("tmValidNumber"))
+    tm_cls = _int(tm.get("tmClassCount"))
     cert = _int(qual.get("certificateCount"))
     recent_cert = _int(qual.get("certNumberThisYear"))
     bid_total = _int(bid.get("bidding_total"))
+    winbid_total = _int(bid.get("winbid_total"))
+    rec_jobs = _int(rec.get("current_jobs"))
     for label, value, hint in (
         ("专利类型统计合计", pt, "由已返回专利类型字段合计；不代表质量或领先"),
         ("商标总数", tmn, "商标数量事实"),
         ("有效商标数", valid_tm, "接口有效状态统计"),
+        ("45类商标覆盖数", f"{tm_cls}/45" if tm_cls is not None else None, "覆盖国际商标分类数（满分45类）"),
         ("资质证书数", cert, "证书概况数量"),
         ("近一年获证数", recent_cert, "证书接口年度口径"),
-        ("招投标记录总量", bid_total, "市场活动记录，不代表收入或履约质量"),
+        ("招投标记录总量", bid_total, "公开招投标活动记录（含采购与中标角色）"),
+        ("累计中标统计", winbid_total, "中标统计年度趋势合计"),
+        ("在招岗位数", rec_jobs, "当前活跃招聘岗位规模"),
     ):
         if value is not None:
             metrics.append({"label": label, "value": str(value), "hint": hint})
@@ -609,6 +668,7 @@ def build_direct_payload(
             + "；".join(missing),
         },
         "core_analysis": {**core, "sections": sections},
+        "risk_dual_track": primary_risk_dual,
         "representative_records": records,
         "insights": insights,
         "data_source": {
@@ -636,21 +696,43 @@ def build_direct_payload(
         call_usage = meta.get("call_usage")
         if isinstance(call_usage, dict) and call_usage:
             report["data_source"]["call_usage"] = call_usage
-        if max_pages is None:
-            budget_note = (
-                "明细接口默认按单页预算采集（每接口仅请求第 1 页，该页同时用于分析与上游 total 发现，不重复计费）；"
-                "如需更多明细页，请先规划所需结论与数据维度，再用 --max-pages N 明确页数预算；"
-                "若预算不足以支撑关键结论，必须说明证据缺口与预计所需额外页数，不得悄悄降级结论或扩大计费范围。"
-            )
-            report["caliber"]["limit"] += budget_note
+        pending_sources = meta.get("billing_unconfirmed_sources")
+        if pending_sources:
+            report["data_source"]["billing_status"] = "unconfirmed"
+            report["data_source"]["billing_unconfirmed_sources"] = pending_sources
+            report["caliber"]["limit"] += "部分来源的查询计费状态待确认，已保留取得的记录。"
+        if max_pages is not None:
+            report["caliber"]["limit"] += f"每项明细最多采集 {max_pages} 页。"
+        report["caliber"]["limit"] += "各项明细的采集量及披露总量见分页统计。招投标每页最多 50 条，企业榜单和资质认定每页最多 10 条。"
         for note in (meta.get("schema_limited") or {}).values():
             report["caliber"]["limit"] += note
     reviewed = apply_content_review(report, evidence)
     comp_list, peer_audit = clean_peer_list(canon, list(competitors or []), max_peers=4)
-    if not comp_list and discover_peers:
-        discovered = orch.discover_peers(canon, keyword_type, max_peers=3, dry_run=dry_run)
-        comp_list, peer_audit = clean_peer_list(canon, discovered, max_peers=4)
+    auto_peers_discovered: List[Dict[str, Any]] = []
+    want_auto = max(0, min(4, int(auto_peers or 0)))
+    if want_auto == 0 and discover_peers and not comp_list:
+        want_auto = 3
+    if want_auto > 0 and len(comp_list) < 4:
+        need_n = min(4 - len(comp_list), want_auto)
+        if dry_run:
+            auto_peers_discovered = [
+                {
+                    "enterprise": f"同赛道对标样例企业{i}有限公司",
+                    "project_name": f"同赛道样例项目{i}",
+                    "financing_series": "上市" if i == 1 else "C轮",
+                    "intro": "离线演练模式自动生成的同赛道对标样例主体。",
+                }
+                for i in range(1, need_n + 1)
+            ]
+        else:
+            auto_peers_discovered = orch.discover_peers_detailed(
+                canon, keyword_type, max_peers=need_n, dry_run=False
+            )
+        merged_req = list(comp_list) + [p["enterprise"] for p in auto_peers_discovered if p.get("enterprise")]
+        comp_list, peer_audit = clean_peer_list(canon, merged_req, max_peers=4)
+
     peer_profiles: Optional[List[tuple[str, Any]]] = None
+    precollected_bids: Dict[str, List[Dict[str, Any]]] = {canon: primary_raw_bids}
     if comp_list and not dry_run:
         raw_peers = orch.collect_peer_profiles(
             comp_list, keyword_type, dry_run=False, skills_root=skills_root, detail_max_pages=max_pages
@@ -670,6 +752,8 @@ def build_direct_payload(
                     raw_list_stats["raw_rows"] += p_stats["raw_rows"]
                     raw_list_stats["removed_rows"] += p_stats["removed_rows"]
                     raw_list_stats["clean_rows"] += p_stats["clean_rows"]
+                    peer_canon = str(((cleaned_p.get("enterprise") or {}).get("base") or {}).get("企业名称") or pname).strip()
+                    precollected_bids[peer_canon] = list((cleaned_p.get("bidding") or {}).get("bidding_info") or [])
                     peer_profiles.append((pname, cleaned_p))
                 else:
                     peer_profiles.append((pname, pdata))
@@ -677,24 +761,81 @@ def build_direct_payload(
         reviewed,
         peer_profiles=peer_profiles,
         competitors_requested=comp_list,
+        auto_peers_discovered=auto_peers_discovered,
         dry_run=dry_run,
     )
     reviewed.setdefault("core_analysis", {})["competitor_benchmark"] = bench
-    data_hygiene = audit_benchmark_entities(
-        bench.get("entities") or [],
-        peer_audit=peer_audit,
-        raw_list_stats=raw_list_stats,
-    )
+
+    # Wire multi-entity Dual-Track Risk onto top-level payload["risk_dual_track"]
+    entities_list = list(bench.get("entities") or [])
+    by_entity_risk = {
+        str(e.get("name")): dict(e.get("risk_dual_track") or {})
+        for e in entities_list
+        if e.get("name") and isinstance(e.get("risk_dual_track"), Mapping) and (
+            (e["risk_dual_track"].get("current_items") or e["risk_dual_track"].get("historical_items") or e["risk_dual_track"].get("verdict"))
+        )
+    }
+    primary_rd = dict(entities_list[0].get("risk_dual_track") or primary_risk_dual) if entities_list else primary_risk_dual
+    if primary_rd or by_entity_risk:
+        rd_payload = dict(primary_rd)
+        rd_payload["by_entity"] = by_entity_risk
+        reviewed["risk_dual_track"] = rd_payload
+
     probe_res: Optional[Dict[str, Any]] = None
+    bidding_ov: Optional[Dict[str, Any]] = None
     entity_names = list(bench.get("entity_names") or [])
-    if (not dry_run) and deep_probe and probe_top > 0 and len(entity_names) >= 2:
-        probe_res = probe_competitor_links_and_clashes(entity_names, max_entities=probe_top)
-    reviewed["core_analysis"]["comp_forensics"] = build_comp_forensics(
+    if (not dry_run) and len(entity_names) >= 2:
+        if deep_probe and probe_top > 0:
+            probe_res = probe_competitor_links_and_clashes(
+                entity_names, max_entities=probe_top, precollected_bids=precollected_bids
+            )
+            bidding_ov = probe_res.get("bidding_overlap")
+        else:
+            bidding_ov = analyze_precollected_bidding_overlap(precollected_bids)
+    forensics = build_comp_forensics(
         bench,
         probe_result=probe_res,
+        bidding_overlap=bidding_ov,
         dry_run=dry_run,
         deep_probe_enabled=bool(deep_probe),
     )
+    reviewed["core_analysis"]["comp_forensics"] = forensics
+    agencies_filtered = int((forensics.get("bidding_overlap") or {}).get("agencies_filtered_total") or 0)
+    data_hygiene = audit_benchmark_entities(
+        entities_list,
+        peer_audit=peer_audit,
+        raw_list_stats=raw_list_stats,
+        agencies_filtered=agencies_filtered,
+    )
     reviewed.setdefault("data_source", {})["data_hygiene"] = data_hygiene
-    reviewed["data_source"]["enabled_modules"] = {"deep_probe_enabled": bool(deep_probe)}
-    return synthesize_comp_conclusions(reviewed)
+    reviewed["data_source"]["enabled_modules"] = {
+        "deep_probe_enabled": bool(deep_probe),
+        "auto_peers_count": len(auto_peers_discovered),
+    }
+
+    # Align title/verdict/caliber cleanly when operating in 1 vs N multi_benchmark mode
+    if bench.get("mode") == "multi_benchmark" and len(entity_names) >= 2:
+        peers_only = entity_names[1:]
+        reviewed["title"] = f"{canon} 竞争对手比较分析（对比 {len(peers_only)} 家）"
+        reviewed["verdict"]["level"] = f"对比 {len(peers_only)} 家企业的公开记录"
+        reviewed["verdict"]["recommendation"] = "核查差异较大的指标、共同采购单位和近期风险事项"
+        reviewed["verdict"]["summary"] = (
+            f"已完成「{canon}」与 {'、'.join(peers_only)} 的九类公开记录比较，另列近期风险、历史记录及共同采购单位。"
+        )
+        reviewed["caliber"]["match_type"] = (
+            f"1 vs {len(peers_only)} 多主体同口径横向对标"
+            + (f"（含自动发现同赛道竞品 {len(auto_peers_discovered)} 家）" if auto_peers_discovered else "")
+        )
+        reviewed["caliber"]["data_scope"] = (
+            f"分析主企业「{canon}」及 {len(peers_only)} 家对标竞品（{'、'.join(peers_only)}），"
+            f"覆盖 {populated}/{total_sections} 个业务主题域；生成时间 {reviewed['data_source']['generated_at']}"
+        )
+        reviewed["caliber"]["limit"] = (
+            "横向对标与雷达相对刻度严格限定于本次纳入样本池内部，不构成全行业绝对排名或营收归因；"
+            "缺失指标标为「-」。负面舆情与近12个月新增风险分别列示。"
+            + (f"本次已自动剥离招标代理机构记录 {agencies_filtered} 条次，确保重合甲方统计仅反映真实终端采购单位。" if agencies_filtered else "")
+        )
+
+    result = synthesize_comp_conclusions(reviewed)
+    repair_fusion_caliber(result)
+    return result

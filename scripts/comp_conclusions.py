@@ -242,16 +242,80 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
         s_cnt = len(f.get("strength_highlights") or [])
         g_cnt = len(f.get("gap_highlights") or [])
         hl_cnt = len(f.get("hidden_links") or [])
-        cl_cnt = len(f.get("bidding_clashes") or [])
+        ov_obj = f.get("bidding_overlap") or {}
+        cl_cnt = int(ov_obj.get("overlapping_count") or len(f.get("bidding_clashes") or []))
+        ag_cnt = int(ov_obj.get("agencies_filtered_total") or 0)
+        high_risk_ents = [
+            str(r.get("entity") or "")
+            for r in (f.get("risk_dual_matrix") or [])
+            if "高风险" in str(r.get("verdict") or "")
+        ]
+        risk_clause = (
+            f"司法风险识别近12个月高风险关注主体 {len(high_risk_ents)} 家（{'、'.join(high_risk_ents)}）；"
+            if high_risk_ents
+            else "司法风险下各主体近12个月未见重大风险（历史记录单列）；"
+        )
+        ag_clause = f"（已自动剥离招标代理机构 {ag_cnt} 条次）" if ag_cnt else ""
         new_abs = (
-            f"本报告完成「{primary}」与 {len(peers)} 家对标竞品（{'、'.join(peers)}）的 1 vs {len(peers)} 七维横向对标与攻防分析。"
-            f"横向矩阵识别主企领先项 {s_cnt} 项、相对短板项 {g_cnt} 项；多维关联穿透核查 {f.get('probed_entities', len(entities))} 家主体，"
-            f"检出隐性股权/高管关联 {hl_cnt} 项、同甲方招投标交锋 {cl_cnt} 项（所有对比严格限定于本次样本池内部，不构成全行业排名）。"
+            f"本报告完成「{primary}」与 {len(peers)} 家对标竞品（{'、'.join(peers)}）的 1 vs {len(peers)} 九类公开资料比较分析。"
+            f"横向矩阵识别主企领先项 {s_cnt} 项、相对短板项 {g_cnt} 项；{risk_clause}"
+            f"检出重合终端甲方 {cl_cnt} 家{ag_clause}、隐性股权/高管关联 {hl_cnt} 组（所有对比严格限定于本次样本池内部，不构成全行业排名）。"
         )
         report["abstract"] = new_abs
         report["summary"] = new_abs
 
-    # 1. Quantitative gaps vs peers
+    # 1. Dual-Track Risk Comparison (Current/12m vs Historical) — ALWAYS prioritized!
+    rdm = [r for r in (f.get("risk_dual_matrix") or []) if isinstance(r, Mapping) and str(r.get("verdict") or "-") != "-"]
+    if rdm:
+        high_ents = [r for r in rdm if "高风险" in str(r.get("verdict") or "")]
+        rd_parts = [
+            f"{str(r.get('entity') or '')[:10]}（当前/近12月 {r.get('current_count') or 0} 类 ｜ 历史 {r.get('historical_count') or 0} 类：{str(r.get('verdict') or '').split('（')[0]}）"
+            for r in rdm[:4]
+        ]
+        conf, cs = _detail_conf(len(rdm), gate, is_l4=True)
+        if high_ents:
+            hi_desc = "；".join(
+                f"{r.get('entity')}：{r.get('current_summary')}" for r in high_ents[:2]
+            )
+            out.append(_mk(
+                "高关注", conf, cs, "风险时效分层对照（当前存续 vs 历史已结）",
+                f"样本池中 {len(high_ents)} 家主体存在近12个月需关注的重大风险事项：{hi_desc}",
+                f"各主体风险分期：{'；'.join(rd_parts)}（历史记录单列）",
+                "优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险",
+            ))
+        else:
+            out.append(_mk(
+                "核心发现", conf, cs, "风险时效分层对照（当前存续 vs 历史已结）",
+                f"样本池 {len(rdm)} 家主体近12个月均未见失信、限制高消费或经营异常记录；{'；'.join(rd_parts)}",
+                "已将近12个月新增涉诉与12个月前历史陈案严格分轨展示",
+                "重点跟进近12个月新增裁判文书与开庭公告中的知识产权/商业合同纠纷动向",
+            ))
+
+    # 2. Terminal Bidding Client Overlap & Exclusive Strongholds
+    ov_obj = f.get("bidding_overlap") or {}
+    overlaps = list(ov_obj.get("overlapping_buyers") or f.get("bidding_clashes") or [])
+    strongholds = list(ov_obj.get("exclusive_strongholds") or [])
+    ag_filtered = int(ov_obj.get("agencies_filtered_total") or 0)
+    if overlaps:
+        conf, cs = _detail_conf(len(overlaps), gate, is_l4=True)
+        top_ov = "；".join(f"{o['buyer']}（{o['participants']}）" for o in overlaps[:3])
+        out.append(_mk(
+            "高关注", conf, cs, "重合终端甲方争夺分析",
+            f"在多页标讯样本中识别 {len(overlaps)} 家正面重合终端甲方（已剔除招标代理 {ag_filtered} 条次），高频争夺阵地：{top_ov}",
+            f"对比主体：{'、'.join(entities)}；同步沉淀各主体独占高价值客户阵地 {len(strongholds)} 处",
+            "针对重合重点甲方复盘历史中标产品线与定价区间，围绕对手独占高频甲方制定差异化切入方案",
+        ))
+    elif strongholds and mode == "multi_benchmark":
+        conf, cs = _detail_conf(len(strongholds), gate, is_stats=True)
+        top_sh = "；".join(f"{str(s.get('entity') or '')[:8]}→{s.get('buyer')}({s.get('bid_count')}次)" for s in strongholds[:3])
+        out.append(_mk(
+            "核心发现", conf, cs, "招采客群错位与独占阵地",
+            f"多页标讯样本内未检出重合终端甲方（客群明显错位或采购/中标角色分化），代表独占甲方：{top_sh}",
+            f"已自动剥离招标代理机构 {ag_filtered} 条次，区分供应商中标与甲方招标角色",
+            "重点核验各方核心终端客户的区域与产品线边界，评估交叉渗透机会",
+        ))
+
+    # 3. Quantitative gaps vs peers
     gaps = list(f.get("gap_highlights") or [])
     if gaps:
         conf, cs = _detail_conf(len(entities), gate, is_stats=True)
@@ -259,53 +323,44 @@ def _extract_findings(report: Mapping[str, Any]) -> List[Dict[str, Any]]:
             "高关注" if len(gaps) >= 3 else "中关注", conf, cs, "横向对标短板差距",
             f"相比对标竞品存在 {len(gaps)} 项量化短板，核心差距：{'；'.join(gaps[:3])}",
             f"对标样本池：{primary} vs {'、'.join(peers) or '同业基准'}（严格同口径对比，缺失标'-'不补0）",
-            "针对短板维度制定差异化补齐或绕道竞争策略，并在销售攻防 Battlecard 中预设话术防线",
+            "结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料",
         ))
 
-    # 2. Quantitative strengths vs peers
+    # 4. Quantitative strengths vs peers
     strengths = list(f.get("strength_highlights") or [])
     if strengths:
         conf, cs = _detail_conf(len(entities), gate, is_stats=True)
         out.append(_mk(
             "核心发现", conf, cs, "横向对标相对优势",
             f"在样本池中具备 {len(strengths)} 项显著领先指标：{'；'.join(strengths[:3])}",
-            f"来自 7 维公开统计与结构性质量比率横向对标矩阵（{len(entities)} 家主体）",
+            f"来自 9 维公开统计与结构性质量比率横向对标矩阵（{len(entities)} 家主体）",
             "将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任",
         ))
 
-    # 3. Hidden links & bidding clashes
+    # 5. Hidden links (if deep probe enabled and found)
     hlinks = list(f.get("hidden_links") or [])
-    clashes = list(f.get("bidding_clashes") or [])
-    if hlinks or clashes:
+    if hlinks:
         conf, cs = _detail_conf(len(entities), gate, is_l4=True)
         out.append(_mk(
-            "高关注", conf, cs, "竞品隐性关联与同甲方交锋",
-            f"穿透检出表面竞品隐性股权/高管关联 {len(hlinks)} 项、同甲方正面交锋 {len(clashes)} 项",
-            f"已交叉核查工商与招投标数据 {f.get('probed_entities', 0)} 家主体",
-            "重点核查同甲方历史中标价格与代理格局，识别疑似关联主体并调整投标报价策略",
-        ))
-    elif f.get("deep_probe_enabled") and mode == "multi_benchmark":
-        conf, cs = _detail_conf(len(entities), gate, is_l4=True)
-        out.append(_mk(
-            "提示参考", conf, cs, "竞品独立性与正面交锋核查",
-            f"跨工商/招投标穿透 {f.get('probed_entities', len(entities))} 家主体，当前页样本内未见隐性股权/高管关联或同甲方直接交锋",
-            f"对标主体：{'、'.join(entities)}",
-            "若需深度追踪双方在核心政企甲方的历史交锋胜率，建议扩大分页采样范围",
+            "高关注", conf, cs, "竞品隐性股权与高管关联",
+            f"穿透检出表面竞品隐性股权/高管关联 {len(hlinks)} 组：{hlinks[0].get('pair')}（{hlinks[0].get('link_type')}）",
+            f"已交叉核查多层股权图谱与主要人员 {f.get('probed_entities', 0)} 家主体",
+            "重点核查疑似关联主体在招投标及渠道定价中的协同关系并做好合规应对",
         ))
 
-    # 4. Structural quality ratios & expansion cadence comparison
+    # 6. Structural quality ratios, 45-class TM, Qualification & Hiring Momentum
     cadence = list(f.get("expansion_cadence") or [])
     if cadence:
         conf, cs = _detail_conf(len(cadence), gate, is_stats=True)
         summary_cad = "；".join(
-            f"{c.get('entity')}(发明占比{c.get('inv_quality_ratio', '-')}/有效商标率{c.get('tm_valid_ratio', '-')}/近一年获证率{c.get('cert_active_ratio', '-')})"
+            f"{str(c.get('entity') or '')[:10]}(发明占比{c.get('inv_quality_ratio', '-')}/商标{c.get('tm_class_display', '-')}/在招{c.get('rec_current_jobs', '-')}岗/均薪{c.get('rec_avg_salary', '-')})"
             for c in cadence[:3]
         )
         out.append(_mk(
-            "核心发现", conf, cs, "研发含金量与结构性质量对照",
-            f"各主体结构性质量比率对照：{summary_cad}",
-            "综合发明专利占比、有效商标率、近一年获证活跃度与标讯体量交叉比对（消除纯规模偏差）",
-            "结合 PPTX 汇报与交互雷达沙盘动态跟踪竞品研发与招采扩张拐点",
+            "核心发现", conf, cs, "研发含金量、品牌防护与人才动能对照",
+            f"结构质量与人才扩张对照：{summary_cad}",
+            "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对",
+            "结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点",
         ))
     return out
 
