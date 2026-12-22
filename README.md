@@ -109,15 +109,26 @@ python3 competitive-analysis-skill/scripts/verify_gate.py \
 - `竞争对手比较分析报告_<主企业>.pptx` 为 16:9 横版汇报。先讲关键差异，再按现有资料对照专利、中标和招聘情况。图表与网页使用同一份指标数据，按投影尺寸绘制，企业名称和数值可编辑。附录按主题保留各家原值。横杠表示缺少披露值，零值照录。
 - `data.json`：结构化清洗数据包（含 `data_insights`、`risk_dual_track`、`bidding_overlap` 与 `quality_report`）。
 
+### 快速查看示例交付物
+
+全部业务场景示例成品已整理在 [examples/README.md](examples/README.md)，点击下方链接可直接快速查看：
+
+| 示例场景 | 模式 | 快速查看 |
+| --- | --- | --- |
+| 宁德时代新能源科技股份有限公司 竞品多维对标与攻防分析（1 vs 2） | `multi_benchmark` | [HTML](examples/comp_catl_2peers/竞争对手指标对比_宁德时代新能源科技股份有限公司.html) · [PPT](examples/comp_catl_2peers/竞争对手比较分析报告_宁德时代新能源科技股份有限公司.pptx) · [JSON](examples/comp_catl_2peers/data.json) · [说明](examples/comp_catl_2peers/README.md) |
+| 深圳迈瑞生物医疗电子股份有限公司 竞品多维对标与攻防分析（1 vs 1） | `multi_benchmark` | [HTML](examples/comp_mindray_uih/竞争对手指标对比_深圳迈瑞生物医疗电子股份有限公司.html) · [PPT](examples/comp_mindray_uih/竞争对手比较分析报告_深圳迈瑞生物医疗电子股份有限公司.pptx) · [JSON](examples/comp_mindray_uih/data.json) · [说明](examples/comp_mindray_uih/README.md) |
+
 ## 目录结构与延伸阅读
 
 ```text
 competitive-analysis-skill/
 ├── README.md                      # 安装、配置与使用指南
+├── PRODUCT_README.md              # 面向业务用户的产品介绍与场景说明
 ├── SKILL.md                       # 智能体使用契约、场景路由与写作规范
 ├── requirements.txt               # 本 Skill 独立运行依赖
 ├── agents/openai.yaml             # 智能体元数据定义
 ├── assets/config.example.json     # 脱敏示例配置
+├── examples/                      # 业务场景示例交付物与说明（见 examples/README.md）
 ├── references/
 │   ├── deliverable-spec.md        # 交付物规格说明
 │   ├── dimension-matrix.md        # 维度矩阵
@@ -132,6 +143,8 @@ competitive-analysis-skill/
 ```
 
 - [使用流程、意图路由与执行契约（SKILL.md）](SKILL.md)
+- [产品介绍与业务场景说明（PRODUCT_README.md）](PRODUCT_README.md)
+- [业务场景示例交付物总览（examples/README.md）](examples/README.md)
 - [交付物规格说明（`competitive-analysis-skill`）](references/deliverable-spec.md)
 - [维度矩阵](references/dimension-matrix.md)
 - [证据评分模型](references/evidence-scoring.md)

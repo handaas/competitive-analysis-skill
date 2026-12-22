@@ -85,6 +85,13 @@
 | 两家企业正面 1 对 1 对标 | HTML 交互看板 + PPT 汇报 + JSON 数据 | 逐项绝对差值与比率差值、重合终端甲方争夺与销售攻防要点 |
 | 多家同业样本横向比较（含自动发现对手） | HTML 交互看板 + PPT 汇报 + JSON 数据 | 主企业在同行区间中的相对位置、多维优势与短板矩阵及风险时效对照 |
 
+**快速查看示例交付物**（更多说明见 [示例总览](examples/README.md)）：
+
+| 示例场景 | 快速查看 |
+| --- | --- |
+| 宁德时代新能源科技股份有限公司 竞品多维对标与攻防分析（1 vs 2） | [HTML](examples/comp_catl_2peers/竞争对手指标对比_宁德时代新能源科技股份有限公司.html) · [PPT](examples/comp_catl_2peers/竞争对手比较分析报告_宁德时代新能源科技股份有限公司.pptx) · [JSON](examples/comp_catl_2peers/data.json) · [说明](examples/comp_catl_2peers/README.md) |
+| 深圳迈瑞生物医疗电子股份有限公司 竞品多维对标与攻防分析（1 vs 1） | [HTML](examples/comp_mindray_uih/竞争对手指标对比_深圳迈瑞生物医疗电子股份有限公司.html) · [PPT](examples/comp_mindray_uih/竞争对手比较分析报告_深圳迈瑞生物医疗电子股份有限公司.pptx) · [JSON](examples/comp_mindray_uih/data.json) · [说明](examples/comp_mindray_uih/README.md) |
+
 ## 💡 使用数据时，请留意
 
 - **相对位置仅限本次样本池。** 报告中的所有高低对比与区间位置均基于本次选定或自动发现的企业，不代表全行业排名或市场份额。

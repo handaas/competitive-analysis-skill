@@ -1,0 +1,3119 @@
+{
+  "report_type": "competitive_analysis_direct",
+  "title": "宁德时代新能源科技股份有限公司 竞争对手比较分析（1 vs 2）",
+  "banner": "企业竞争多维对标与司法风险画像",
+  "subject": {
+    "enterprise": "宁德时代新能源科技股份有限公司",
+    "match_raw": "宁德时代新能源科技股份有限公司",
+    "keywordType": "name",
+    "resolved": true,
+    "resolve_reason": "工商基础信息中的企业名称和统一社会信用代码已返回"
+  },
+  "abstract": "本报告完成「宁德时代新能源科技股份有限公司」与 2 家对标竞品（比亚迪股份有限公司、惠州亿纬锂能股份有限公司）的 1 vs 2 九类公开资料比较分析。主企业指标较高的有 7 项、指标较低的有 8 项；司法风险识别近12个月高风险关注主体 1 家（惠州亿纬锂能股份有限公司）；检出重合终端甲方 0 家（已排除的招标代理机构记录 4 条次）、隐性股权/高管关联 0 组（所有对比严格限定于本次样本池内部，不构成全行业排名）。",
+  "summary": "本报告完成「宁德时代新能源科技股份有限公司」与 2 家对标竞品（比亚迪股份有限公司、惠州亿纬锂能股份有限公司）的 1 vs 2 九类公开资料比较分析。主企业指标较高的有 7 项、指标较低的有 8 项；司法风险识别近12个月高风险关注主体 1 家（惠州亿纬锂能股份有限公司）；检出重合终端甲方 0 家（已排除的招标代理机构记录 4 条次）、隐性股权/高管关联 0 组（所有对比严格限定于本次样本池内部，不构成全行业排名）。",
+  "executive_summary": [
+    "【高关注｜多维交叉核验】样本池中 1 家主体存在近12个月需关注的重大风险事项：惠州亿纬锂能股份有限公司：近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）；近12月破产重整记录 2 条；建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+    "【高关注｜全量统计】相比对标竞品存在 8 项量化短板，其中差距较大的指标包括有效商标数(件)：主企 947 低于对标均值（约 1349.5，最高为 比亚迪股份有限公司 2365）；有效商标率：主企 约 60.1% 低于对标均值（约 70.0%，最高为 惠州亿纬锂能股份有限公司 约 80.9%）；资质证书数(项)：主企 195 低于对标均值（约 388.5，最高为 惠州亿纬锂能股份有限公司 595）；建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+    "【核心发现｜全量统计】在样本池中具备 7 项显著领先指标：发明专利占比：主企 约 20.6% 优于对标均值（约 16.2%）；发明总占比(授权+申请)：主企 约 54.8% 优于对标均值（约 49.4%）；45类商标覆盖数：主企 45 优于对标均值（约 40.0）；建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+    "本次标讯样本内的采购方交集待按同品类、同期复核。按采购品类、项目编号和标段批次核对两方是否参与同一标段。",
+    "【核心发现｜全量统计】结构质量与人才扩张对照：宁德时代新能源科技股(发明占比约 20.6%/商标45/45 类（全类防护）/在招6587岗/均薪12,920 元/月)；比亚迪股份有限公司(发明占比约 23.9%/商标45/45 类（全类防护）/在招55681岗/均薪7,925 元/月)；惠州亿纬锂能股份有限(发明占比约 8.5%/商标35/45 类/在招4208岗/均薪12,615 元/月)；建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。"
+  ],
+  "verdict": {
+    "level": "1 vs 2 多维横向对标完成",
+    "recommendation": "结合短板补齐、重合甲方争夺与司法风险优先推进业务策略",
+    "summary": "已完成「宁德时代新能源科技股份有限公司」与 比亚迪股份有限公司、惠州亿纬锂能股份有限公司 的九大业务域同口径横向对标、近期风险与历史记录及共同采购单位分析。",
+    "blockers": [],
+    "key_concerns": [
+      "负面舆情统计 184 条"
+    ],
+    "specialty_average": null
+  },
+  "specialty_scores": {
+    "items": [],
+    "average": null,
+    "rating_eligible": false
+  },
+  "metrics": [
+    {
+      "label": "专利总数",
+      "value": "27600",
+      "hint": "上游 patentCount 总数；不代表质量或领先"
+    },
+    {
+      "label": "商标总数",
+      "value": "1575",
+      "hint": "商标数量事实"
+    },
+    {
+      "label": "有效商标数",
+      "value": "947",
+      "hint": "接口有效状态统计"
+    },
+    {
+      "label": "45类商标覆盖数",
+      "value": "45/45",
+      "hint": "覆盖国际商标分类数（满分45类）"
+    },
+    {
+      "label": "资质证书数",
+      "value": "195",
+      "hint": "证书概况数量"
+    },
+    {
+      "label": "近一年获证数",
+      "value": "22",
+      "hint": "证书接口年度口径"
+    },
+    {
+      "label": "招投标记录总量",
+      "value": "407",
+      "hint": "公开招投标活动记录（含采购与中标角色）"
+    },
+    {
+      "label": "累计中标统计",
+      "value": "154",
+      "hint": "中标统计年度趋势合计"
+    },
+    {
+      "label": "在招岗位数",
+      "value": "6587",
+      "hint": "当前活跃招聘岗位规模"
+    },
+    {
+      "label": "舆情统计总量",
+      "value": "5573",
+      "hint": "含正面、中立、负面和情感未知记录。横向比较只合计已判定情感的三类记录。"
+    },
+    {
+      "label": "负面舆情统计",
+      "value": "184",
+      "hint": "需人工复核样本，不作法律定性"
+    }
+  ],
+  "caliber": {
+    "match_target": "宁德时代新能源科技股份有限公司",
+    "match_type": "1 vs 2 多主体同口径横向对标",
+    "data_scope": "分析主企业「宁德时代新能源科技股份有限公司」及 2 家对标竞品（比亚迪股份有限公司、惠州亿纬锂能股份有限公司），覆盖 9/9 个业务主题域；生成时间 2026-12-09T01:11:28+08:00",
+    "products": [
+      "企业工商与股权信息",
+      "经营体量与上榜榜单",
+      "专利结构统计",
+      "45类商标与品牌防护",
+      "招投标与终端甲方明细",
+      "资质证书与权威认定",
+      "招聘岗位与薪酬动能",
+      "司法与行政司法风险",
+      "舆情情感统计"
+    ],
+    "limit": "横向对标与雷达相对刻度严格限定于本次纳入样本池内部，不构成全行业绝对排名或营收归因；缺失指标保留“-”绝不补零；负面舆情与近12个月新增风控红线均单列核验，不用正面声量或历史已结记录抵消。本次已排除的招标代理机构记录记录 4 条次，确保重合甲方统计仅反映真实终端采购单位；所有口径局限与样本边界已统一收口至本附录，结论严格基于已返回客观数据与标注置信度。"
+  },
+  "core_analysis": {
+    "enterprise": {
+      "企业名称": "宁德时代新能源科技股份有限公司",
+      "统一社会信用代码": "91350900587527783P",
+      "法定代表人": "曾毓群",
+      "企业类型": "股份有限公司(上市、自然人投资或控股)",
+      "行业": "科学研究和技术服务业 / 研究和试验发展 / 自然科学研究和试验发展",
+      "注册资本": "人民币 45.64亿",
+      "实缴资本": "-",
+      "成立日期": "2011-12-16",
+      "经营状态": "营业",
+      "注册地址": "福建省宁德市蕉城区漳湾镇新港路2号",
+      "经营范围": "锂离子电池、锂聚合物电池、燃料电池、动力电池、超大容量储能电池、超级电容器、电池管理系统及可充电电池包、风光电储能系统、相关设备仪器的开发、生产和销售及售后服务;对新能源行业的投资;锂电池及相关产品的技术服务、测试服务以及咨询服务(依法须经批准的项目,经相关部门批准后方可开展经营活动)"
+    },
+    "patent": {
+      "专利总数": 27600,
+      "发明申请": 9442,
+      "发明授权": 5674,
+      "实用新型": 12141,
+      "外观设计": 343,
+      "专利申请年度趋势": "2017 年：外观设计 4、发明申请 135、发明授权 269、实用新型 438；2018 年：外观设计 3、发明申请 84、发明授权 335、实用新型 644；2019 年：外观设计 2、发明申请 89、发明授权 306、实用新型 394；2020 年：外观设计 3、发明申请 148、发明授权 202、实用新型 109；2021 年：外观设计 3、发明申请 445、发明授权 617、实用新型 624；2022 年：外观设计 21、发明申请 1359、发明授权 935、实用新型 1422；2023 年：外观设计 114、发明申请 2232、发明授权 1164、实用新型 2171；2024 年：外观设计 114、发明申请 3071、发明授权 655、实用新型 3077；2025 年：外观设计 59、发明申请 1505、发明授权 700、实用新型 2154；2026 年：外观设计 4、发明申请 234、发明授权 212、实用新型 568",
+      "专利公开年度趋势": "2017 年：外观设计 8、发明申请 53、发明授权 41、实用新型 311；2018 年：发明申请 95、发明授权 80、实用新型 574；2019 年：外观设计 5、发明申请 89、发明授权 83、实用新型 554；2020 年：外观设计 2、发明申请 58、发明授权 195、实用新型 248；2021 年：外观设计 2、发明申请 104、发明授权 388、实用新型 115；2022 年：外观设计 16、发明申请 87、发明授权 208、实用新型 1284；2023 年：外观设计 28、发明申请 987、发明授权 501、实用新型 1497；2024 年：外观设计 115、发明申请 1706、发明授权 1263、实用新型 2487；2025 年：外观设计 97、发明申请 2896、发明授权 1402、实用新型 2657；2026 年：外观设计 58、发明申请 3295、发明授权 1499、实用新型 2044",
+      "专利法律状态": "专利实施许可合同备案的生效、变更及注销 1 条；避免重复授权放弃专利权 53 条；著录事项变更 43 条；专利权期限的补偿 24 条；专利权终止 402 条；实质审查的生效 9419 条；专利公报更正 23 条；专利权的主动放弃 2 条；专利申请公布后的驳回 391 条；专利申请公布后的视为撤回 139 条；专利权质押登记、变更及注销 2 条；专利权人的姓名或者名称、地址的变更 18 条；专利权人的姓名或者名称、国籍和地址的变更 102 条；授权 21732 条；专利申请权、专利权的转移 264 条；公布 248 条；外观设计专利公报更正 2 条；专利权的无效、部分无效宣告 13 条"
+    },
+    "trademark": {
+      "商标总数": 1575,
+      "有效商标数": 947,
+      "无效商标数": 628,
+      "本年新增": 242,
+      "45类覆盖数": 45,
+      "商标类别": "1-化学原料、2-颜料油漆、3-日化用品、4-燃料油脂、5-医药、6-金属材料、7-机械设备、8-手工器械、9-科学仪器、10-医疗器械、11-灯具空调、12-运输工具、13-军火烟火、14-珠宝钟表、15-乐器、16-办公用品、17-橡胶制品、18-皮革皮具、19-建筑材料、20-家具、21-厨房洁具、22-绳网袋篷、23-纱线丝、24-布料床单、25-服装鞋帽、26-纽扣拉链、27-地毯席垫、28-健身器材、29-食品、30-方便食品、31-饲料种籽、32-啤酒饮料、33-酒、34-烟草烟具、35-广告销售、36-金融物管、37-建筑修理、38-通讯服务、39-运输储藏、40-材料加工、41-教育娱乐、42-设计研究、43-餐饮住宿、44-医疗园艺、45-社会法律",
+      "商标状态": "商标无效、撤销/无效宣告申请审查中、等待实质审查、驳回复审中、初审公告、商标异议中、商标申请中、商标已注册",
+      "状态统计": "其他 4；初审公告 179；商标已注册 721；商标异议中 10；商标无效 148；商标申请中 4；撤销/无效宣告申请审查中 7；等待实质审查 288；驳回复审中 214",
+      "申请年度趋势": "2017 年 31 条；2018 年 1 条；2019 年 19 条；2020 年 95 条；2021 年 131 条；2022 年 120 条；2023 年 381 条；2024 年 264 条；2025 年 215 条；2026 年 241 条",
+      "注册年度趋势": "2017 年 18 条；2018 年 27 条；2019 年 1 条；2020 年 25 条；2021 年 65 条；2022 年 107 条；2023 年 140 条；2024 年 206 条；2025 年 190 条；2026 年 153 条",
+      "类型统计": "数量 457；tmName 9-科学仪器；数量 188；tmName 12-运输工具；数量 152；tmName 37-建筑修理；数量 140；tmName 42-设计研究；数量 121；tmName 35-广告销售；数量 516；tmName 其他"
+    },
+    "bidding": {
+      "中标标的分布": "储能系统设备 9 条，占比 6.98%；储能系统 7 条，占比 5.43%；动力电池 7 条，占比 5.43%；磷酸铁锂电池储能系统 6 条，占比 4.65%；储能设备 4 条，占比 3.1%",
+      "中标区域分布": "福建省 54 条；北京 18 条；广东省 11 条；山西省 1 条；内蒙古自治区 6 条；河北省 6 条；四川省 3 条；甘肃省 2 条；江苏省 11 条；安徽省 2 条；宁夏回族自治区 3 条；新疆维吾尔自治区 4 条；山东省 9 条；上海 3 条；黑龙江省 2 条；贵州省 1 条；吉林省 3 条；湖北省 1 条；浙江省 1 条；湖南省 4 条；青海省 2 条；广西壮族自治区 1 条",
+      "中标金额分布": "10万以下 5 条，占比 10%；50万~100万 4 条，占比 8%；100万~500万 2 条，占比 4%；500万及以上 39 条，占比 78%",
+      "中标趋势": "2026 年 35 条；2025 年 50 条；2024 年 30 条；2023 年 8 条；2022 年 2 条；2021 年 8 条；2020 年 13 条；2019 年 8 条",
+      "累计中标统计": 154,
+      "招投标明细": "2024-05-21 [中标公告] 独立储能示范项目系统集成采购三标段中标候选人公示（河北省石家庄市；标的：独立储能示范、系统集成；相关方：国顺科技集团有限公司）；2024-05-10 [中标公告] 海峡资源环境交易中心排污权交易结果公告(2024年第298号)（福建省；标的：排污权；相关方：宁德市福鼎生态环境局）；2023-12-08 [中标公告] 海峡资源环境交易中心排污权交易结果公告(2023年第1207号)（福建省；标的：排污权；相关方：宁德市环境保护科学研究所）；2026-04-10 [采购意向] 中国石油天然气集团有限公司2026年磷酸铁锂储能系统集中采购(带量)（广东省广州市；标的：磷酸铁锂储能系统；相关方：勘探板块）；2026-06-09 [采购意向] 宁夏泓恩新能源有限公司苏银分公司100MW/400MWH储能电站项目EPC总承包储能设备二次采购项目（宁夏回族自治区；标的：储能设备；相关方：中国能源建设集团陕西省电力设计院有限公司）；2024-06-04 [中标公告] 建设工程规划许可证(宁德时代创新实验室建设(一期)—绿色超算中心)；2020-07-31 [中标公告] 宁德时代锂离子电池生产扩建项目(博发一期)（福建省宁德市蕉城区；标的：锂离子电池生产扩建）；2022-03-01 [招标公告] 宁德时代钠离子电芯开发平台项目（福建省宁德市；标的：钠离子电芯开发平台）；2023-03-30 [中标公告] 宁德时代新能源科技股份有限公司HD基地新增2台X光检查机（福建省宁德市蕉城区；标的：X光检查机）；2023-06-09 [招标公告] 阿维塔科技(重庆)有限公司增资项目（重庆重庆市渝北区；标的：增资；相关方：阿维塔科技(重庆)有限公司）；2024-05-20 [中标公告] 构建动力电池安全预警与缺陷召回机制及研制相关国家标准（北京北京市海淀区；标的：动力电池安全预警与缺陷召回机制及研制；相关方：国家市场监督管理总局本级）；2023-09-26 [中标公告] 宁德时代创新实验室光伏产品实证研发区一期项目（福建省宁德市蕉城区）；2026-03-17 [中标公告] 中国华电科工集团有限公司技改工程工程北京华科储能(1C)磷酸铁锂电化学储能系统储能电池舱成套设备代加工采购批次中标结果公示（北京北京市丰台区；标的：磷酸铁锂电化学储能系统储能电池舱成套设备代加工；相关方：北京华科储能科技有限公司）；2023-12-24 [中标公告] 中储科技2024年度电芯框架招标中标候选人公示（标的：电芯框架；相关方：中能建储能科技(武汉)有限公司）；2023-11-30 [中标公告] 国家电力投资集团有限公司物资装备分公司、电能易购(北京)科技有限公司二〇二三年度储能系统电商化采购招标中标候选人公示（标的：储能系统）；2021-02-01 [中标公告] 宁德时代新能源科技股份有限公司E工厂光伏发电项目（福建省宁德市蕉城区；标的：光伏发电）；2026-05-26 [中标公告] [中国华能集团有限公司2026年储能系统框架协议采购招标]候选人公示（云南省楚雄彝族自治州楚雄市；标的：储能系统；相关方：华能能源交通产业控股有限公司）；2020-10-26 [中标公告] 国网电动汽车服务有限公司2020年物资招标采购项目中标结果公告（福建省宁德市；相关方：国网电动汽车服务有限公司）；2025-03-21 [招标公告] 中国石油集团济柴动力有限公司5MWH液冷电池系统框架协议（天津天津市；相关方：济柴动力有限公司）；2019-04-23 [中标公告] 专汽电动搅拌车动力电池询价(OA)采购中标公告（福建省宁德市；标的：专汽电动搅拌车动力电池）",
+      "招投标记录总量": 407
+    },
+    "operation": {
+      "人员规模": "10000人以上",
+      "年营业额": "10亿以上",
+      "融资轮次": 22,
+      "融资记录": "financingAmount 391.2327亿港币；financingSeries 定向增发；financingTime 2026-04-30；financingSeries IPO；financingTime 2025-05-20；financingAmount 近450亿人民币；financingSeries 定向增发；financingTime 2022-06-01；investorList 财通基金、摩根士丹利、Barclays Bank、国泰君安创投、广发证券、太平洋人寿、麦格理银行、睿远基金、申万宏源证券、汇丰银行、高瓴资本、金鹰基金、泰康资产、太保资产、摩根大通、光大永明资产、南方东英、博时基金；financingAmount 450亿人民币；financingSeries 上市后；financingTime 2022-04-29；financingAmount 197亿人民币；financingSeries 定向增发；financingTime 2020-07-17；investorList 北信瑞丰基金管理有限公司、摩根大通、本田技研工业(中国)投资有限公司、太平洋资产管理、高瓴资本、UBS AG、国泰君安；financingAmount 196.18亿人民币；financingSeries 定向增发；financingTime 2020-07-01；investorList 太保资产、摩根大通、UBS、北信瑞丰基金、本田、华鼎资本、TCL创投、高瓴资本；financingAmount 未透露；financingSeries 股权融资；financingTime 2019-04-01；investorList 高瓴资本、汇丰银行；financingAmount 金额未知；financingSeries 定向增发；financingTime 2018-10-31；investorList 易方达基金、星石投资；financingAmount 金额未知；financingSeries 定向增发；financingTime 2018-09-30；investorList 建设银行；financingAmount 28.525亿人民币；financingSeries 战略投资；financingTime 2018-07-17；investorList 华晨宝马；financingAmount 54.62亿人民币；financingSeries 300750.SZ；financingTime 2018-06-11；investorList 公开发行；financingAmount 金额未知；financingSeries 战略投资；financingTime 2017-11-10；investorList 招银国际；financingAmount 3.4亿人民币；financingSeries 战略投资；financingTime 2017-08-20；investorList 汇发新源；financingAmount RMB13.4亿；financingSeries G轮；financingTime 2017-08-17；investorList 海峡基金、德茂资本；financingAmount 10亿人民币；financingSeries 战略投资；financingTime 2017-06-11；investorList 镇江德茂海润基金；financingAmount 3.4亿人民币；financingSeries 战略投资；financingTime 2017-06-11；investorList 汇发新源；financingAmount 亿元及以上人民币；financingSeries 战略投资；financingTime 2017-04-30；investorList 联想控股、平安创新投资、云锋基金、七匹狼、富士康；financingAmount RMB数亿；financingSeries D+轮；financingTime 2017-01-25；investorList 安鹏股权投资、君盛投资、联想创投、平安资本；financingAmount 80亿人民币；financingSeries B轮；financingTime 2016-09-01；investorList 深创投、国投创新、招银国际、广发信德、七匹狼；financingAmount 金额未知；financingSeries 战略投资；financingTime 2016-03-01；investorList 云晖资本、国投创新；financingAmount 1000万人民币；financingSeries A轮；financingTime 2016-01-16；investorList 深创投；financingAmount 金额未知；financingSeries 战略投资；financingTime 2012-12-01；investorList 越秀产业基金、君联资本",
+      "上榜总数": 34,
+      "上榜记录": "rankingListName 2024年世界500强；rankingListType 世界500强榜单；rankingListYear 2024；rankingListLevel 世界500强；rankingListInstitution 《财富》杂志；rank 250；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2024年中国500强；rankingListType 中国500强榜单；rankingListYear 2024；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 68；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2023年世界500强；rankingListType 世界500强榜单；rankingListYear 2023；rankingListLevel 世界500强；rankingListInstitution 《财富》杂志；rank 292；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2023年中国企业联合会、中国企业家协会联合发布中国企业500强；rankingListType 中国500强榜单；rankingListYear 2023；rankingListLevel 中国500强；rankingListInstitution 中国企业联合会、中国企业家协会；rank 85；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2023年中国500强；rankingListType 中国500强榜单；rankingListYear 2023；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 86；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2023中国制造业企业500强；rankingListType 制造业500强榜单；rankingListYear 2023；rankingListLevel 国家级；rankingListInstitution 中国企业联合会、中国企业家协会；rank 33；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2023中国制造业民营企业500强榜单；rankingListType 制造业民营500强榜单；rankingListYear 2023；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 12；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2023中国新经济企业500强；rankingListType 新经济500强榜单；rankingListYear 2023；rankingListLevel 国家级；rankingListInstitution 中国企业评价协会；rank 4；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2023中国民营企业500强榜单；rankingListType 民营500强榜单；rankingListYear 2023；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 16；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2022年中国500强；rankingListType 中国500强榜单；rankingListYear 2022；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 105；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2022年中国企业联合会、中国企业家协会联合发布中国企业500强；rankingListType 中国500强榜单；rankingListYear 2022；rankingListLevel 中国500强；rankingListInstitution 中国企业联合会、中国企业家协会；rank 197；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2022中国制造业企业500强；rankingListType 制造业500强榜单；rankingListYear 2022；rankingListLevel 国家级；rankingListInstitution 中国企业联合会、中国企业家协会；rank 90；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2022中国制造业民营企业500强榜单；rankingListType 制造业民营500强榜单；rankingListYear 2022；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 34；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2022年中国新经济企业500强；rankingListType 新经济500强榜单；rankingListYear 2022；rankingListLevel 国家级；rankingListInstitution 36氪研究院；rankingListCompanyName 宁德时代新能源科技股份有限公司；rankingListName 2022中国民营企业500强榜单；rankingListType 民营500强榜单；rankingListYear 2022；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 61；rankingListCompanyName 宁德时代新能源科技股份有限公司"
+    },
+    "qualification": {
+      "证书数量": 195,
+      "近一年获证数": 22,
+      "企业资质认定数": 26,
+      "国家级认定数": 13,
+      "省级认定数": 7,
+      "代表权威资质": "国家级·首台套、国家级·技术创新示范企业、国家级·高新技术企业备案公示企业、国家级·知识产权示范企业、国家级·制造业单项冠军企业"
+    },
+    "recruitment": {
+      "在招岗位数": 6587,
+      "近三月岗位数": 4586,
+      "平均薪资": 12920,
+      "招聘城市数": 154,
+      "热门岗位关键词": "工程师、技术员、专员"
+    },
+    "risk_dual_track": {
+      "cutoff_date": "2025-12-09",
+      "months": 12,
+      "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+      "current_count": 3,
+      "historical_count": 5,
+      "current_items": [
+        {
+          "category": "裁判文书（近12月）",
+          "count": 3,
+          "latest_date": "2026-05-21",
+          "label": "近12月新增裁判文书 3 份（最新 2026-05-21）",
+          "severity": "medium"
+        },
+        {
+          "category": "法院公告（近12月）",
+          "count": 3,
+          "latest_date": "2026-09-28",
+          "label": "近12月新增法院公告 3 条（最新 2026-09-28）",
+          "severity": "medium"
+        },
+        {
+          "category": "开庭公告（当年/近期）",
+          "count": 13,
+          "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+          "severity": "medium"
+        }
+      ],
+      "historical_items": [
+        {
+          "category": "历史被执行人",
+          "count": 2,
+          "latest_date": "2019-07-25",
+          "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+        },
+        {
+          "category": "历史裁判文书",
+          "count": 47,
+          "latest_date": "2025-04-22",
+          "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+        },
+        {
+          "category": "历史法院公告",
+          "count": 44,
+          "latest_date": "2025-10-28",
+          "label": "12个月前历史法院公告 44 条"
+        },
+        {
+          "category": "历史开庭公告",
+          "count": 36,
+          "label": "历史年份开庭公告 36 条（按案号年份归类）"
+        },
+        {
+          "category": "历史破产重整",
+          "count": 1,
+          "latest_date": "2021-04-19",
+          "label": "历史破产重整记录 1 条（最新 2021-04-19）"
+        }
+      ],
+      "dimensions": {
+        "enforcement": {
+          "total": 2,
+          "current": 0,
+          "historical": 2,
+          "latest_current": "",
+          "latest_historical": "2019-07-25"
+        },
+        "judgments": {
+          "total": 97,
+          "current": 3,
+          "historical": 47,
+          "latest_current": "2026-05-21",
+          "latest_historical": "2025-04-22"
+        },
+        "court_hearings": {
+          "total": 232,
+          "current": 13,
+          "historical": 36,
+          "by_case_year": true
+        },
+        "bankruptcy": {
+          "total": 1,
+          "current": 0,
+          "historical": 1
+        }
+      }
+    },
+    "news": {
+      "情感分布": "负面 184；中立 3007；正面 2362；未知 20",
+      "月度情感趋势": "2025-09 负面 0 / 正面 6；2025-10 负面 0 / 正面 1；2025-11 负面 0 / 正面 4；2025-12 负面 0 / 正面 10；2026-01 负面 0 / 正面 3；2026-03 负面 0 / 正面 2；2026-04 负面 0 / 正面 2；2026-05 负面 0 / 正面 3；2026-06 负面 0 / 正面 1；2026-07 负面 0 / 正面 3；2026-08 负面 0 / 正面 6；2026-09 负面 0 / 正面 4"
+    },
+    "sections": [
+      {
+        "key": "enterprise",
+        "title": "主体与工商基础",
+        "kind": "kv"
+      },
+      {
+        "key": "patent",
+        "title": "专利事实",
+        "kind": "kv"
+      },
+      {
+        "key": "trademark",
+        "title": "商标与45类防护",
+        "kind": "kv"
+      },
+      {
+        "key": "bidding",
+        "title": "招投标与终端客户",
+        "kind": "kv"
+      },
+      {
+        "key": "operation",
+        "title": "经营与行业榜单",
+        "kind": "kv"
+      },
+      {
+        "key": "qualification",
+        "title": "资质证书与权威认定",
+        "kind": "kv"
+      },
+      {
+        "key": "recruitment",
+        "title": "人才招聘情况",
+        "kind": "kv"
+      },
+      {
+        "key": "risk_dual_track",
+        "title": "司法与行政司法风险",
+        "kind": "kv"
+      },
+      {
+        "key": "news",
+        "title": "舆情情感统计",
+        "kind": "kv"
+      }
+    ],
+    "competitor_benchmark": {
+      "mode": "multi_benchmark",
+      "primary_name": "宁德时代新能源科技股份有限公司",
+      "entity_names": [
+        "宁德时代新能源科技股份有限公司",
+        "比亚迪股份有限公司",
+        "惠州亿纬锂能股份有限公司"
+      ],
+      "methodology_note": "1 vs 2 多主体横向对标：跨工商、经营榜单、专利、45类商标、资质认定、招投标与终端甲方、招聘情况、司法风险与舆情 9 大业务域同口径对比；同步提供发明专利占比、有效商标率与近一年获证活跃度等结构比率（标“约”），缺失项保持“-”不补 0；风险严格按当前存续/近12个月 vs 历史已结风险分期，雷达图仅反映本次样本池相对归一化刻度，不构成全行业排名。",
+      "entities": [
+        {
+          "name": "宁德时代新能源科技股份有限公司",
+          "role": "primary",
+          "resolved": true,
+          "coverage_pct": 100,
+          "source_tag": "实采",
+          "credit_code": "91350900587527783P",
+          "found_date": "2011-12-16",
+          "industry": "科学研究和技术服务业 / 研究和试验发展 / 自然科学研究和试验发展",
+          "reg_capital_display": "人民币 45.64亿",
+          "reg_capital_wan": 456400.0,
+          "paid_capital_display": "-",
+          "paid_capital_wan": null,
+          "staff_display": "10000人以上",
+          "staff_num": 10000.0,
+          "turnover_display": "10亿以上",
+          "financing_count": 22,
+          "ranking_count": 34,
+          "patent_total": 27600,
+          "invention_lic": 5674,
+          "invention_app": 9442,
+          "utility_model": 12141,
+          "tm_total": 1575,
+          "tm_valid": 947,
+          "tm_year": 242,
+          "tm_class_count": 45,
+          "cert_total": 195,
+          "cert_year": 22,
+          "high_tech": null,
+          "ent_qual_total": 26,
+          "nat_qual_count": 13,
+          "prov_qual_count": 7,
+          "qual_highlights_display": "国家级·首台套、国家级·技术创新示范企业、国家级·高新技术企业备案公示企业、国家级·知识产权示范企业、国家级·制造业单项冠军企业",
+          "bidding_total": 407,
+          "winbid_total": 154,
+          "rec_current_jobs": 6587,
+          "rec_3m_jobs": 4586,
+          "rec_avg_salary": 12920,
+          "rec_cities_count": 154,
+          "rec_top_positions": "工程师、技术员、专员",
+          "news_total": 5553,
+          "news_positive": 2362,
+          "news_neutral": 3007,
+          "news_negative": 184,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "current_count": 3,
+            "historical_count": 5,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 3,
+                "latest_date": "2026-05-21",
+                "label": "近12月新增裁判文书 3 份（最新 2026-05-21）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 3,
+                "latest_date": "2026-09-28",
+                "label": "近12月新增法院公告 3 条（最新 2026-09-28）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 13,
+                "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2019-07-25",
+                "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 47,
+                "latest_date": "2025-04-22",
+                "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 44,
+                "latest_date": "2025-10-28",
+                "label": "12个月前历史法院公告 44 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 36,
+                "label": "历史年份开庭公告 36 条（按案号年份归类）"
+              },
+              {
+                "category": "历史破产重整",
+                "count": 1,
+                "latest_date": "2021-04-19",
+                "label": "历史破产重整记录 1 条（最新 2021-04-19）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2019-07-25"
+              },
+              "judgments": {
+                "total": 97,
+                "current": 3,
+                "historical": 47,
+                "latest_current": "2026-05-21",
+                "latest_historical": "2025-04-22"
+              },
+              "court_hearings": {
+                "total": 232,
+                "current": 13,
+                "historical": 36,
+                "by_case_year": true
+              },
+              "bankruptcy": {
+                "total": 1,
+                "current": 0,
+                "historical": 1
+              }
+            }
+          },
+          "risk_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "risk_current_items_count": 3,
+          "risk_historical_items_count": 5,
+          "risk_current_summary": "近12月新增裁判文书 3 份（最新 2026-05-21）；近12月新增法院公告 3 条（最新 2026-09-28）；近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+          "risk_historical_summary": "12个月前历史被执行 2 条（历史最新 2019-07-25）；12个月前历史裁判文书 47 份（历史最新 2025-04-22）；12个月前历史法院公告 44 条；历史年份开庭公告 36 条（按案号年份归类）",
+          "risk_enforcement_current": 0,
+          "risk_enforcement_historical": 2,
+          "risk_judgment_current": 3,
+          "risk_judgment_historical": 47,
+          "risk_hearing_current": 13,
+          "risk_penalty_current": 0,
+          "risk_anomaly_active": 0,
+          "inv_patent_ratio_raw": 20.557971014492754,
+          "inv_patent_ratio_num": 20.6,
+          "inv_patent_ratio_display": "约 20.6%",
+          "inv_all_ratio_raw": 54.768115942028984,
+          "inv_all_ratio_num": 54.8,
+          "inv_all_ratio_display": "约 54.8%",
+          "tm_valid_ratio_raw": 60.12698412698413,
+          "tm_valid_ratio_num": 60.1,
+          "tm_valid_ratio_display": "约 60.1%",
+          "cert_active_ratio_raw": 11.282051282051283,
+          "cert_active_ratio_num": 11.3,
+          "cert_active_ratio_display": "约 11.3%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "rec_avg_salary_display": "12,920 元/月"
+        },
+        {
+          "name": "比亚迪股份有限公司",
+          "role": "competitor",
+          "resolved": true,
+          "coverage_pct": 100,
+          "source_tag": "实采",
+          "credit_code": "91440300192317458F",
+          "found_date": "1995-02-10",
+          "industry": "制造业 / 电气机械和器材制造业 / 电池制造 / 其他电池制造",
+          "reg_capital_display": "人民币 91.17亿",
+          "reg_capital_wan": 911700.0,
+          "paid_capital_display": "-",
+          "paid_capital_wan": null,
+          "staff_display": "10000人以上",
+          "staff_num": 10000.0,
+          "turnover_display": "10亿以上",
+          "financing_count": 7,
+          "ranking_count": 76,
+          "patent_total": 46855,
+          "invention_lic": 11211,
+          "invention_app": 13596,
+          "utility_model": 18018,
+          "tm_total": 3995,
+          "tm_valid": 2365,
+          "tm_year": 460,
+          "tm_class_count": 45,
+          "cert_total": 182,
+          "cert_year": 7,
+          "high_tech": null,
+          "ent_qual_total": 3,
+          "nat_qual_count": 3,
+          "prov_qual_count": 0,
+          "qual_highlights_display": "国家级·知识产权示范企业、国家级·制造业单项冠军产品企业",
+          "bidding_total": 1000,
+          "winbid_total": 44,
+          "rec_current_jobs": 55681,
+          "rec_3m_jobs": 11893,
+          "rec_avg_salary": 7925,
+          "rec_cities_count": 253,
+          "rec_top_positions": "工程师、高级工程师、专员",
+          "news_total": 5099,
+          "news_positive": 1537,
+          "news_neutral": 3406,
+          "news_negative": 156,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "current_count": 3,
+            "historical_count": 4,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 4,
+                "latest_date": "2026-09-11",
+                "label": "近12月新增裁判文书 4 份（最新 2026-09-11）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 10,
+                "latest_date": "2026-10-12",
+                "label": "近12月新增法院公告 10 条（最新 2026-10-12）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 22,
+                "label": "近期/当年案号开庭公告 22 条（累计总披露 302 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 50,
+                "latest_date": "2016-02-03",
+                "label": "12个月前历史被执行 50 条（历史最新 2016-02-03）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 46,
+                "latest_date": "2025-07-11",
+                "label": "12个月前历史裁判文书 46 份（历史最新 2025-07-11）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 30,
+                "latest_date": "2025-11-25",
+                "label": "12个月前历史法院公告 30 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 20,
+                "label": "历史年份开庭公告 20 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 59,
+                "current": 0,
+                "historical": 50,
+                "latest_current": "",
+                "latest_historical": "2016-02-03"
+              },
+              "judgments": {
+                "total": 126,
+                "current": 4,
+                "historical": 46,
+                "latest_current": "2026-09-11",
+                "latest_historical": "2025-07-11"
+              },
+              "court_hearings": {
+                "total": 302,
+                "current": 22,
+                "historical": 20,
+                "by_case_year": true
+              }
+            }
+          },
+          "risk_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "risk_current_items_count": 3,
+          "risk_historical_items_count": 4,
+          "risk_current_summary": "近12月新增裁判文书 4 份（最新 2026-09-11）；近12月新增法院公告 10 条（最新 2026-10-12）；近期/当年案号开庭公告 22 条（累计总披露 302 条）",
+          "risk_historical_summary": "12个月前历史被执行 50 条（历史最新 2016-02-03）；12个月前历史裁判文书 46 份（历史最新 2025-07-11）；12个月前历史法院公告 30 条；历史年份开庭公告 20 条（按案号年份归类）",
+          "risk_enforcement_current": 0,
+          "risk_enforcement_historical": 50,
+          "risk_judgment_current": 4,
+          "risk_judgment_historical": 46,
+          "risk_hearing_current": 22,
+          "risk_penalty_current": 0,
+          "risk_anomaly_active": 0,
+          "inv_patent_ratio_raw": 23.927008857112366,
+          "inv_patent_ratio_num": 23.9,
+          "inv_patent_ratio_display": "约 23.9%",
+          "inv_all_ratio_raw": 52.94418952086224,
+          "inv_all_ratio_num": 52.9,
+          "inv_all_ratio_display": "约 52.9%",
+          "tm_valid_ratio_raw": 59.19899874843555,
+          "tm_valid_ratio_num": 59.2,
+          "tm_valid_ratio_display": "约 59.2%",
+          "cert_active_ratio_raw": 3.8461538461538463,
+          "cert_active_ratio_num": 3.8,
+          "cert_active_ratio_display": "约 3.8%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "rec_avg_salary_display": "7,925 元/月"
+        },
+        {
+          "name": "惠州亿纬锂能股份有限公司",
+          "role": "competitor",
+          "resolved": true,
+          "coverage_pct": 100,
+          "source_tag": "实采",
+          "credit_code": "91441300734122111K",
+          "found_date": "2001-12-24",
+          "industry": "制造业 / 电气机械和器材制造业 / 电池制造",
+          "reg_capital_display": "人民币 21.73亿",
+          "reg_capital_wan": 217300.0,
+          "paid_capital_display": "-",
+          "paid_capital_wan": null,
+          "staff_display": "10000人以上",
+          "staff_num": 10000.0,
+          "turnover_display": "10亿以上",
+          "financing_count": 6,
+          "ranking_count": 8,
+          "patent_total": 7504,
+          "invention_lic": 638,
+          "invention_app": 2802,
+          "utility_model": 3713,
+          "tm_total": 413,
+          "tm_valid": 334,
+          "tm_year": 7,
+          "tm_class_count": 35,
+          "cert_total": 595,
+          "cert_year": 215,
+          "high_tech": null,
+          "ent_qual_total": 37,
+          "nat_qual_count": 23,
+          "prov_qual_count": 6,
+          "qual_highlights_display": "国家级·企业技术中心、国家级·制造业单项冠军企业、国家级·高新技术企业备案公示企业、国家级·技术创新示范企业",
+          "bidding_total": 187,
+          "winbid_total": 45,
+          "rec_current_jobs": 4208,
+          "rec_3m_jobs": 3785,
+          "rec_avg_salary": 12615,
+          "rec_cities_count": 101,
+          "rec_top_positions": "工程师、经理、主管",
+          "news_total": 3042,
+          "news_positive": 1214,
+          "news_neutral": 1749,
+          "news_negative": 79,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "高风险关注（存在当前存续或近12月重大风险）",
+            "current_count": 3,
+            "historical_count": 5,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 2,
+                "latest_date": "2026-05-18",
+                "label": "近12月新增裁判文书 2 份（最新 2026-05-18）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 7,
+                "latest_date": "2026-10-22",
+                "label": "近12月新增法院公告 7 条（最新 2026-10-22）",
+                "severity": "medium"
+              },
+              {
+                "category": "破产重整（近12月）",
+                "count": 2,
+                "label": "近12月破产重整记录 2 条",
+                "severity": "high"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 2,
+                "latest_date": "2024-08-12",
+                "label": "12个月前历史被执行 2 条（历史最新 2024-08-12）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 48,
+                "latest_date": "2025-10-21",
+                "label": "12个月前历史裁判文书 48 份（历史最新 2025-10-21）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 43,
+                "latest_date": "2025-11-26",
+                "label": "12个月前历史法院公告 43 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 38,
+                "label": "历史年份开庭公告 38 条（按案号年份归类）"
+              },
+              {
+                "category": "历史破产重整",
+                "count": 4,
+                "latest_date": "2023-10-26",
+                "label": "历史破产重整记录 4 条（最新 2023-10-26）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 2,
+                "current": 0,
+                "historical": 2,
+                "latest_current": "",
+                "latest_historical": "2024-08-12"
+              },
+              "judgments": {
+                "total": 106,
+                "current": 2,
+                "historical": 48,
+                "latest_current": "2026-05-18",
+                "latest_historical": "2025-10-21"
+              },
+              "court_hearings": {
+                "total": 103,
+                "current": 0,
+                "historical": 38,
+                "by_case_year": true
+              },
+              "bankruptcy": {
+                "total": 6,
+                "current": 2,
+                "historical": 4
+              }
+            }
+          },
+          "risk_verdict": "高风险关注（存在当前存续或近12月重大风险）",
+          "risk_current_items_count": 3,
+          "risk_historical_items_count": 5,
+          "risk_current_summary": "近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）；近12月破产重整记录 2 条",
+          "risk_historical_summary": "12个月前历史被执行 2 条（历史最新 2024-08-12）；12个月前历史裁判文书 48 份（历史最新 2025-10-21）；12个月前历史法院公告 43 条；历史年份开庭公告 38 条（按案号年份归类）",
+          "risk_enforcement_current": 0,
+          "risk_enforcement_historical": 2,
+          "risk_judgment_current": 2,
+          "risk_judgment_historical": 48,
+          "risk_hearing_current": 0,
+          "risk_penalty_current": 0,
+          "risk_anomaly_active": 0,
+          "inv_patent_ratio_raw": 8.502132196162048,
+          "inv_patent_ratio_num": 8.5,
+          "inv_patent_ratio_display": "约 8.5%",
+          "inv_all_ratio_raw": 45.84221748400853,
+          "inv_all_ratio_num": 45.8,
+          "inv_all_ratio_display": "约 45.8%",
+          "tm_valid_ratio_raw": 80.87167070217917,
+          "tm_valid_ratio_num": 80.9,
+          "tm_valid_ratio_display": "约 80.9%",
+          "cert_active_ratio_raw": 36.134453781512605,
+          "cert_active_ratio_num": 36.1,
+          "cert_active_ratio_display": "约 36.1%",
+          "tm_class_display": "35/45 类",
+          "rec_avg_salary_display": "12,615 元/月"
+        }
+      ],
+      "matrix_rows": [
+        {
+          "category": "工商基础",
+          "metric": "注册资本(万元)",
+          "unit": "万元",
+          "num_key": "reg_capital_wan",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 456400.0,
+            "比亚迪股份有限公司": 911700.0,
+            "惠州亿纬锂能股份有限公司": 217300.0
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 456400.0,
+            "比亚迪股份有限公司": 911700.0,
+            "惠州亿纬锂能股份有限公司": 217300.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "人民币 45.64亿",
+            "比亚迪股份有限公司": "人民币 91.17亿",
+            "惠州亿纬锂能股份有限公司": "人民币 21.73亿"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "工商基础",
+          "metric": "实缴资本(万元)",
+          "unit": "万元",
+          "num_key": "paid_capital_wan",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "-",
+            "比亚迪股份有限公司": "-",
+            "惠州亿纬锂能股份有限公司": "-"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "工商基础",
+          "metric": "成立日期",
+          "unit": "日期",
+          "num_key": null,
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "2011-12-16",
+            "比亚迪股份有限公司": "1995-02-10",
+            "惠州亿纬锂能股份有限公司": "2001-12-24"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "经营成长",
+          "metric": "人员规模",
+          "unit": "人数区间/均值",
+          "num_key": "staff_num",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 10000.0,
+            "比亚迪股份有限公司": 10000.0,
+            "惠州亿纬锂能股份有限公司": 10000.0
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 10000.0,
+            "比亚迪股份有限公司": 10000.0,
+            "惠州亿纬锂能股份有限公司": 10000.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "10000人以上",
+            "比亚迪股份有限公司": "10000人以上",
+            "惠州亿纬锂能股份有限公司": "10000人以上"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "经营成长",
+          "metric": "年营业额",
+          "unit": "公开口径",
+          "num_key": null,
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "10亿以上",
+            "比亚迪股份有限公司": "10亿以上",
+            "惠州亿纬锂能股份有限公司": "10亿以上"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "经营成长",
+          "metric": "公开融资次数",
+          "unit": "次",
+          "num_key": "financing_count",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 22,
+            "比亚迪股份有限公司": 7,
+            "惠州亿纬锂能股份有限公司": 6
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 22.0,
+            "比亚迪股份有限公司": 7.0,
+            "惠州亿纬锂能股份有限公司": 6.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "22",
+            "比亚迪股份有限公司": "7",
+            "惠州亿纬锂能股份有限公司": "6"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "经营成长",
+          "metric": "上榜/荣誉榜单数",
+          "unit": "项",
+          "num_key": "ranking_count",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 34,
+            "比亚迪股份有限公司": 76,
+            "惠州亿纬锂能股份有限公司": 8
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 34.0,
+            "比亚迪股份有限公司": 76.0,
+            "惠州亿纬锂能股份有限公司": 8.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "34",
+            "比亚迪股份有限公司": "76",
+            "惠州亿纬锂能股份有限公司": "8"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "在招岗位数",
+          "unit": "个",
+          "num_key": "rec_current_jobs",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 6587,
+            "比亚迪股份有限公司": 55681,
+            "惠州亿纬锂能股份有限公司": 4208
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 6587.0,
+            "比亚迪股份有限公司": 55681.0,
+            "惠州亿纬锂能股份有限公司": 4208.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "6587",
+            "比亚迪股份有限公司": "55681",
+            "惠州亿纬锂能股份有限公司": "4208"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "近三月招聘岗位数",
+          "unit": "个",
+          "num_key": "rec_3m_jobs",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 4586,
+            "比亚迪股份有限公司": 11893,
+            "惠州亿纬锂能股份有限公司": 3785
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 4586.0,
+            "比亚迪股份有限公司": 11893.0,
+            "惠州亿纬锂能股份有限公司": 3785.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "4586",
+            "比亚迪股份有限公司": "11893",
+            "惠州亿纬锂能股份有限公司": "3785"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "招聘平均薪资",
+          "unit": "元/月",
+          "num_key": "rec_avg_salary",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 12920,
+            "比亚迪股份有限公司": 7925,
+            "惠州亿纬锂能股份有限公司": 12615
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 12920.0,
+            "比亚迪股份有限公司": 7925.0,
+            "惠州亿纬锂能股份有限公司": 12615.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "12,920 元/月",
+            "比亚迪股份有限公司": "7,925 元/月",
+            "惠州亿纬锂能股份有限公司": "12,615 元/月"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "招聘覆盖城市数",
+          "unit": "城",
+          "num_key": "rec_cities_count",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 154,
+            "比亚迪股份有限公司": 253,
+            "惠州亿纬锂能股份有限公司": 101
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 154.0,
+            "比亚迪股份有限公司": 253.0,
+            "惠州亿纬锂能股份有限公司": 101.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "154",
+            "比亚迪股份有限公司": "253",
+            "惠州亿纬锂能股份有限公司": "101"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "专利总数",
+          "unit": "件",
+          "num_key": "patent_total",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 27600,
+            "比亚迪股份有限公司": 46855,
+            "惠州亿纬锂能股份有限公司": 7504
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 27600.0,
+            "比亚迪股份有限公司": 46855.0,
+            "惠州亿纬锂能股份有限公司": 7504.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "27600",
+            "比亚迪股份有限公司": "46855",
+            "惠州亿纬锂能股份有限公司": "7504"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明授权数",
+          "unit": "件",
+          "num_key": "invention_lic",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 5674,
+            "比亚迪股份有限公司": 11211,
+            "惠州亿纬锂能股份有限公司": 638
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 5674.0,
+            "比亚迪股份有限公司": 11211.0,
+            "惠州亿纬锂能股份有限公司": 638.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "5674",
+            "比亚迪股份有限公司": "11211",
+            "惠州亿纬锂能股份有限公司": "638"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明申请数",
+          "unit": "件",
+          "num_key": "invention_app",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 9442,
+            "比亚迪股份有限公司": 13596,
+            "惠州亿纬锂能股份有限公司": 2802
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 9442.0,
+            "比亚迪股份有限公司": 13596.0,
+            "惠州亿纬锂能股份有限公司": 2802.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "9442",
+            "比亚迪股份有限公司": "13596",
+            "惠州亿纬锂能股份有限公司": "2802"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明专利占比",
+          "unit": "推算%(发明授权/总量)",
+          "num_key": "inv_patent_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 20.6,
+            "比亚迪股份有限公司": 23.9,
+            "惠州亿纬锂能股份有限公司": 8.5
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 20.557971014492754,
+            "比亚迪股份有限公司": 23.927008857112366,
+            "惠州亿纬锂能股份有限公司": 8.502132196162048
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "约 20.6%",
+            "比亚迪股份有限公司": "约 23.9%",
+            "惠州亿纬锂能股份有限公司": "约 8.5%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明总占比(授权+申请)",
+          "unit": "推算%((授权+申请)/总量)",
+          "num_key": "inv_all_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 54.8,
+            "比亚迪股份有限公司": 52.9,
+            "惠州亿纬锂能股份有限公司": 45.8
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 54.768115942028984,
+            "比亚迪股份有限公司": 52.94418952086224,
+            "惠州亿纬锂能股份有限公司": 45.84221748400853
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "约 54.8%",
+            "比亚迪股份有限公司": "约 52.9%",
+            "惠州亿纬锂能股份有限公司": "约 45.8%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "实用新型数",
+          "unit": "件",
+          "num_key": "utility_model",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 12141,
+            "比亚迪股份有限公司": 18018,
+            "惠州亿纬锂能股份有限公司": 3713
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 12141.0,
+            "比亚迪股份有限公司": 18018.0,
+            "惠州亿纬锂能股份有限公司": 3713.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "12141",
+            "比亚迪股份有限公司": "18018",
+            "惠州亿纬锂能股份有限公司": "3713"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "商标总数",
+          "unit": "件",
+          "num_key": "tm_total",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 1575,
+            "比亚迪股份有限公司": 3995,
+            "惠州亿纬锂能股份有限公司": 413
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 1575.0,
+            "比亚迪股份有限公司": 3995.0,
+            "惠州亿纬锂能股份有限公司": 413.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "1575",
+            "比亚迪股份有限公司": "3995",
+            "惠州亿纬锂能股份有限公司": "413"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "有效商标数",
+          "unit": "件",
+          "num_key": "tm_valid",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 947,
+            "比亚迪股份有限公司": 2365,
+            "惠州亿纬锂能股份有限公司": 334
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 947.0,
+            "比亚迪股份有限公司": 2365.0,
+            "惠州亿纬锂能股份有限公司": 334.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "947",
+            "比亚迪股份有限公司": "2365",
+            "惠州亿纬锂能股份有限公司": "334"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "有效商标率",
+          "unit": "推算%(有效/总量)",
+          "num_key": "tm_valid_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 60.1,
+            "比亚迪股份有限公司": 59.2,
+            "惠州亿纬锂能股份有限公司": 80.9
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 60.12698412698413,
+            "比亚迪股份有限公司": 59.19899874843555,
+            "惠州亿纬锂能股份有限公司": 80.87167070217917
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "约 60.1%",
+            "比亚迪股份有限公司": "约 59.2%",
+            "惠州亿纬锂能股份有限公司": "约 80.9%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "45类商标覆盖数",
+          "unit": "类(满45类)",
+          "num_key": "tm_class_count",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 45,
+            "比亚迪股份有限公司": 45,
+            "惠州亿纬锂能股份有限公司": 35
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 45.0,
+            "比亚迪股份有限公司": 45.0,
+            "惠州亿纬锂能股份有限公司": 35.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "45/45 类（全类防护）",
+            "比亚迪股份有限公司": "45/45 类（全类防护）",
+            "惠州亿纬锂能股份有限公司": "35/45 类"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "本年新增商标",
+          "unit": "件",
+          "num_key": "tm_year",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 242,
+            "比亚迪股份有限公司": 460,
+            "惠州亿纬锂能股份有限公司": 7
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 242.0,
+            "比亚迪股份有限公司": 460.0,
+            "惠州亿纬锂能股份有限公司": 7.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "242",
+            "比亚迪股份有限公司": "460",
+            "惠州亿纬锂能股份有限公司": "7"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "资质证书总数",
+          "unit": "项",
+          "num_key": "cert_total",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 195,
+            "比亚迪股份有限公司": 182,
+            "惠州亿纬锂能股份有限公司": 595
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 195.0,
+            "比亚迪股份有限公司": 182.0,
+            "惠州亿纬锂能股份有限公司": 595.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "195",
+            "比亚迪股份有限公司": "182",
+            "惠州亿纬锂能股份有限公司": "595"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "近一年获证数",
+          "unit": "项",
+          "num_key": "cert_year",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 22,
+            "比亚迪股份有限公司": 7,
+            "惠州亿纬锂能股份有限公司": 215
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 22.0,
+            "比亚迪股份有限公司": 7.0,
+            "惠州亿纬锂能股份有限公司": 215.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "22",
+            "比亚迪股份有限公司": "7",
+            "惠州亿纬锂能股份有限公司": "215"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "近一年获证活跃度",
+          "unit": "推算%(近一年/总量)",
+          "num_key": "cert_active_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 11.3,
+            "比亚迪股份有限公司": 3.8,
+            "惠州亿纬锂能股份有限公司": 36.1
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 11.282051282051283,
+            "比亚迪股份有限公司": 3.8461538461538463,
+            "惠州亿纬锂能股份有限公司": 36.134453781512605
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "约 11.3%",
+            "比亚迪股份有限公司": "约 3.8%",
+            "惠州亿纬锂能股份有限公司": "约 36.1%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "权威资质认定数",
+          "unit": "项",
+          "num_key": "ent_qual_total",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 26,
+            "比亚迪股份有限公司": 3,
+            "惠州亿纬锂能股份有限公司": 37
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 26.0,
+            "比亚迪股份有限公司": 3.0,
+            "惠州亿纬锂能股份有限公司": 37.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "26",
+            "比亚迪股份有限公司": "3",
+            "惠州亿纬锂能股份有限公司": "37"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "国家级资质认定",
+          "unit": "项",
+          "num_key": "nat_qual_count",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 13,
+            "比亚迪股份有限公司": 3,
+            "惠州亿纬锂能股份有限公司": 23
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 13.0,
+            "比亚迪股份有限公司": 3.0,
+            "惠州亿纬锂能股份有限公司": 23.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "13",
+            "比亚迪股份有限公司": "3",
+            "惠州亿纬锂能股份有限公司": "23"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "市场标讯",
+          "metric": "招投标记录总量",
+          "unit": "条",
+          "num_key": "bidding_total",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 407,
+            "比亚迪股份有限公司": 1000,
+            "惠州亿纬锂能股份有限公司": 187
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 407.0,
+            "比亚迪股份有限公司": 1000.0,
+            "惠州亿纬锂能股份有限公司": 187.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "407",
+            "比亚迪股份有限公司": "1000",
+            "惠州亿纬锂能股份有限公司": "187"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "市场标讯",
+          "metric": "累计中标统计(全量)",
+          "unit": "次",
+          "num_key": "winbid_total",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 154,
+            "比亚迪股份有限公司": 44,
+            "惠州亿纬锂能股份有限公司": 45
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 154.0,
+            "比亚迪股份有限公司": 44.0,
+            "惠州亿纬锂能股份有限公司": 45.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "154",
+            "比亚迪股份有限公司": "44",
+            "惠州亿纬锂能股份有限公司": "45"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "司法风险",
+          "metric": "当前/近12月风险项数",
+          "unit": "类(近12月/存续)",
+          "num_key": "risk_current_items_count",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 3,
+            "比亚迪股份有限公司": 3,
+            "惠州亿纬锂能股份有限公司": 3
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 3.0,
+            "比亚迪股份有限公司": 3.0,
+            "惠州亿纬锂能股份有限公司": 3.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "3",
+            "比亚迪股份有限公司": "3",
+            "惠州亿纬锂能股份有限公司": "3"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "司法风险",
+          "metric": "历史已结风险项数",
+          "unit": "类(12月前/移出)",
+          "num_key": "risk_historical_items_count",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 5,
+            "比亚迪股份有限公司": 4,
+            "惠州亿纬锂能股份有限公司": 5
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 5.0,
+            "比亚迪股份有限公司": 4.0,
+            "惠州亿纬锂能股份有限公司": 5.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "5",
+            "比亚迪股份有限公司": "4",
+            "惠州亿纬锂能股份有限公司": "5"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "司法风险",
+          "metric": "风险时效分层研判",
+          "unit": "分期评估",
+          "num_key": null,
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": null,
+            "比亚迪股份有限公司": null,
+            "惠州亿纬锂能股份有限公司": null
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "比亚迪股份有限公司": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "惠州亿纬锂能股份有限公司": "高风险关注（存在当前存续或近12月重大风险）"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "舆情声誉",
+          "metric": "已判定情感舆情数",
+          "unit": "条",
+          "num_key": "news_total",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 5553,
+            "比亚迪股份有限公司": 5099,
+            "惠州亿纬锂能股份有限公司": 3042
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 5553.0,
+            "比亚迪股份有限公司": 5099.0,
+            "惠州亿纬锂能股份有限公司": 3042.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "5553",
+            "比亚迪股份有限公司": "5099",
+            "惠州亿纬锂能股份有限公司": "3042"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "舆情声誉",
+          "metric": "正面舆情条数",
+          "unit": "条",
+          "num_key": "news_positive",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 2362,
+            "比亚迪股份有限公司": 1537,
+            "惠州亿纬锂能股份有限公司": 1214
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 2362.0,
+            "比亚迪股份有限公司": 1537.0,
+            "惠州亿纬锂能股份有限公司": 1214.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "2362",
+            "比亚迪股份有限公司": "1537",
+            "惠州亿纬锂能股份有限公司": "1214"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "舆情声誉",
+          "metric": "负面舆情条数(单列)",
+          "unit": "条",
+          "num_key": "news_negative",
+          "is_ratio": false,
+          "values": {
+            "宁德时代新能源科技股份有限公司": 184,
+            "比亚迪股份有限公司": 156,
+            "惠州亿纬锂能股份有限公司": 79
+          },
+          "raw_values": {
+            "宁德时代新能源科技股份有限公司": 184.0,
+            "比亚迪股份有限公司": 156.0,
+            "惠州亿纬锂能股份有限公司": 79.0
+          },
+          "displays": {
+            "宁德时代新能源科技股份有限公司": "184",
+            "比亚迪股份有限公司": "156",
+            "惠州亿纬锂能股份有限公司": "79"
+          },
+          "has_numeric": true
+        }
+      ],
+      "radar": {
+        "indicators": [
+          {
+            "name": "资本规模(注册)",
+            "max": 100
+          },
+          {
+            "name": "专利存量规模",
+            "max": 100
+          },
+          {
+            "name": "发明授权深度",
+            "max": 100
+          },
+          {
+            "name": "有效商标品牌",
+            "max": 100
+          },
+          {
+            "name": "资质证书壁垒",
+            "max": 100
+          },
+          {
+            "name": "招投标活跃度",
+            "max": 100
+          },
+          {
+            "name": "招聘人才动能",
+            "max": 100
+          },
+          {
+            "name": "行业榜单认可",
+            "max": 100
+          }
+        ],
+        "series": [
+          {
+            "name": "宁德时代新能源科技股份有限公司",
+            "role": "primary",
+            "value": [
+              50,
+              59,
+              51,
+              40,
+              33,
+              41,
+              12,
+              45
+            ],
+            "raw_scores": {
+              "资本规模(注册)": 50,
+              "专利存量规模": 59,
+              "发明授权深度": 51,
+              "有效商标品牌": 40,
+              "资质证书壁垒": 33,
+              "招投标活跃度": 41,
+              "招聘人才动能": 12,
+              "行业榜单认可": 45
+            }
+          },
+          {
+            "name": "比亚迪股份有限公司",
+            "role": "competitor",
+            "value": [
+              100,
+              100,
+              100,
+              100,
+              31,
+              100,
+              100,
+              100
+            ],
+            "raw_scores": {
+              "资本规模(注册)": 100,
+              "专利存量规模": 100,
+              "发明授权深度": 100,
+              "有效商标品牌": 100,
+              "资质证书壁垒": 31,
+              "招投标活跃度": 100,
+              "招聘人才动能": 100,
+              "行业榜单认可": 100
+            }
+          },
+          {
+            "name": "惠州亿纬锂能股份有限公司",
+            "role": "competitor",
+            "value": [
+              24,
+              16,
+              10,
+              14,
+              100,
+              19,
+              10,
+              11
+            ],
+            "raw_scores": {
+              "资本规模(注册)": 24,
+              "专利存量规模": 16,
+              "发明授权深度": 10,
+              "有效商标品牌": 14,
+              "资质证书壁垒": 100,
+              "招投标活跃度": 19,
+              "招聘人才动能": 10,
+              "行业榜单认可": 11
+            }
+          }
+        ]
+      },
+      "battlecards": [
+        {
+          "enterprise": "比亚迪股份有限公司",
+          "resolved": true,
+          "source_tag": "实采",
+          "coverage_pct": 100,
+          "higher_count_facts": "专利总数 46855件（主企 27600件）；发明授权 11211件（主企 5674件）；有效商标 2365件（主企 947件）；在招岗位 55681个（主企 6587个）；发明专利占比 约 23.9%（主企 约 20.6%）",
+          "primary_higher_facts": "资质证书主企为 195项（该竞品 182项）；累计中标主企为 154次（该竞品 44次）；近一年获证活跃度主企为 约 11.3%（该竞品 约 3.8%）",
+          "risk_and_gaps": "风险评估：中度关注（存在近12月一般涉诉/公告动态，需核验进展）｜当前/近12月：近12月新增裁判文书 4 份（最新 2026-09-11）；近12月新增法院公告 10 条（最新 2026-10-12）；近期/当年案号开庭公告 22 条（累计总披露 302 条）｜历史已结：12个月前历史被执行 50 条（历史最新 2016-02-03）；12个月前历史裁判文书 46 份（历史最新 2025-07-11）；12个月前历史法院公告 30 条；历史年份开庭公告 20 条（按案号年份归类）；负面舆情 156 条（单列核验）；缺口：无明显定量缺口",
+          "field_focus": "核查重合终端甲方中标格局与核心产品定价；招聘均薪 7,925 元/月（在招 55681 岗）；权威资质：国家级·知识产权示范企业、国家级·制造业单项冠军产品企业"
+        },
+        {
+          "enterprise": "惠州亿纬锂能股份有限公司",
+          "resolved": true,
+          "source_tag": "实采",
+          "coverage_pct": 100,
+          "higher_count_facts": "资质证书 595项（主企 195项）；有效商标率 约 80.9%（主企 约 60.1%）；近一年获证活跃度 约 36.1%（主企 约 11.3%）",
+          "primary_higher_facts": "专利总数主企为 27600件（该竞品 7504件）；发明授权主企为 5674件（该竞品 638件）；有效商标主企为 947件（该竞品 334件）；45类商标覆盖主企为 45类（该竞品 35类）；累计中标主企为 154次（该竞品 45次）；在招岗位主企为 6587个（该竞品 4208个）；发明专利占比主企为 约 20.6%（该竞品 约 8.5%）；发明总占比主企为 约 54.8%（该竞品 约 45.8%）",
+          "risk_and_gaps": "风险评估：高风险关注（存在当前存续或近12月重大风险）｜当前/近12月：近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）；近12月破产重整记录 2 条｜历史已结：12个月前历史被执行 2 条（历史最新 2024-08-12）；12个月前历史裁判文书 48 份（历史最新 2025-10-21）；12个月前历史法院公告 43 条；历史年份开庭公告 38 条（按案号年份归类）；负面舆情 79 条（单列核验）；缺口：无明显定量缺口",
+          "field_focus": "核查重合终端甲方中标格局与核心产品定价；招聘均薪 12,615 元/月（在招 4208 岗）；权威资质：国家级·企业技术中心、国家级·制造业单项冠军企业、国家级·高新技术企业备案公示企业、国家级·技术创新示范企业"
+        }
+      ],
+      "auto_peers_discovered": []
+    },
+    "comp_forensics": {
+      "deep_probe_enabled": true,
+      "mode": "multi_benchmark",
+      "gap_matrix": [
+        {
+          "dimension": "创新广度",
+          "metric": "专利总量(件)",
+          "is_ratio": false,
+          "primary_val": 27600,
+          "peer_avg": "约 27179.5",
+          "peer_extreme": "比亚迪股份有限公司(46855)",
+          "delta": "+420.5",
+          "position": "与对标样本均值基本持平"
+        },
+        {
+          "dimension": "专利硬核质量",
+          "metric": "发明授权数(件)",
+          "is_ratio": false,
+          "primary_val": 5674,
+          "peer_avg": "约 5924.5",
+          "peer_extreme": "比亚迪股份有限公司(11211)",
+          "delta": "-250.5",
+          "position": "与对标样本均值基本持平"
+        },
+        {
+          "dimension": "研发结构质量",
+          "metric": "发明专利占比",
+          "is_ratio": true,
+          "primary_val": "约 20.6%",
+          "peer_avg": "约 16.2%",
+          "peer_extreme": "比亚迪股份有限公司(约 23.9%)",
+          "delta": "+4.3pct",
+          "position": "结构比率高于对标样本均值"
+        },
+        {
+          "dimension": "研发布局纵深",
+          "metric": "发明总占比(授权+申请)",
+          "is_ratio": true,
+          "primary_val": "约 54.8%",
+          "peer_avg": "约 49.4%",
+          "peer_extreme": "比亚迪股份有限公司(约 52.9%)",
+          "delta": "+5.4pct",
+          "position": "结构比率高于对标样本均值"
+        },
+        {
+          "dimension": "品牌资产沉淀",
+          "metric": "有效商标数(件)",
+          "is_ratio": false,
+          "primary_val": 947,
+          "peer_avg": "约 1349.5",
+          "peer_extreme": "比亚迪股份有限公司(2365)",
+          "delta": "-402.5",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "品牌资产效率",
+          "metric": "有效商标率",
+          "is_ratio": true,
+          "primary_val": "约 60.1%",
+          "peer_avg": "约 70.0%",
+          "peer_extreme": "惠州亿纬锂能股份有限(约 80.9%)",
+          "delta": "-9.9pct",
+          "position": "结构比率低于对标样本均值"
+        },
+        {
+          "dimension": "全类品牌防护",
+          "metric": "45类商标覆盖数",
+          "is_ratio": false,
+          "primary_val": 45,
+          "peer_avg": "约 40.0",
+          "peer_extreme": "比亚迪股份有限公司(45)",
+          "delta": "+5.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "行业准入壁垒",
+          "metric": "资质证书数(项)",
+          "is_ratio": false,
+          "primary_val": 195,
+          "peer_avg": "约 388.5",
+          "peer_extreme": "惠州亿纬锂能股份有限(595)",
+          "delta": "-193.5",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "资质更新动能",
+          "metric": "近一年获证活跃度",
+          "is_ratio": true,
+          "primary_val": "约 11.3%",
+          "peer_avg": "约 20.0%",
+          "peer_extreme": "惠州亿纬锂能股份有限(约 36.1%)",
+          "delta": "-8.7pct",
+          "position": "结构比率低于对标样本均值"
+        },
+        {
+          "dimension": "政策与行业资质",
+          "metric": "权威资质认定数(项)",
+          "is_ratio": false,
+          "primary_val": 26,
+          "peer_avg": "约 20.0",
+          "peer_extreme": "惠州亿纬锂能股份有限(37)",
+          "delta": "+6.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "终端中标产出",
+          "metric": "累计中标统计(次)",
+          "is_ratio": false,
+          "primary_val": 154,
+          "peer_avg": "约 44.5",
+          "peer_extreme": "惠州亿纬锂能股份有限(45)",
+          "delta": "+109.5",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "公开市场活跃度",
+          "metric": "招投标总量(条)",
+          "is_ratio": false,
+          "primary_val": 407,
+          "peer_avg": "约 593.5",
+          "peer_extreme": "比亚迪股份有限公司(1000)",
+          "delta": "-186.5",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "人才扩张动能",
+          "metric": "在招岗位数(个)",
+          "is_ratio": false,
+          "primary_val": 6587,
+          "peer_avg": "约 29944.5",
+          "peer_extreme": "比亚迪股份有限公司(55681)",
+          "delta": "-23357.5",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "薪酬与人才定位",
+          "metric": "招聘平均薪资(元/月)",
+          "is_ratio": false,
+          "primary_val": 12920,
+          "peer_avg": "约 10270.0",
+          "peer_extreme": "惠州亿纬锂能股份有限(12615)",
+          "delta": "+2650.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "外部榜单认可",
+          "metric": "上榜/荣誉榜单数",
+          "is_ratio": false,
+          "primary_val": 34,
+          "peer_avg": "约 42.0",
+          "peer_extreme": "比亚迪股份有限公司(76)",
+          "delta": "-8.0",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "资本扩张节奏",
+          "metric": "融资次数(轮)",
+          "is_ratio": false,
+          "primary_val": 22,
+          "peer_avg": "约 6.5",
+          "peer_extreme": "比亚迪股份有限公司(7)",
+          "delta": "+15.5",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "当前风控压力（越低越优）",
+          "metric": "当前/近12月风险项数",
+          "is_ratio": false,
+          "primary_val": 3,
+          "peer_avg": "约 3.0",
+          "peer_extreme": "比亚迪股份有限公司(3)",
+          "delta": "+0.0",
+          "position": "风险暴露低于/持平样本均值"
+        },
+        {
+          "dimension": "声誉风险暴露（越低越优）",
+          "metric": "负面舆情(条)",
+          "is_ratio": false,
+          "primary_val": 184,
+          "peer_avg": "约 117.5",
+          "peer_extreme": "惠州亿纬锂能股份有限(79)",
+          "delta": "+66.5",
+          "position": "风险暴露高于样本均值（需重点核验）"
+        }
+      ],
+      "strength_highlights": [
+        "发明专利占比：主企 约 20.6% 优于对标均值（约 16.2%）",
+        "发明总占比(授权+申请)：主企 约 54.8% 优于对标均值（约 49.4%）",
+        "45类商标覆盖数：主企 45 优于对标均值（约 40.0）",
+        "权威资质认定数(项)：主企 26 优于对标均值（约 20.0）",
+        "累计中标统计(次)：主企 154 优于对标均值（约 44.5）",
+        "招聘平均薪资(元/月)：主企 12920 优于对标均值（约 10270.0）",
+        "融资次数(轮)：主企 22 优于对标均值（约 6.5）"
+      ],
+      "gap_highlights": [
+        "有效商标数(件)：主企 947 低于对标均值（约 1349.5，最高为 比亚迪股份有限公司 2365）",
+        "有效商标率：主企 约 60.1% 低于对标均值（约 70.0%，最高为 惠州亿纬锂能股份有限公司 约 80.9%）",
+        "资质证书数(项)：主企 195 低于对标均值（约 388.5，最高为 惠州亿纬锂能股份有限公司 595）",
+        "近一年获证活跃度：主企 约 11.3% 低于对标均值（约 20.0%，最高为 惠州亿纬锂能股份有限公司 约 36.1%）",
+        "招投标总量(条)：主企 407 低于对标均值（约 593.5，最高为 比亚迪股份有限公司 1000）",
+        "在招岗位数(个)：主企 6587 低于对标均值（约 29944.5，最高为 比亚迪股份有限公司 55681）",
+        "上榜/荣誉榜单数：主企 34 低于对标均值（约 42.0，最高为 比亚迪股份有限公司 76）",
+        "负面舆情(条)：主企 184 条高于对标均值（约 117.5 条）"
+      ],
+      "expansion_cadence": [
+        {
+          "entity": "宁德时代新能源科技股份有限公司",
+          "role": "研究主企",
+          "inv_quality_ratio": "约 20.6%",
+          "inv_all_ratio": "约 54.8%",
+          "tm_valid_ratio": "约 60.1%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "cert_active_ratio": "约 11.3%",
+          "cert_recent_year": 22,
+          "ent_qual_total": 26,
+          "nat_qual_count": 13,
+          "qual_highlights": "国家级·首台套、国家级·技术创新示范企业、国家级·高新技术企业备案公示企业、国家级·知识产权示范企业、国家级·制造业单项冠军企业",
+          "ranking_count": 34,
+          "financing_count": 22,
+          "winbid_total": 154,
+          "bidding_total": 407,
+          "rec_current_jobs": 6587,
+          "rec_3m_jobs": 4586,
+          "rec_avg_salary": "12,920 元/月",
+          "rec_cities_count": 154,
+          "staff": "10000人以上"
+        },
+        {
+          "entity": "比亚迪股份有限公司",
+          "role": "对标竞品",
+          "inv_quality_ratio": "约 23.9%",
+          "inv_all_ratio": "约 52.9%",
+          "tm_valid_ratio": "约 59.2%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "cert_active_ratio": "约 3.8%",
+          "cert_recent_year": 7,
+          "ent_qual_total": 3,
+          "nat_qual_count": 3,
+          "qual_highlights": "国家级·知识产权示范企业、国家级·制造业单项冠军产品企业",
+          "ranking_count": 76,
+          "financing_count": 7,
+          "winbid_total": 44,
+          "bidding_total": 1000,
+          "rec_current_jobs": 55681,
+          "rec_3m_jobs": 11893,
+          "rec_avg_salary": "7,925 元/月",
+          "rec_cities_count": 253,
+          "staff": "10000人以上"
+        },
+        {
+          "entity": "惠州亿纬锂能股份有限公司",
+          "role": "对标竞品",
+          "inv_quality_ratio": "约 8.5%",
+          "inv_all_ratio": "约 45.8%",
+          "tm_valid_ratio": "约 80.9%",
+          "tm_class_display": "35/45 类",
+          "cert_active_ratio": "约 36.1%",
+          "cert_recent_year": 215,
+          "ent_qual_total": 37,
+          "nat_qual_count": 23,
+          "qual_highlights": "国家级·企业技术中心、国家级·制造业单项冠军企业、国家级·高新技术企业备案公示企业、国家级·技术创新示范企业",
+          "ranking_count": 8,
+          "financing_count": 6,
+          "winbid_total": 45,
+          "bidding_total": 187,
+          "rec_current_jobs": 4208,
+          "rec_3m_jobs": 3785,
+          "rec_avg_salary": "12,615 元/月",
+          "rec_cities_count": 101,
+          "staff": "10000人以上"
+        }
+      ],
+      "risk_dual_matrix": [
+        {
+          "entity": "宁德时代新能源科技股份有限公司",
+          "role": "研究主企",
+          "cutoff_date": "2025-12-09",
+          "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "current_count": 3,
+          "historical_count": 5,
+          "current_summary": "近12月新增裁判文书 3 份（最新 2026-05-21）；近12月新增法院公告 3 条（最新 2026-09-28）；近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+          "historical_summary": "12个月前历史被执行 2 条（历史最新 2019-07-25）；12个月前历史裁判文书 47 份（历史最新 2025-04-22）；12个月前历史法院公告 44 条；历史年份开庭公告 36 条（按案号年份归类）",
+          "enforcement_current": 0,
+          "enforcement_historical": 2,
+          "judgment_current": 3,
+          "judgment_historical": 47,
+          "hearing_current": 13,
+          "penalty_current": 0,
+          "anomaly_active": 0,
+          "news_negative": 184,
+          "current_items": [
+            {
+              "category": "裁判文书（近12月）",
+              "count": 3,
+              "latest_date": "2026-05-21",
+              "label": "近12月新增裁判文书 3 份（最新 2026-05-21）",
+              "severity": "medium"
+            },
+            {
+              "category": "法院公告（近12月）",
+              "count": 3,
+              "latest_date": "2026-09-28",
+              "label": "近12月新增法院公告 3 条（最新 2026-09-28）",
+              "severity": "medium"
+            },
+            {
+              "category": "开庭公告（当年/近期）",
+              "count": 13,
+              "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+              "severity": "medium"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 2,
+              "latest_date": "2019-07-25",
+              "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 47,
+              "latest_date": "2025-04-22",
+              "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 44,
+              "latest_date": "2025-10-28",
+              "label": "12个月前历史法院公告 44 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 36,
+              "label": "历史年份开庭公告 36 条（按案号年份归类）"
+            },
+            {
+              "category": "历史破产重整",
+              "count": 1,
+              "latest_date": "2021-04-19",
+              "label": "历史破产重整记录 1 条（最新 2021-04-19）"
+            }
+          ]
+        },
+        {
+          "entity": "比亚迪股份有限公司",
+          "role": "对标竞品",
+          "cutoff_date": "2025-12-09",
+          "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "current_count": 3,
+          "historical_count": 4,
+          "current_summary": "近12月新增裁判文书 4 份（最新 2026-09-11）；近12月新增法院公告 10 条（最新 2026-10-12）；近期/当年案号开庭公告 22 条（累计总披露 302 条）",
+          "historical_summary": "12个月前历史被执行 50 条（历史最新 2016-02-03）；12个月前历史裁判文书 46 份（历史最新 2025-07-11）；12个月前历史法院公告 30 条；历史年份开庭公告 20 条（按案号年份归类）",
+          "enforcement_current": 0,
+          "enforcement_historical": 50,
+          "judgment_current": 4,
+          "judgment_historical": 46,
+          "hearing_current": 22,
+          "penalty_current": 0,
+          "anomaly_active": 0,
+          "news_negative": 156,
+          "current_items": [
+            {
+              "category": "裁判文书（近12月）",
+              "count": 4,
+              "latest_date": "2026-09-11",
+              "label": "近12月新增裁判文书 4 份（最新 2026-09-11）",
+              "severity": "medium"
+            },
+            {
+              "category": "法院公告（近12月）",
+              "count": 10,
+              "latest_date": "2026-10-12",
+              "label": "近12月新增法院公告 10 条（最新 2026-10-12）",
+              "severity": "medium"
+            },
+            {
+              "category": "开庭公告（当年/近期）",
+              "count": 22,
+              "label": "近期/当年案号开庭公告 22 条（累计总披露 302 条）",
+              "severity": "medium"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 50,
+              "latest_date": "2016-02-03",
+              "label": "12个月前历史被执行 50 条（历史最新 2016-02-03）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 46,
+              "latest_date": "2025-07-11",
+              "label": "12个月前历史裁判文书 46 份（历史最新 2025-07-11）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 30,
+              "latest_date": "2025-11-25",
+              "label": "12个月前历史法院公告 30 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 20,
+              "label": "历史年份开庭公告 20 条（按案号年份归类）"
+            }
+          ]
+        },
+        {
+          "entity": "惠州亿纬锂能股份有限公司",
+          "role": "对标竞品",
+          "cutoff_date": "2025-12-09",
+          "verdict": "高风险关注（存在当前存续或近12月重大风险）",
+          "current_count": 3,
+          "historical_count": 5,
+          "current_summary": "近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）；近12月破产重整记录 2 条",
+          "historical_summary": "12个月前历史被执行 2 条（历史最新 2024-08-12）；12个月前历史裁判文书 48 份（历史最新 2025-10-21）；12个月前历史法院公告 43 条；历史年份开庭公告 38 条（按案号年份归类）",
+          "enforcement_current": 0,
+          "enforcement_historical": 2,
+          "judgment_current": 2,
+          "judgment_historical": 48,
+          "hearing_current": 0,
+          "penalty_current": 0,
+          "anomaly_active": 0,
+          "news_negative": 79,
+          "current_items": [
+            {
+              "category": "裁判文书（近12月）",
+              "count": 2,
+              "latest_date": "2026-05-18",
+              "label": "近12月新增裁判文书 2 份（最新 2026-05-18）",
+              "severity": "medium"
+            },
+            {
+              "category": "法院公告（近12月）",
+              "count": 7,
+              "latest_date": "2026-10-22",
+              "label": "近12月新增法院公告 7 条（最新 2026-10-22）",
+              "severity": "medium"
+            },
+            {
+              "category": "破产重整（近12月）",
+              "count": 2,
+              "label": "近12月破产重整记录 2 条",
+              "severity": "high"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 2,
+              "latest_date": "2024-08-12",
+              "label": "12个月前历史被执行 2 条（历史最新 2024-08-12）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 48,
+              "latest_date": "2025-10-21",
+              "label": "12个月前历史裁判文书 48 份（历史最新 2025-10-21）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 43,
+              "latest_date": "2025-11-26",
+              "label": "12个月前历史法院公告 43 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 38,
+              "label": "历史年份开庭公告 38 条（按案号年份归类）"
+            },
+            {
+              "category": "历史破产重整",
+              "count": 4,
+              "latest_date": "2023-10-26",
+              "label": "历史破产重整记录 4 条（最新 2023-10-26）"
+            }
+          ]
+        }
+      ],
+      "hidden_links": [],
+      "bidding_clashes": [],
+      "bidding_overlap": {
+        "overlapping_buyers": [],
+        "overlapping_count": 0,
+        "exclusive_strongholds": [
+          {
+            "entity": "宁德时代新能源科技股份有限公司",
+            "buyer": "金茂智慧交通科技有限公司",
+            "region": "山东省青岛市",
+            "bid_count": 5,
+            "win_count": 5,
+            "total_amount_wan": null,
+            "latest_date": "2024-12-31",
+            "subjects": "动力电池、小保当换电、站端动力电池、电池"
+          },
+          {
+            "entity": "宁德时代新能源科技股份有限公司",
+            "buyer": "利津县津辉清洁能源有限公司",
+            "region": "山东省东营市",
+            "bid_count": 4,
+            "win_count": 2,
+            "total_amount_wan": 41258.29,
+            "latest_date": "2024-09-11",
+            "subjects": "储能场区设备、集中式储能、储能场区工程、集中式储能、集中式储能"
+          },
+          {
+            "entity": "宁德时代新能源科技股份有限公司",
+            "buyer": "宁德市人民政府",
+            "region": "福建省宁德市",
+            "bid_count": 4,
+            "win_count": 4,
+            "total_amount_wan": 38287.95,
+            "latest_date": "2026-06-05",
+            "subjects": "供地"
+          },
+          {
+            "entity": "宁德时代新能源科技股份有限公司",
+            "buyer": "霍林郭勒市电力投资运营有限责任公司",
+            "region": "北京市",
+            "bid_count": 4,
+            "win_count": 3,
+            "total_amount_wan": 18200.0,
+            "latest_date": "2026-11-23",
+            "subjects": "260MWh构网型储能系统"
+          },
+          {
+            "entity": "宁德时代新能源科技股份有限公司",
+            "buyer": "江苏新能常储科技有限公司",
+            "region": "江苏省",
+            "bid_count": 3,
+            "win_count": 2,
+            "total_amount_wan": 24276.0,
+            "latest_date": "2025-02-06",
+            "subjects": "储能系统"
+          },
+          {
+            "entity": "惠州亿纬锂能股份有限公司",
+            "buyer": "曲靖市能源局",
+            "region": "云南省曲靖市",
+            "bid_count": 12,
+            "win_count": 1,
+            "total_amount_wan": 560000.0,
+            "latest_date": "2023-11-01",
+            "subjects": "光伏发电、生态环境综合治理、光伏发电"
+          },
+          {
+            "entity": "惠州亿纬锂能股份有限公司",
+            "buyer": "北京国网电力技术股份有限公司河北分公司",
+            "region": "河北省石家庄市",
+            "bid_count": 4,
+            "win_count": 2,
+            "total_amount_wan": 27840.0,
+            "latest_date": "2025-02-06",
+            "subjects": "灵活性共享储能"
+          },
+          {
+            "entity": "惠州亿纬锂能股份有限公司",
+            "buyer": "中国船舶集团有限公司第七一二研究所",
+            "region": "广东省惠州市",
+            "bid_count": 3,
+            "win_count": 3,
+            "total_amount_wan": null,
+            "latest_date": "2025-03-18",
+            "subjects": "单体电池、船用能源供给系统器件"
+          },
+          {
+            "entity": "惠州亿纬锂能股份有限公司",
+            "buyer": "超滑科技(佛山)有限责任公司",
+            "region": "广东省",
+            "bid_count": 2,
+            "win_count": 1,
+            "total_amount_wan": 640.0,
+            "latest_date": "2024-02-18",
+            "subjects": "充放电设备、锂电池组"
+          },
+          {
+            "entity": "惠州亿纬锂能股份有限公司",
+            "buyer": "海洋石油工程股份有限公司",
+            "region": "广东省惠州市",
+            "bid_count": 2,
+            "win_count": 1,
+            "total_amount_wan": 53.45,
+            "latest_date": "2025-06-17",
+            "subjects": "深水升沉补偿装置研制及应用、深水水下电池"
+          }
+        ],
+        "bid_funnel": [
+          {
+            "entity": "宁德时代新能源科技股份有限公司",
+            "sample_count": 250,
+            "vendor_wins": 99,
+            "vendor_candidates": 51,
+            "buyer_tenders": 101,
+            "sample_win_rate_display": "约 66.0%",
+            "unique_terminal_buyers": 77,
+            "agencies_filtered": 2
+          },
+          {
+            "entity": "比亚迪股份有限公司",
+            "sample_count": 250,
+            "vendor_wins": 0,
+            "vendor_candidates": 0,
+            "buyer_tenders": 250,
+            "sample_win_rate_display": "-",
+            "unique_terminal_buyers": 0,
+            "agencies_filtered": 0
+          },
+          {
+            "entity": "惠州亿纬锂能股份有限公司",
+            "sample_count": 187,
+            "vendor_wins": 46,
+            "vendor_candidates": 31,
+            "buyer_tenders": 111,
+            "sample_win_rate_display": "约 59.7%",
+            "unique_terminal_buyers": 38,
+            "agencies_filtered": 2
+          }
+        ],
+        "agencies_filtered_total": 4,
+        "missing_terminal_buyer_samples": [
+          "比亚迪股份有限公司"
+        ],
+        "sample_overlap_label": "部分主体的终端采购方样本待补"
+      },
+      "probed_entities": 3,
+      "probe_errors": [],
+      "summary_kpis": {
+        "entities_count": 3,
+        "strength_dims": 7,
+        "gap_dims": 8,
+        "hidden_links_count": 0,
+        "bidding_clashes_count": 0,
+        "overlapping_buyers_count": 0,
+        "agencies_filtered_total": 4,
+        "probed_entities": 3
+      },
+      "synthesized_conclusions": [
+        {
+          "severity": "高关注",
+          "confidence": "高置信(多维交叉核验)",
+          "score": 86.0,
+          "layer": "风险时效分层对照（当前存续 vs 历史已结）",
+          "headline": "样本池中 1 家主体存在近12个月需关注的重大风险事项：惠州亿纬锂能股份有限公司：近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）；近12月破产重整记录 2 条",
+          "evidence": "各主体风险分期：宁德时代新能源科技股（当前/近12月 3 类 ｜ 历史 5 类：中度关注）；比亚迪股份有限公司（当前/近12月 3 类 ｜ 历史 4 类：中度关注）；惠州亿纬锂能股份有限（当前/近12月 3 类 ｜ 历史 5 类：高风险关注）（历史陈案已单列，避免遮蔽近期真实风险）",
+          "action": "建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+          "summary_line": "【高关注｜高置信(多维交叉核验)】样本池中 1 家主体存在近12个月需关注的重大风险事项：惠州亿纬锂能股份有限公司：近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）；近12月破产重整记录 2 条；建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+          "rank": 1
+        },
+        {
+          "severity": "高关注",
+          "confidence": "高置信(全量统计)",
+          "score": 81.7,
+          "layer": "横向对标短板差距",
+          "headline": "相比对标竞品存在 8 项量化短板，其中差距较大的指标包括有效商标数(件)：主企 947 低于对标均值（约 1349.5，最高为 比亚迪股份有限公司 2365）；有效商标率：主企 约 60.1% 低于对标均值（约 70.0%，最高为 惠州亿纬锂能股份有限公司 约 80.9%）；资质证书数(项)：主企 195 低于对标均值（约 388.5，最高为 惠州亿纬锂能股份有限公司 595）",
+          "evidence": "对标样本池：宁德时代新能源科技股份有限公司 vs 比亚迪股份有限公司、惠州亿纬锂能股份有限公司（严格同口径对比，缺失标'-'不补0）",
+          "action": "建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+          "summary_line": "【高关注｜高置信(全量统计)】相比对标竞品存在 8 项量化短板，其中差距较大的指标包括有效商标数(件)：主企 947 低于对标均值（约 1349.5，最高为 比亚迪股份有限公司 2365）；有效商标率：主企 约 60.1% 低于对标均值（约 70.0%，最高为 惠州亿纬锂能股份有限公司 约 80.9%）；资质证书数(项)：主企 195 低于对标均值（约 388.5，最高为 惠州亿纬锂能股份有限公司 595）；建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+          "rank": 2
+        },
+        {
+          "severity": "核心发现",
+          "confidence": "高置信(全量统计)",
+          "score": 55.1,
+          "layer": "横向对标相对优势",
+          "headline": "在样本池中具备 7 项显著领先指标：发明专利占比：主企 约 20.6% 优于对标均值（约 16.2%）；发明总占比(授权+申请)：主企 约 54.8% 优于对标均值（约 49.4%）；45类商标覆盖数：主企 45 优于对标均值（约 40.0）",
+          "evidence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（3 家主体）",
+          "action": "建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+          "summary_line": "【核心发现｜高置信(全量统计)】在样本池中具备 7 项显著领先指标：发明专利占比：主企 约 20.6% 优于对标均值（约 16.2%）；发明总占比(授权+申请)：主企 约 54.8% 优于对标均值（约 49.4%）；45类商标覆盖数：主企 45 优于对标均值（约 40.0）；建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+          "rank": 3
+        },
+        {
+          "severity": "核心发现",
+          "confidence": "标讯样本",
+          "score": 55.1,
+          "layer": "终端采购方样本交集",
+          "headline": "本次标讯样本内的采购方交集待按同品类、同期复核",
+          "evidence": "采购方交集来自已纳入样本，按终端采购方归并",
+          "action": "按采购品类、项目编号和标段批次核对两方是否参与同一标段",
+          "summary_line": "本次标讯样本内的采购方交集待按同品类、同期复核。按采购品类、项目编号和标段批次核对两方是否参与同一标段。",
+          "rank": 4
+        },
+        {
+          "severity": "核心发现",
+          "confidence": "高置信(全量统计)",
+          "score": 55.1,
+          "layer": "研发含金量、品牌防护与人才动能对照",
+          "headline": "结构质量与人才扩张对照：宁德时代新能源科技股(发明占比约 20.6%/商标45/45 类（全类防护）/在招6587岗/均薪12,920 元/月)；比亚迪股份有限公司(发明占比约 23.9%/商标45/45 类（全类防护）/在招55681岗/均薪7,925 元/月)；惠州亿纬锂能股份有限(发明占比约 8.5%/商标35/45 类/在招4208岗/均薪12,615 元/月)",
+          "evidence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对",
+          "action": "建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。",
+          "summary_line": "【核心发现｜高置信(全量统计)】结构质量与人才扩张对照：宁德时代新能源科技股(发明占比约 20.6%/商标45/45 类（全类防护）/在招6587岗/均薪12,920 元/月)；比亚迪股份有限公司(发明占比约 23.9%/商标45/45 类（全类防护）/在招55681岗/均薪7,925 元/月)；惠州亿纬锂能股份有限(发明占比约 8.5%/商标35/45 类/在招4208岗/均薪12,615 元/月)；建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。",
+          "rank": 5
+        }
+      ]
+    }
+  },
+  "risk_dual_track": {
+    "cutoff_date": "2025-12-09",
+    "months": 12,
+    "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+    "current_count": 3,
+    "historical_count": 5,
+    "current_items": [
+      {
+        "category": "裁判文书（近12月）",
+        "count": 3,
+        "latest_date": "2026-05-21",
+        "label": "近12月新增裁判文书 3 份（最新 2026-05-21）",
+        "severity": "medium"
+      },
+      {
+        "category": "法院公告（近12月）",
+        "count": 3,
+        "latest_date": "2026-09-28",
+        "label": "近12月新增法院公告 3 条（最新 2026-09-28）",
+        "severity": "medium"
+      },
+      {
+        "category": "开庭公告（当年/近期）",
+        "count": 13,
+        "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+        "severity": "medium"
+      }
+    ],
+    "historical_items": [
+      {
+        "category": "历史被执行人",
+        "count": 2,
+        "latest_date": "2019-07-25",
+        "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+      },
+      {
+        "category": "历史裁判文书",
+        "count": 47,
+        "latest_date": "2025-04-22",
+        "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+      },
+      {
+        "category": "历史法院公告",
+        "count": 44,
+        "latest_date": "2025-10-28",
+        "label": "12个月前历史法院公告 44 条"
+      },
+      {
+        "category": "历史开庭公告",
+        "count": 36,
+        "label": "历史年份开庭公告 36 条（按案号年份归类）"
+      },
+      {
+        "category": "历史破产重整",
+        "count": 1,
+        "latest_date": "2021-04-19",
+        "label": "历史破产重整记录 1 条（最新 2021-04-19）"
+      }
+    ],
+    "dimensions": {
+      "enforcement": {
+        "total": 2,
+        "current": 0,
+        "historical": 2,
+        "latest_current": "",
+        "latest_historical": "2019-07-25"
+      },
+      "judgments": {
+        "total": 97,
+        "current": 3,
+        "historical": 47,
+        "latest_current": "2026-05-21",
+        "latest_historical": "2025-04-22"
+      },
+      "court_hearings": {
+        "total": 232,
+        "current": 13,
+        "historical": 36,
+        "by_case_year": true
+      },
+      "bankruptcy": {
+        "total": 1,
+        "current": 0,
+        "historical": 1
+      }
+    },
+    "by_entity": {
+      "宁德时代新能源科技股份有限公司": {
+        "cutoff_date": "2025-12-09",
+        "months": 12,
+        "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+        "current_count": 3,
+        "historical_count": 5,
+        "current_items": [
+          {
+            "category": "裁判文书（近12月）",
+            "count": 3,
+            "latest_date": "2026-05-21",
+            "label": "近12月新增裁判文书 3 份（最新 2026-05-21）",
+            "severity": "medium"
+          },
+          {
+            "category": "法院公告（近12月）",
+            "count": 3,
+            "latest_date": "2026-09-28",
+            "label": "近12月新增法院公告 3 条（最新 2026-09-28）",
+            "severity": "medium"
+          },
+          {
+            "category": "开庭公告（当年/近期）",
+            "count": 13,
+            "label": "近期/当年案号开庭公告 13 条（累计总披露 232 条）",
+            "severity": "medium"
+          }
+        ],
+        "historical_items": [
+          {
+            "category": "历史被执行人",
+            "count": 2,
+            "latest_date": "2019-07-25",
+            "label": "12个月前历史被执行 2 条（历史最新 2019-07-25）"
+          },
+          {
+            "category": "历史裁判文书",
+            "count": 47,
+            "latest_date": "2025-04-22",
+            "label": "12个月前历史裁判文书 47 份（历史最新 2025-04-22）"
+          },
+          {
+            "category": "历史法院公告",
+            "count": 44,
+            "latest_date": "2025-10-28",
+            "label": "12个月前历史法院公告 44 条"
+          },
+          {
+            "category": "历史开庭公告",
+            "count": 36,
+            "label": "历史年份开庭公告 36 条（按案号年份归类）"
+          },
+          {
+            "category": "历史破产重整",
+            "count": 1,
+            "latest_date": "2021-04-19",
+            "label": "历史破产重整记录 1 条（最新 2021-04-19）"
+          }
+        ],
+        "dimensions": {
+          "enforcement": {
+            "total": 2,
+            "current": 0,
+            "historical": 2,
+            "latest_current": "",
+            "latest_historical": "2019-07-25"
+          },
+          "judgments": {
+            "total": 97,
+            "current": 3,
+            "historical": 47,
+            "latest_current": "2026-05-21",
+            "latest_historical": "2025-04-22"
+          },
+          "court_hearings": {
+            "total": 232,
+            "current": 13,
+            "historical": 36,
+            "by_case_year": true
+          },
+          "bankruptcy": {
+            "total": 1,
+            "current": 0,
+            "historical": 1
+          }
+        }
+      },
+      "比亚迪股份有限公司": {
+        "cutoff_date": "2025-12-09",
+        "months": 12,
+        "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+        "current_count": 3,
+        "historical_count": 4,
+        "current_items": [
+          {
+            "category": "裁判文书（近12月）",
+            "count": 4,
+            "latest_date": "2026-09-11",
+            "label": "近12月新增裁判文书 4 份（最新 2026-09-11）",
+            "severity": "medium"
+          },
+          {
+            "category": "法院公告（近12月）",
+            "count": 10,
+            "latest_date": "2026-10-12",
+            "label": "近12月新增法院公告 10 条（最新 2026-10-12）",
+            "severity": "medium"
+          },
+          {
+            "category": "开庭公告（当年/近期）",
+            "count": 22,
+            "label": "近期/当年案号开庭公告 22 条（累计总披露 302 条）",
+            "severity": "medium"
+          }
+        ],
+        "historical_items": [
+          {
+            "category": "历史被执行人",
+            "count": 50,
+            "latest_date": "2016-02-03",
+            "label": "12个月前历史被执行 50 条（历史最新 2016-02-03）"
+          },
+          {
+            "category": "历史裁判文书",
+            "count": 46,
+            "latest_date": "2025-07-11",
+            "label": "12个月前历史裁判文书 46 份（历史最新 2025-07-11）"
+          },
+          {
+            "category": "历史法院公告",
+            "count": 30,
+            "latest_date": "2025-11-25",
+            "label": "12个月前历史法院公告 30 条"
+          },
+          {
+            "category": "历史开庭公告",
+            "count": 20,
+            "label": "历史年份开庭公告 20 条（按案号年份归类）"
+          }
+        ],
+        "dimensions": {
+          "enforcement": {
+            "total": 59,
+            "current": 0,
+            "historical": 50,
+            "latest_current": "",
+            "latest_historical": "2016-02-03"
+          },
+          "judgments": {
+            "total": 126,
+            "current": 4,
+            "historical": 46,
+            "latest_current": "2026-09-11",
+            "latest_historical": "2025-07-11"
+          },
+          "court_hearings": {
+            "total": 302,
+            "current": 22,
+            "historical": 20,
+            "by_case_year": true
+          }
+        }
+      },
+      "惠州亿纬锂能股份有限公司": {
+        "cutoff_date": "2025-12-09",
+        "months": 12,
+        "verdict": "高风险关注（存在当前存续或近12月重大风险）",
+        "current_count": 3,
+        "historical_count": 5,
+        "current_items": [
+          {
+            "category": "裁判文书（近12月）",
+            "count": 2,
+            "latest_date": "2026-05-18",
+            "label": "近12月新增裁判文书 2 份（最新 2026-05-18）",
+            "severity": "medium"
+          },
+          {
+            "category": "法院公告（近12月）",
+            "count": 7,
+            "latest_date": "2026-10-22",
+            "label": "近12月新增法院公告 7 条（最新 2026-10-22）",
+            "severity": "medium"
+          },
+          {
+            "category": "破产重整（近12月）",
+            "count": 2,
+            "label": "近12月破产重整记录 2 条",
+            "severity": "high"
+          }
+        ],
+        "historical_items": [
+          {
+            "category": "历史被执行人",
+            "count": 2,
+            "latest_date": "2024-08-12",
+            "label": "12个月前历史被执行 2 条（历史最新 2024-08-12）"
+          },
+          {
+            "category": "历史裁判文书",
+            "count": 48,
+            "latest_date": "2025-10-21",
+            "label": "12个月前历史裁判文书 48 份（历史最新 2025-10-21）"
+          },
+          {
+            "category": "历史法院公告",
+            "count": 43,
+            "latest_date": "2025-11-26",
+            "label": "12个月前历史法院公告 43 条"
+          },
+          {
+            "category": "历史开庭公告",
+            "count": 38,
+            "label": "历史年份开庭公告 38 条（按案号年份归类）"
+          },
+          {
+            "category": "历史破产重整",
+            "count": 4,
+            "latest_date": "2023-10-26",
+            "label": "历史破产重整记录 4 条（最新 2023-10-26）"
+          }
+        ],
+        "dimensions": {
+          "enforcement": {
+            "total": 2,
+            "current": 0,
+            "historical": 2,
+            "latest_current": "",
+            "latest_historical": "2024-08-12"
+          },
+          "judgments": {
+            "total": 106,
+            "current": 2,
+            "historical": 48,
+            "latest_current": "2026-05-18",
+            "latest_historical": "2025-10-21"
+          },
+          "court_hearings": {
+            "total": 103,
+            "current": 0,
+            "historical": 38,
+            "by_case_year": true
+          },
+          "bankruptcy": {
+            "total": 6,
+            "current": 2,
+            "historical": 4
+          }
+        }
+      }
+    }
+  },
+  "representative_records": [
+    {
+      "维度": "专利类型统计合计",
+      "关键记录": "27600（由已返回专利类型字段合计；不代表质量或领先）"
+    },
+    {
+      "维度": "商标总数",
+      "关键记录": "1575（商标数量事实）"
+    },
+    {
+      "维度": "有效商标数",
+      "关键记录": "947（接口有效状态统计）"
+    },
+    {
+      "维度": "45类商标覆盖数",
+      "关键记录": "45/45（覆盖国际商标分类数（满分45类））"
+    },
+    {
+      "维度": "资质证书数",
+      "关键记录": "195（证书概况数量）"
+    },
+    {
+      "维度": "近一年获证数",
+      "关键记录": "22（证书接口年度口径）"
+    },
+    {
+      "维度": "招投标记录总量",
+      "关键记录": "407（公开招投标活动记录（含采购与中标角色））"
+    },
+    {
+      "维度": "累计中标统计",
+      "关键记录": "154（中标统计年度趋势合计）"
+    }
+  ],
+  "insights": [
+    {
+      "feature": "[高关注] 风险时效分层对照（当前存续 vs 历史已结）",
+      "evidence": "各主体风险分期：宁德时代新能源科技股（当前/近12月 3 类 ｜ 历史 5 类：中度关注）；比亚迪股份有限公司（当前/近12月 3 类 ｜ 历史 4 类：中度关注）；惠州亿纬锂能股份有限（当前/近12月 3 类 ｜ 历史 5 类：高风险关注）（历史陈案已单列，避免遮蔽近期真实风险）（多维交叉核验）。",
+      "interpretation": "样本池中 1 家主体存在近12个月需关注的重大风险事项：惠州亿纬锂能股份有限公司：近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）；近12月破产重整记录 2 条；建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。"
+    },
+    {
+      "feature": "[高关注] 横向对标短板差距",
+      "evidence": "对标样本池：宁德时代新能源科技股份有限公司 vs 比亚迪股份有限公司、惠州亿纬锂能股份有限公司（严格同口径对比，缺失标'-'不补0）（全量统计）。",
+      "interpretation": "相比对标竞品存在 8 项量化短板，其中差距较大的指标包括有效商标数(件)：主企 947 低于对标均值（约 1349.5，最高为 比亚迪股份有限公司 2365）；有效商标率：主企 约 60.1% 低于对标均值（约 70.0%，最高为 惠州亿纬锂能股份有限公司 约 80.9%）；资质证书数(项)：主企 195 低于对标均值（约 388.5，最高为 惠州亿纬锂能股份有限公司 595）；建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。"
+    },
+    {
+      "feature": "[核心发现] 横向对标相对优势",
+      "evidence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（3 家主体）（全量统计）。",
+      "interpretation": "在样本池中具备 7 项显著领先指标：发明专利占比：主企 约 20.6% 优于对标均值（约 16.2%）；发明总占比(授权+申请)：主企 约 54.8% 优于对标均值（约 49.4%）；45类商标覆盖数：主企 45 优于对标均值（约 40.0）；建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。"
+    },
+    {
+      "feature": "[核心发现] 终端采购方样本交集",
+      "evidence": "采购方交集来自已纳入样本，按终端采购方归并",
+      "interpretation": "本次标讯样本内的采购方交集待按同品类、同期复核。按采购品类、项目编号和标段批次核对两方是否参与同一标段。"
+    },
+    {
+      "feature": "[核心发现] 研发含金量、品牌防护与人才动能对照",
+      "evidence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对（全量统计）。",
+      "interpretation": "结构质量与人才扩张对照：宁德时代新能源科技股(发明占比约 20.6%/商标45/45 类（全类防护）/在招6587岗/均薪12,920 元/月)；比亚迪股份有限公司(发明占比约 23.9%/商标45/45 类（全类防护）/在招55681岗/均薪7,925 元/月)；惠州亿纬锂能股份有限(发明占比约 8.5%/商标35/45 类/在招4208岗/均薪12,615 元/月)；建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。"
+    },
+    {
+      "feature": "负面舆情提示",
+      "evidence": "情感统计中负面 184 条，总量 5573 条。",
+      "interpretation": "竞争基准必须保留该风险线索；需复核时间、样本相关性，不能用正面声量抵消。"
+    },
+    {
+      "feature": "专利与商标并存事实",
+      "evidence": "专利类型统计合计 27600，商标 1575（其中有效 947）。",
+      "interpretation": "说明知识产权两类公开记录均存在；未提供同业分母、专利质量和权利人逐项核验，不能称领先或形成排名。"
+    }
+  ],
+  "data_source": {
+    "mcp_server": "9 MCP",
+    "mcp_servers": [
+      "enterprise-mcp-server",
+      "enterprise-operation-mcp-server",
+      "enterprise-risk-mcp-server",
+      "patent-mcp-server",
+      "trademark-mcp-server",
+      "bidding-mcp-server",
+      "news-mcp-server",
+      "qualification-mcp-server",
+      "recruitment-mcp-server"
+    ],
+    "mode": "live_mcp",
+    "dry_run": false,
+    "generated_at": "2026-12-09T01:11:28+08:00",
+    "quality_report": {
+      "total_sections": 9,
+      "populated_sections": 9,
+      "empty_sections": 0,
+      "coverage_pct": 100,
+      "section_coverage_pct": 100,
+      "detail_coverage": [
+        {
+          "scope": "企业上榜榜单明细",
+          "fetched": 34,
+          "total": 34,
+          "pct": 100.0,
+          "status": "complete"
+        },
+        {
+          "scope": "招投标标讯明细",
+          "fetched": 250,
+          "total": 407,
+          "pct": 61.43,
+          "status": "partial"
+        },
+        {
+          "scope": "企业资质认定明细",
+          "fetched": 26,
+          "total": 26,
+          "pct": 100.0,
+          "status": "complete"
+        }
+      ],
+      "field_completeness": {
+        "basis": "代表记录",
+        "filled": 16,
+        "slots": 16,
+        "pct": 100.0
+      },
+      "scope_note": "章节覆盖 9/9 · 明细采集 招投标标讯明细 250/407，按样本解读 · 代表记录字段完整率约 100%（16/16）"
+    },
+    "tool_errors": [],
+    "products": [
+      {
+        "name": "企业工商与股权信息"
+      },
+      {
+        "name": "经营体量与上榜榜单"
+      },
+      {
+        "name": "专利结构统计"
+      },
+      {
+        "name": "45类商标与品牌防护"
+      },
+      {
+        "name": "招投标与终端甲方明细"
+      },
+      {
+        "name": "资质证书与权威认定"
+      },
+      {
+        "name": "招聘岗位与薪酬动能"
+      },
+      {
+        "name": "司法与行政双轨风控"
+      },
+      {
+        "name": "舆情情感统计"
+      }
+    ],
+    "pagination": {
+      "企业上榜榜单明细": {
+        "sample_size": null,
+        "page_size": 10,
+        "max_pages": 5,
+        "call_budget": 5,
+        "estimated_calls": 4,
+        "collection_mode": "coverage",
+        "upstream_total": 34,
+        "latest_total": 34,
+        "total_pages": 4,
+        "pages_fetched": 4,
+        "pages_succeeded": 4,
+        "rows_fetched": 34,
+        "rows_accepted": 34,
+        "rows_scanned": 34,
+        "sample_count": 34,
+        "remaining_rows": 0,
+        "unfetched_rows": 0,
+        "remaining_pages": 0,
+        "source_exhausted": true,
+        "stop_reason": "total_exhausted",
+        "failed_page": null,
+        "repeated_from_page": null
+      },
+      "招投标标讯明细": {
+        "sample_size": null,
+        "page_size": 50,
+        "max_pages": 5,
+        "call_budget": 5,
+        "estimated_calls": 5,
+        "collection_mode": "coverage",
+        "upstream_total": 407,
+        "latest_total": 407,
+        "total_pages": 9,
+        "pages_fetched": 5,
+        "pages_succeeded": 5,
+        "rows_fetched": 250,
+        "rows_accepted": 250,
+        "rows_scanned": 250,
+        "sample_count": 250,
+        "remaining_rows": 157,
+        "unfetched_rows": 157,
+        "remaining_pages": 4,
+        "source_exhausted": false,
+        "stop_reason": "max_pages",
+        "failed_page": null,
+        "repeated_from_page": null
+      },
+      "企业资质认定明细": {
+        "sample_size": null,
+        "page_size": 10,
+        "max_pages": 5,
+        "call_budget": 5,
+        "estimated_calls": 3,
+        "collection_mode": "coverage",
+        "upstream_total": 26,
+        "latest_total": 26,
+        "total_pages": 3,
+        "pages_fetched": 3,
+        "pages_succeeded": 3,
+        "rows_fetched": 26,
+        "rows_accepted": 26,
+        "rows_scanned": 26,
+        "sample_count": 26,
+        "remaining_rows": 0,
+        "unfetched_rows": 0,
+        "remaining_pages": 0,
+        "source_exhausted": true,
+        "stop_reason": "total_exhausted",
+        "failed_page": null,
+        "repeated_from_page": null
+      }
+    },
+    "call_usage": {
+      "executed_requests": 34,
+      "reused_requests": 0,
+      "scope": "current_task_client_lifecycle"
+    },
+    "data_hygiene": {
+      "raw_records": 1067,
+      "dedup_removed": 0,
+      "clean_records": 1067,
+      "self_removed": 0,
+      "peer_duplicates_removed": 0,
+      "agencies_filtered": 4,
+      "metric_checks": 39,
+      "anomaly_count": 0,
+      "anomalies": [],
+      "findings_and_actions": [
+        {
+          "问题类型": "招标代理机构剥离",
+          "发现情况": "在多页标讯采购方字段中检出 4 条次招标代理机构、项目管理公司或采购中心记录。",
+          "处理方式": "已通过规范代理词典自动剥离，确保重合终端甲方统计仅反映真实医院/高校/企事业单位客户。"
+        }
+      ],
+      "summary_text": "核查竞品主体 3 家及明细记录（原始 1067 条，清洗后有效 1067 条），校验可比指标 39 项（缺失原样标'-'不补0）；剥离招标代理机构记录 4 条次。"
+    },
+    "enabled_modules": {
+      "deep_probe_enabled": true,
+      "auto_peers_count": 0
+    },
+    "scenario_mode": "multi_benchmark"
+  },
+  "schema_version": "v3",
+  "deliverables": [
+    {
+      "kind": "pptx",
+      "title": "竞争对手比较分析报告（11页PPTX）",
+      "path": "竞争对手比较分析报告_宁德时代新能源科技股份有限公司.pptx"
+    },
+    {
+      "kind": "sandbox_html",
+      "title": "竞争对手指标对比（离线交互HTML）",
+      "path": "竞争对手指标对比_宁德时代新能源科技股份有限公司.html"
+    },
+    {
+      "kind": "data_json",
+      "title": "结构化分析数据包",
+      "path": "data.json"
+    }
+  ],
+  "data_insights": [
+    {
+      "topic": "交叉核验",
+      "evidence": "宁德时代新能源科技股份有限公司披露专利 27,600 件、发明授权 5,674 件，比亚迪股份有限公司分别为 46,855 件和 11,211 件",
+      "conclusion": "结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "宁德时代新能源科技股份有限公司披露专利 27,600 件、发明授权 5,674 件，比亚迪股份有限公司分别为 46,855 件和 11,211 件。结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异。",
+      "index": "01",
+      "scope_note": "章节覆盖 9/9 · 明细采集 招投标标讯明细 250/407，按样本解读 · 代表记录字段完整率约 100%（16/16）"
+    },
+    {
+      "topic": "补充核查",
+      "evidence": "部分对标企业缺少可识别的终端采购方样本",
+      "conclusion": "补齐同品类、同期标讯后再核对客户交集",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "部分对标企业缺少可识别的终端采购方样本。补齐同品类、同期标讯后再核对客户交集。",
+      "index": "02"
+    },
+    {
+      "topic": "风险时效分层对照（当前存续 vs 历史已结）",
+      "tag": "风险警示",
+      "tone": "risk",
+      "evidence": "各主体风险分期：宁德时代新能源科技股（当前/近12月 3 类，历史 5 类：中度关注）；比亚迪股份有限公司（当前/近12月 3 类，历史 4 类：中度关注）；惠州亿纬锂能股份有限（当前/近12月 3 类，历史 5 类：高风险关注）（历史陈案已单列，避免遮蔽近期真实风险）（多维交叉核验）；样本池中 1 家主体存在近12个月需关注的重大风险事项：惠州亿纬锂能股份有限公司：近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）。",
+      "conclusion": "建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+      "index": "03",
+      "sentence": "各主体风险分期：宁德时代新能源科技股（当前/近12月 3 类，历史 5 类：中度关注）；比亚迪股份有限公司（当前/近12月 3 类，历史 4 类：中度关注）；惠州亿纬锂能股份有限（当前/近12月 3 类，历史 5 类：高风险关注）（历史陈案已单列，避免遮蔽近期真实风险）（多维交叉核验）；样本池中 1 家主体存在近12个月需关注的重大风险事项：惠州亿纬锂能股份有限公司：近12月新增裁判文书 2 份（最新 2026-05-18）；近12月新增法院公告 7 条（最新 2026-10-22）。建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。"
+    },
+    {
+      "topic": "横向对标短板差距",
+      "tag": "需核查",
+      "tone": "warn",
+      "evidence": "相比对标竞品存在 8 项量化短板，其中差距较大的指标包括有效商标数(件)：主企 947 低于对标均值（约 1349.5，最高为 比亚迪股份有限公司 2365）；有效商标率：主企 约 60.1% 低于对标均值（约 70.0%，最高为 惠州亿纬锂能股份有限公司 约 80.9%）；资质证书数(项)：主企 195 低于对标均值（约 388.5，最高为 惠州亿纬锂能股份有限公司 595）。",
+      "conclusion": "建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+      "index": "04",
+      "sentence": "相比对标竞品存在 8 项量化短板，其中差距较大的指标包括有效商标数(件)：主企 947 低于对标均值（约 1349.5，最高为 比亚迪股份有限公司 2365）；有效商标率：主企 约 60.1% 低于对标均值（约 70.0%，最高为 惠州亿纬锂能股份有限公司 约 80.9%）；资质证书数(项)：主企 195 低于对标均值（约 388.5，最高为 惠州亿纬锂能股份有限公司 595）。建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。"
+    },
+    {
+      "topic": "横向对标相对优势",
+      "tag": "相对优势",
+      "tone": "positive",
+      "evidence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（3 家主体）（全量统计）；在样本池中具备 7 项显著领先指标：发明专利占比：主企 约 20.6% 优于对标均值（约 16.2%）；发明总占比(授权+申请)：主企 约 54.8% 优于对标均值（约 49.4%）。",
+      "conclusion": "建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+      "index": "05",
+      "sentence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（3 家主体）（全量统计）；在样本池中具备 7 项显著领先指标：发明专利占比：主企 约 20.6% 优于对标均值（约 16.2%）；发明总占比(授权+申请)：主企 约 54.8% 优于对标均值（约 49.4%）。建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。"
+    },
+    {
+      "topic": "研发含金量、品牌防护与人才动能对照",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对（全量统计）；宁德时代新能源科技股(发明占比约 20.6%/商标45/45 类（全类防护）/在招6587岗/均薪12,920 元/月)；比亚迪股份有限公司(发明占比约 23.9%/商标45/45 类（全类防护）/在招55681岗/均薪7,925 元/月)。",
+      "conclusion": "建议建立常态化竞品监测机制并持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。",
+      "index": "06",
+      "sentence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对（全量统计）；宁德时代新能源科技股(发明占比约 20.6%/商标45/45 类（全类防护）/在招6587岗/均薪12,920 元/月)；比亚迪股份有限公司(发明占比约 23.9%/商标45/45 类（全类防护）/在招55681岗/均薪7,925 元/月)。建议建立常态化竞品监测机制并持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。"
+    }
+  ],
+  "decision_evidence": [
+    {
+      "topic": "交叉核验",
+      "evidence": "宁德时代新能源科技股份有限公司披露专利 27,600 件、发明授权 5,674 件，比亚迪股份有限公司分别为 46,855 件和 11,211 件",
+      "conclusion": "结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "宁德时代新能源科技股份有限公司披露专利 27,600 件、发明授权 5,674 件，比亚迪股份有限公司分别为 46,855 件和 11,211 件。结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异。"
+    },
+    {
+      "topic": "补充核查",
+      "evidence": "部分对标企业缺少可识别的终端采购方样本",
+      "conclusion": "补齐同品类、同期标讯后再核对客户交集",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "部分对标企业缺少可识别的终端采购方样本。补齐同品类、同期标讯后再核对客户交集。"
+    }
+  ]
+}

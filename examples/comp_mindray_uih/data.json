@@ -1,0 +1,2952 @@
+{
+  "report_type": "competitive_analysis_direct",
+  "title": "深圳迈瑞生物医疗电子股份有限公司 竞争对手比较分析（1 vs 1）",
+  "banner": "企业竞争多维对标与司法风险画像",
+  "subject": {
+    "enterprise": "深圳迈瑞生物医疗电子股份有限公司",
+    "match_raw": "深圳迈瑞生物医疗电子股份有限公司",
+    "keywordType": "name",
+    "resolved": true,
+    "resolve_reason": "工商基础信息中的企业名称和统一社会信用代码已返回"
+  },
+  "abstract": "本报告完成「深圳迈瑞生物医疗电子股份有限公司」与 1 家对标竞品（上海联影医疗科技股份有限公司）的 1 vs 1 九类公开资料比较分析。主企业指标较高的有 6 项、指标较低的有 9 项；司法风险识别近12个月高风险关注主体 1 家（深圳迈瑞生物医疗电子股份有限公司）；检出重合终端甲方 12 家（已排除的招标代理机构记录 23 条次）、隐性股权/高管关联 0 组（所有对比严格限定于本次样本池内部，不构成全行业排名）。",
+  "summary": "本报告完成「深圳迈瑞生物医疗电子股份有限公司」与 1 家对标竞品（上海联影医疗科技股份有限公司）的 1 vs 1 九类公开资料比较分析。主企业指标较高的有 6 项、指标较低的有 9 项；司法风险识别近12个月高风险关注主体 1 家（深圳迈瑞生物医疗电子股份有限公司）；检出重合终端甲方 12 家（已排除的招标代理机构记录 23 条次）、隐性股权/高管关联 0 组（所有对比严格限定于本次样本池内部，不构成全行业排名）。",
+  "executive_summary": [
+    "本次标讯样本识别 12 家重合终端采购方（包括山东第一医科大学第二附属医院、北京大学第三医院、南京鼓楼医院）。按采购品类、项目编号和标段批次核对两方是否参与同一标段。",
+    "【高关注｜多维交叉核验】样本池中 1 家主体存在近12个月需关注的重大风险事项：深圳迈瑞生物医疗电子股份有限公司：近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）；近12月新增法院公告 1 条（最新 2026-10-19）；近期/当年案号开庭公告 7 条（累计总披露 333 条）；建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+    "【高关注｜全量统计】相比对标竞品存在 9 项量化短板，其中差距较大的指标包括发明授权数(件)：主企 2287 低于对标均值（约 2763.0，最高为 上海联影医疗科技股份有限公司 2763）；发明专利占比：主企 约 22.9% 低于对标均值（约 31.8%，最高为 上海联影医疗科技股份有限公司 约 31.8%）；发明总占比(授权+申请)：主企 约 75.7% 低于对标均值（约 84.9%，最高为 上海联影医疗科技股份有限公司 约 84.9%）；建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+    "【核心发现｜全量统计】在样本池中具备 6 项显著领先指标：专利总量(件)：主企 9967 优于对标均值（约 8698.0）；有效商标率：主企 约 63.0% 优于对标均值（约 59.1%）；资质证书数(项)：主企 2200 优于对标均值（约 342.0）；建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+    "【核心发现｜全量统计】结构质量与人才扩张对照：深圳迈瑞生物医疗电子(发明占比约 22.9%/商标45/45 类（全类防护）/在招732岗/均薪7,197 元/月)；上海联影医疗科技股份(发明占比约 31.8%/商标45/45 类（全类防护）/在招531岗/均薪18,701 元/月)；建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。"
+  ],
+  "verdict": {
+    "level": "1 vs 1 多维横向对标完成",
+    "recommendation": "结合短板补齐、重合甲方争夺与司法风险优先推进业务策略",
+    "summary": "已完成「深圳迈瑞生物医疗电子股份有限公司」与 上海联影医疗科技股份有限公司 的九大业务域同口径横向对标、近期风险与历史记录及共同采购单位分析。",
+    "blockers": [],
+    "key_concerns": [
+      "负面舆情统计 103 条"
+    ],
+    "specialty_average": null
+  },
+  "specialty_scores": {
+    "items": [],
+    "average": null,
+    "rating_eligible": false
+  },
+  "metrics": [
+    {
+      "label": "专利总数",
+      "value": "9967",
+      "hint": "上游 patentCount 总数；不代表质量或领先"
+    },
+    {
+      "label": "商标总数",
+      "value": "738",
+      "hint": "商标数量事实"
+    },
+    {
+      "label": "有效商标数",
+      "value": "465",
+      "hint": "接口有效状态统计"
+    },
+    {
+      "label": "45类商标覆盖数",
+      "value": "45/45",
+      "hint": "覆盖国际商标分类数（满分45类）"
+    },
+    {
+      "label": "资质证书数",
+      "value": "2200",
+      "hint": "证书概况数量"
+    },
+    {
+      "label": "近一年获证数",
+      "value": "182",
+      "hint": "证书接口年度口径"
+    },
+    {
+      "label": "招投标记录总量",
+      "value": "1000",
+      "hint": "公开招投标活动记录（含采购与中标角色）"
+    },
+    {
+      "label": "累计中标统计",
+      "value": "2610",
+      "hint": "中标统计年度趋势合计"
+    },
+    {
+      "label": "在招岗位数",
+      "value": "732",
+      "hint": "当前活跃招聘岗位规模"
+    },
+    {
+      "label": "舆情统计总量",
+      "value": "3219",
+      "hint": "含正面、中立、负面和情感未知记录。横向比较只合计已判定情感的三类记录。"
+    },
+    {
+      "label": "负面舆情统计",
+      "value": "103",
+      "hint": "需人工复核样本，不作法律定性"
+    }
+  ],
+  "caliber": {
+    "match_target": "深圳迈瑞生物医疗电子股份有限公司",
+    "match_type": "1 vs 1 多主体同口径横向对标",
+    "data_scope": "分析主企业「深圳迈瑞生物医疗电子股份有限公司」及 1 家对标竞品（上海联影医疗科技股份有限公司），覆盖 9/9 个业务主题域；生成时间 2026-12-09T01:12:05+08:00",
+    "products": [
+      "企业工商与股权信息",
+      "经营体量与上榜榜单",
+      "专利结构统计",
+      "45类商标与品牌防护",
+      "招投标与终端甲方明细",
+      "资质证书与权威认定",
+      "招聘岗位与薪酬动能",
+      "司法与行政司法风险",
+      "舆情情感统计"
+    ],
+    "limit": "横向对标与雷达相对刻度严格限定于本次纳入样本池内部，不构成全行业绝对排名或营收归因；缺失指标保留“-”绝不补零；负面舆情与近12个月新增风控红线均单列核验，不用正面声量或历史已结记录抵消。本次已排除的招标代理机构记录记录 23 条次，确保重合甲方统计仅反映真实终端采购单位；所有口径局限与样本边界已统一收口至本附录，结论严格基于已返回客观数据与标注置信度。"
+  },
+  "core_analysis": {
+    "enterprise": {
+      "企业名称": "深圳迈瑞生物医疗电子股份有限公司",
+      "统一社会信用代码": "914403007084678371",
+      "法定代表人": "LI XITING",
+      "企业类型": "股份有限公司(台港澳与境内合资、上市)",
+      "行业": "制造业 / 专用设备制造业 / 医疗仪器设备及器械制造 / 其他医疗设备及器械制造",
+      "注册资本": "人民币 12.12亿",
+      "实缴资本": "-",
+      "成立日期": "1999-01-25",
+      "经营状态": "营业",
+      "注册地址": "深圳市南山区高新技术产业园区科技南十二路迈瑞大厦1-4层",
+      "经营范围": "一般经营项目生产经营医疗电子仪器及其配套试剂及产品的软件开发(不含国家限制项目);自产产品售后服务,自有房屋租赁许可经营项目从事货物和技术的进出口业务(依法须经批准的项目,经相关部门批准后方可开展经营活动,具体经营项目以相关部门批准文件或许可证件为准)"
+    },
+    "patent": {
+      "专利总数": 9967,
+      "发明申请": 5262,
+      "发明授权": 2287,
+      "实用新型": 1581,
+      "外观设计": 837,
+      "专利申请年度趋势": "2017 年：外观设计 21、发明申请 172、发明授权 115、实用新型 53；2018 年：外观设计 28、发明申请 490、发明授权 295、实用新型 123；2019 年：外观设计 39、发明申请 535、发明授权 316、实用新型 120；2020 年：外观设计 40、发明申请 558、发明授权 286、实用新型 171；2021 年：外观设计 47、发明申请 483、发明授权 135、实用新型 92；2022 年：外观设计 49、发明申请 458、发明授权 63、实用新型 177；2023 年：外观设计 64、发明申请 486、发明授权 52、实用新型 123；2024 年：外观设计 54、发明申请 460、发明授权 12、实用新型 141；2025 年：外观设计 29、发明申请 154、发明授权 6、实用新型 39；2026 年：外观设计 2、发明申请 15、发明授权 2",
+      "专利公开年度趋势": "2017 年：外观设计 20、发明申请 61、发明授权 73、实用新型 16；2018 年：外观设计 21、发明申请 95、发明授权 46、实用新型 47；2019 年：外观设计 18、发明申请 205、发明授权 63、实用新型 90；2020 年：外观设计 59、发明申请 395、发明授权 57、实用新型 139；2021 年：外观设计 39、发明申请 550、发明授权 92、实用新型 175；2022 年：外观设计 32、发明申请 624、发明授权 128、实用新型 160；2023 年：外观设计 46、发明申请 597、发明授权 142、实用新型 151；2024 年：外观设计 51、发明申请 524、发明授权 379、实用新型 106；2025 年：外观设计 57、发明申请 537、发明授权 337、实用新型 100；2026 年：外观设计 41、发明申请 419、发明授权 310、实用新型 65",
+      "专利法律状态": "实质审查的生效 1944 条；公布 87 条；授权 3590 条；著录事项变更 10 条；专利申请权、专利权的转移 566 条；专利权期限的补偿 404 条；避免重复授权放弃专利权 20 条；发明专利申请公布后的驳回 427 条；专利实施许可合同备案的生效、变更及注销 1242 条；专利权的无效、部分无效宣告 36 条；专利权终止 1438 条；专利权人的姓名或者名称、国籍和地址的变更 4 条；发明专利申请公布后的撤回 20 条；发明专利申请公布后的视为撤回 24 条；专利权人的姓名或者名称、地址的变更 1 条；专利权的终止 81 条；文件的公告送达 12 条；专利权终止-未缴年费专利权终止 2 条；专利权有效期届满 1 条；专利权的主动放弃 2 条；专利权的终止(专利权有效期届满) 3 条"
+    },
+    "trademark": {
+      "商标总数": 738,
+      "有效商标数": 465,
+      "无效商标数": 273,
+      "本年新增": 25,
+      "45类覆盖数": 45,
+      "商标类别": "1-化学原料、2-颜料油漆、3-日化用品、4-燃料油脂、5-医药、6-金属材料、7-机械设备、8-手工器械、9-科学仪器、10-医疗器械、11-灯具空调、12-运输工具、13-军火烟火、14-珠宝钟表、15-乐器、16-办公用品、17-橡胶制品、18-皮革皮具、19-建筑材料、20-家具、21-厨房洁具、22-绳网袋篷、23-纱线丝、24-布料床单、25-服装鞋帽、26-纽扣拉链、27-地毯席垫、28-健身器材、29-食品、30-方便食品、31-饲料种籽、32-啤酒饮料、33-酒、34-烟草烟具、35-广告销售、36-金融物管、37-建筑修理、38-通讯服务、39-运输储藏、40-材料加工、41-教育娱乐、42-设计研究、43-餐饮住宿、44-医疗园艺、45-社会法律",
+      "商标状态": "商标无效、商标其他情形、撤销/无效宣告申请审查中、等待实质审查、驳回复审中、初审公告、商标异议中、商标申请中、商标已注册",
+      "状态统计": "初审公告 15；商标其他情形 24；商标已注册 421；商标异议中 1；商标无效 140；商标申请中 1；撤销/无效宣告申请审查中 7；等待实质审查 101；驳回复审中 28",
+      "申请年度趋势": "2017 年 28 条；2018 年 28 条；2019 年 78 条；2020 年 83 条；2021 年 67 条；2022 年 51 条；2023 年 56 条；2024 年 38 条；2025 年 72 条；2026 年 25 条",
+      "注册年度趋势": "2017 年 11 条；2018 年 31 条；2019 年 27 条；2020 年 54 条；2021 年 56 条；2022 年 37 条；2023 年 36 条；2024 年 26 条；2025 年 20 条；2026 年 42 条",
+      "类型统计": "数量 423；tmName 10-医疗器械；数量 125；tmName 9-科学仪器；数量 22；tmName 35-广告销售；数量 22；tmName 5-医药；数量 13；tmName 44-医疗园艺；数量 133；tmName 其他"
+    },
+    "bidding": {
+      "中标标的分布": "医疗设备 520 条，占比 16.89%；彩色多普勒超声诊断仪 66 条，占比 2.14%；麻醉机 53 条，占比 1.72%；全自动生化分析仪 45 条，占比 1.46%；医用设备 38 条，占比 1.23%",
+      "中标区域分布": "新疆维吾尔自治区 181 条；福建省 66 条；浙江省 145 条；重庆 68 条；江西省 81 条；云南省 242 条；江苏省 110 条；湖南省 71 条；甘肃省 194 条；广东省 252 条；广西壮族自治区 107 条；北京 85 条；吉林省 51 条；山西省 46 条；安徽省 62 条；贵州省 42 条；宁夏回族自治区 91 条；湖北省 204 条；四川省 94 条；陕西省 19 条；山东省 43 条；海南省 48 条；黑龙江省 52 条；河南省 63 条；河北省 43 条；上海 38 条；辽宁省 28 条；天津 15 条；西藏自治区 15 条；重庆市 5 条；青海省 3 条；内蒙古自治区 2 条",
+      "中标金额分布": "10万以下 94 条，占比 6.04%；10万~50万 374 条，占比 24.02%；50万~100万 325 条，占比 20.87%；100万~500万 563 条，占比 36.16%；500万及以上 201 条，占比 12.91%",
+      "中标趋势": "2026 年 462 条；2025 年 586 条；2024 年 327 条；2023 年 48 条；2022 年 34 条；2021 年 83 条；2020 年 189 条；2019 年 242 条；2018 年 145 条；2017 年 137 条；2016 年 123 条；2015 年 70 条；2014 年 71 条；2013 年 80 条；2012 年 10 条；2011 年 2 条；2008 年 1 条",
+      "累计中标统计": 2610,
+      "招投标明细": "2026-07-20 [中标公告] 重庆市两江新区石马河社区卫生服务中心便携式彩色多普勒超声诊断仪采购项目结果公告（重庆重庆市江北区；标的：便携式彩色多普勒超声诊断仪；相关方：重庆壹零壹项目管理有限公司）；2025-12-26 [采购意向] 广东省医疗器械质量监督检验所-竞价公告(CBGDMDT2025000581)（广东省；相关方：广东省医疗器械质量监督检验所）；2024-01-22 [中标公告] 盐池县人民医院2023年医疗设备采购项目中标公告（宁夏回族自治区吴忠市盐池县；标的：医疗设备；相关方：盐池县人民医院）；2014-03-31 [中标公告] 牡丹江医学院红旗医院彩色超声诊断仪采购项目中标公告--成交公告（黑龙江省牡丹江市；相关方：牡丹江医学院红旗医院）；2021-01-07 [中标公告] 彩超采购项目中标结果公告(1)（江苏省苏州市张家港市；相关方：张家港市第一人民医院）；2022-07-01 [中标公告] 济宁市第二人民医院监护仪采购项目中标公告（山东省济宁市；标的：监护仪；相关方：济宁市第二人民医院）；2014-09-12 [中标公告] 监护仪中标结果（福建省厦门市；标的：监护仪；相关方：厦门市第二医院）；2024-11-13 [中标公告] 德清县武康健康保健集团彩色多普勒超声诊断仪合同公告（浙江省湖州市德清县；标的：彩色多普勒超声诊断仪；相关方：德清县武康健康保健集团）；2026-08-25 [中标公告] 首都医科大学附属天坛医院安徽医院检验科集中带量采购试剂项目遴选结果公示（安徽省；标的：集中带量采购试剂；相关方：皖南医科大学第一附属医院）；2024-08-13 [中标公告] 弥勒市妇幼保健院购置生物电反馈刺激仪、胎儿母亲中央监护系统、麻醉工作站等设备采购项目中标公告（云南省红河哈尼族彝族自治州弥勒市；标的：生物电反馈刺激仪、胎儿母亲中央监护系统、麻醉工作站；相关方：弥勒市妇幼保健院）；2025-11-19 [其他公告] 征集病人监护仪维修供应商的公告(第二次)（四川省成都市金牛区；标的：病人监护仪维修）；2025-05-13 [中标公告] 新疆维吾尔自治区第三人民医院遥测监护系统采购项目合同公告（新疆维吾尔自治区乌鲁木齐市沙依巴克区；相关方：新疆维吾尔自治区第三人民医院）；2019-01-04 [中标公告] 石屏县龙朋镇中心卫生院彩色多普勒超声诊断仪采购项目中标公告（云南省红河哈尼族彝族自治州石屏县；标的：彩色多普勒超声诊断仪；相关方：石屏县龙朋镇中心卫生院）；2025-06-03 [采购意向] 巴州人民医院医疗设备或医疗设备附属单一来源采购项目(病人监护仪(含PICCO模块))（新疆维吾尔自治区巴音郭楞蒙古自治州；标的：医疗设备、病人监护仪；相关方：巴音郭楞蒙古自治州人民医院）；2025-08-20 [中标公告] 签订合同后30天内标项1公告（新疆维吾尔自治区昌吉回族自治州玛纳斯县；相关方：玛纳斯县人民医院）；2018-11-09 [招标公告] 上海交通大学医学院附属瑞金医院北院迈瑞超声诊断仪维保服务单一来源成交结果公告（上海上海市；相关方：上海交通大学医学院附属瑞金医院北院）；2013-09-12 [中标公告] 北京康复中心配备康复器材(第二批)政府采购项目中标公告（北京北京市；标的：康复器材；相关方：北京康复中心）；2026-09-07 [中标公告] 贵州医科大学第三附属医院2026年医疗设备更新项目(八)中标(成交)结果公告（贵州省；标的：医疗设备更新；相关方：贵州医科大学第三附属医院）；2019-11-04 [中标公告] 东方医院荧光内窥镜系统、超声诊断系统项目(包件二:超声诊断系统)中标结果公告(1)（上海上海市；标的：荧光内窥镜系统、超声诊断系统；相关方：上海市东方医院、上海社发项目管理服务有限公司）；2024-08-02 [招标公告] 办公研发主楼(A座)等6项(迈瑞北京研究院工程项目)（北京北京市昌平区）",
+      "招投标记录总量": 1000
+    },
+    "operation": {
+      "人员规模": "10000人以上",
+      "年营业额": "10亿以上",
+      "融资轮次": 13,
+      "融资记录": "financingAmount 未透露；financingSeries 定向增发；financingTime 2020-06-01；investorList 中信证券；financingAmount 未透露；financingSeries 股权融资；financingTime 2019-12-01；investorList 华杉瑞联、融汇资本；financingAmount 未透露；financingSeries 股权融资；financingTime 2019-01-01；investorList 大营资本；financingAmount 59.34亿人民币；financingSeries IPO；financingTime 2018-10-01；investorList 公开发行；financingAmount 未透露；financingSeries 股权融资；financingTime 2017-05-01；investorList 国寿股权投资；financingAmount 2.6亿人民币；financingSeries 战略融资；financingTime 2016-11-01；investorList 弘晖基金、基石资本、物明投资、国中资本、深创投；financingAmount 未透露；financingSeries 官方披露；financingTime 2016-03-01；investorList 久奕投资；financingAmount 未透露；financingSeries 战略融资；financingTime 2012-01-01；investorList 时代伯乐、君盛投资；financingAmount 未透露；financingSeries IPO；financingTime 2006-09-01；investorList 公开发行；financingAmount 2780万人民币；financingSeries B轮；financingTime 2005-09-01；investorList Goldman Sachs；financingSeries 战略投资；financingTime 2005-03-04；investorList 龙城国际；financingAmount 未透露；financingSeries A+轮；financingTime 2004-01-01；investorList 高特佳投资；financingAmount 600万人民币；financingSeries A轮；financingTime 1999-01-01；investorList 华登国际、KTB投资集团、JAIC日本亚洲投资",
+      "上榜总数": 22,
+      "上榜记录": "rankingListName 2024年中国500强；rankingListType 中国500强榜单；rankingListYear 2024；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 408；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2023年中国500强；rankingListType 中国500强榜单；rankingListYear 2023；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 425；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2023中国制造业民营企业500强榜单；rankingListType 制造业民营500强榜单；rankingListYear 2023；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 292；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2023中国新经济企业500强；rankingListType 新经济500强榜单；rankingListYear 2023；rankingListLevel 国家级；rankingListInstitution 中国企业评价协会；rank 13；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2023中国民营企业500强榜单；rankingListType 民营500强榜单；rankingListYear 2023；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 451；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2022年中国500强；rankingListType 中国500强榜单；rankingListYear 2022；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 454；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2022中国制造业民营企业500强榜单；rankingListType 制造业民营500强榜单；rankingListYear 2022；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 312；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2022年中国新经济企业500强；rankingListType 新经济500强榜单；rankingListYear 2022；rankingListLevel 国家级；rankingListInstitution 36氪研究院；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2021年 嘉兴·胡润世界500强；rankingListType 世界500强榜单；rankingListYear 2021；rankingListLevel 世界500强；rankingListInstitution 胡润百富；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2021年中国500强；rankingListType 中国500强榜单；rankingListYear 2021；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 455；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2021年中国500强；rankingListType 中国500强榜单；rankingListYear 2021；rankingListLevel 中国500强；rankingListInstitution 《财富》杂志；rank 455；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2021中国制造业民营企业500强榜单；rankingListType 制造业民营500强榜单；rankingListYear 2021；rankingListLevel 国家级；rankingListInstitution 全国工商联经济服务部；rank 305；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2021中国新经济企业500强；rankingListType 新经济500强榜单；rankingListYear 2021；rankingListLevel 国家级；rankingListInstitution 中国企业评价协会；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2020年 华祥苑·花茶·胡润世界500强；rankingListType 世界500强榜单；rankingListYear 2020；rankingListLevel 世界500强；rankingListInstitution 胡润百富；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司；rankingListName 2020年 世茂海峡·胡润中国500强；rankingListType 中国500强榜单；rankingListYear 2020；rankingListLevel 中国500强；rankingListInstitution 胡润百富；rankingListCompanyName 深圳迈瑞生物医疗电子股份有限公司"
+    },
+    "qualification": {
+      "证书数量": 2200,
+      "近一年获证数": 182,
+      "企业资质认定数": 32,
+      "国家级认定数": 20,
+      "省级认定数": 2,
+      "代表权威资质": "国家级·企业技术中心、国家级·绿色工厂、国家级·制造业单项冠军企业、国家级·高新技术企业备案公示企业、国家级·技术创新示范企业"
+    },
+    "recruitment": {
+      "在招岗位数": 732,
+      "近三月岗位数": 621,
+      "平均薪资": 7197,
+      "招聘城市数": 85,
+      "热门岗位关键词": "工程师、专员、经理"
+    },
+    "risk_dual_track": {
+      "cutoff_date": "2025-12-09",
+      "months": 12,
+      "verdict": "高风险关注（存在当前存续或近12月实质红线风险）",
+      "current_count": 4,
+      "historical_count": 4,
+      "current_items": [
+        {
+          "category": "被执行人（近12月）",
+          "count": 1,
+          "latest_date": "2026-10-10",
+          "label": "近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）",
+          "severity": "high"
+        },
+        {
+          "category": "裁判文书（近12月）",
+          "count": 1,
+          "latest_date": "2026-07-21",
+          "label": "近12月新增裁判文书 1 份（最新 2026-07-21）",
+          "severity": "medium"
+        },
+        {
+          "category": "法院公告（近12月）",
+          "count": 1,
+          "latest_date": "2026-10-19",
+          "label": "近12月新增法院公告 1 条（最新 2026-10-19）",
+          "severity": "medium"
+        },
+        {
+          "category": "开庭公告（当年/近期）",
+          "count": 7,
+          "label": "近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+          "severity": "medium"
+        }
+      ],
+      "historical_items": [
+        {
+          "category": "历史被执行人",
+          "count": 7,
+          "latest_date": "2023-03-01",
+          "label": "12个月前历史被执行 7 条（历史最新 2023-03-01）"
+        },
+        {
+          "category": "历史裁判文书",
+          "count": 49,
+          "latest_date": "2025-06-27",
+          "label": "12个月前历史裁判文书 49 份（历史最新 2025-06-27）"
+        },
+        {
+          "category": "历史法院公告",
+          "count": 24,
+          "latest_date": "2025-12-03",
+          "label": "12个月前历史法院公告 24 条"
+        },
+        {
+          "category": "历史开庭公告",
+          "count": 37,
+          "label": "历史年份开庭公告 37 条（按案号年份归类）"
+        }
+      ],
+      "dimensions": {
+        "enforcement": {
+          "total": 8,
+          "current": 1,
+          "historical": 7,
+          "latest_current": "2026-10-10",
+          "latest_historical": "2023-03-01"
+        },
+        "judgments": {
+          "total": 183,
+          "current": 1,
+          "historical": 49,
+          "latest_current": "2026-07-21",
+          "latest_historical": "2025-06-27"
+        },
+        "court_hearings": {
+          "total": 333,
+          "current": 7,
+          "historical": 37,
+          "by_case_year": true
+        }
+      }
+    },
+    "news": {
+      "情感分布": "负面 103；中立 1623；正面 1466；未知 27",
+      "月度情感趋势": "2025-07 负面 1 / 正面 8；2025-08 负面 0 / 正面 3；2025-10 负面 0 / 正面 1；2025-11 负面 2 / 正面 3；2025-12 负面 0 / 正面 2；2026-01 负面 0 / 正面 3；2026-02 负面 0 / 正面 1；2026-03 负面 1 / 正面 2；2026-05 负面 0 / 正面 3；2026-06 负面 0 / 正面 1；2026-07 负面 1 / 正面 0；2026-09 负面 0 / 正面 2"
+    },
+    "sections": [
+      {
+        "key": "enterprise",
+        "title": "主体与工商基础",
+        "kind": "kv"
+      },
+      {
+        "key": "patent",
+        "title": "专利事实",
+        "kind": "kv"
+      },
+      {
+        "key": "trademark",
+        "title": "商标与45类防护",
+        "kind": "kv"
+      },
+      {
+        "key": "bidding",
+        "title": "招投标与终端客户",
+        "kind": "kv"
+      },
+      {
+        "key": "operation",
+        "title": "经营与行业榜单",
+        "kind": "kv"
+      },
+      {
+        "key": "qualification",
+        "title": "资质证书与权威认定",
+        "kind": "kv"
+      },
+      {
+        "key": "recruitment",
+        "title": "人才招聘情况",
+        "kind": "kv"
+      },
+      {
+        "key": "risk_dual_track",
+        "title": "司法与行政司法风险",
+        "kind": "kv"
+      },
+      {
+        "key": "news",
+        "title": "舆情情感统计",
+        "kind": "kv"
+      }
+    ],
+    "competitor_benchmark": {
+      "mode": "multi_benchmark",
+      "primary_name": "深圳迈瑞生物医疗电子股份有限公司",
+      "entity_names": [
+        "深圳迈瑞生物医疗电子股份有限公司",
+        "上海联影医疗科技股份有限公司"
+      ],
+      "methodology_note": "1 vs 1 多主体横向对标：跨工商、经营榜单、专利、45类商标、资质认定、招投标与终端甲方、招聘情况、司法风险与舆情 9 大业务域同口径对比；同步提供发明专利占比、有效商标率与近一年获证活跃度等结构比率（标“约”），缺失项保持“-”不补 0；风险严格按当前存续/近12个月 vs 历史已结风险分期，雷达图仅反映本次样本池相对归一化刻度，不构成全行业排名。",
+      "entities": [
+        {
+          "name": "深圳迈瑞生物医疗电子股份有限公司",
+          "role": "primary",
+          "resolved": true,
+          "coverage_pct": 100,
+          "source_tag": "实采",
+          "credit_code": "914403007084678371",
+          "found_date": "1999-01-25",
+          "industry": "制造业 / 专用设备制造业 / 医疗仪器设备及器械制造 / 其他医疗设备及器械制造",
+          "reg_capital_display": "人民币 12.12亿",
+          "reg_capital_wan": 121200.0,
+          "paid_capital_display": "-",
+          "paid_capital_wan": null,
+          "staff_display": "10000人以上",
+          "staff_num": 10000.0,
+          "turnover_display": "10亿以上",
+          "financing_count": 13,
+          "ranking_count": 22,
+          "patent_total": 9967,
+          "invention_lic": 2287,
+          "invention_app": 5262,
+          "utility_model": 1581,
+          "tm_total": 738,
+          "tm_valid": 465,
+          "tm_year": 25,
+          "tm_class_count": 45,
+          "cert_total": 2200,
+          "cert_year": 182,
+          "high_tech": null,
+          "ent_qual_total": 32,
+          "nat_qual_count": 20,
+          "prov_qual_count": 2,
+          "qual_highlights_display": "国家级·企业技术中心、国家级·绿色工厂、国家级·制造业单项冠军企业、国家级·高新技术企业备案公示企业、国家级·技术创新示范企业",
+          "bidding_total": 1000,
+          "winbid_total": 2610,
+          "rec_current_jobs": 732,
+          "rec_3m_jobs": 621,
+          "rec_avg_salary": 7197,
+          "rec_cities_count": 85,
+          "rec_top_positions": "工程师、专员、经理",
+          "news_total": 3192,
+          "news_positive": 1466,
+          "news_neutral": 1623,
+          "news_negative": 103,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "高风险关注（存在当前存续或近12月重大风险）",
+            "current_count": 4,
+            "historical_count": 4,
+            "current_items": [
+              {
+                "category": "被执行人（近12月）",
+                "count": 1,
+                "latest_date": "2026-10-10",
+                "label": "近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）",
+                "severity": "high"
+              },
+              {
+                "category": "裁判文书（近12月）",
+                "count": 1,
+                "latest_date": "2026-07-21",
+                "label": "近12月新增裁判文书 1 份（最新 2026-07-21）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 1,
+                "latest_date": "2026-10-19",
+                "label": "近12月新增法院公告 1 条（最新 2026-10-19）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 7,
+                "label": "近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 7,
+                "latest_date": "2023-03-01",
+                "label": "12个月前历史被执行 7 条（历史最新 2023-03-01）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 49,
+                "latest_date": "2025-06-27",
+                "label": "12个月前历史裁判文书 49 份（历史最新 2025-06-27）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 24,
+                "latest_date": "2025-12-03",
+                "label": "12个月前历史法院公告 24 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 37,
+                "label": "历史年份开庭公告 37 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 8,
+                "current": 1,
+                "historical": 7,
+                "latest_current": "2026-10-10",
+                "latest_historical": "2023-03-01"
+              },
+              "judgments": {
+                "total": 183,
+                "current": 1,
+                "historical": 49,
+                "latest_current": "2026-07-21",
+                "latest_historical": "2025-06-27"
+              },
+              "court_hearings": {
+                "total": 333,
+                "current": 7,
+                "historical": 37,
+                "by_case_year": true
+              }
+            }
+          },
+          "risk_verdict": "高风险关注（存在当前存续或近12月重大风险）",
+          "risk_current_items_count": 4,
+          "risk_historical_items_count": 4,
+          "risk_current_summary": "近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）；近12月新增法院公告 1 条（最新 2026-10-19）；近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+          "risk_historical_summary": "12个月前历史被执行 7 条（历史最新 2023-03-01）；12个月前历史裁判文书 49 份（历史最新 2025-06-27）；12个月前历史法院公告 24 条；历史年份开庭公告 37 条（按案号年份归类）",
+          "risk_enforcement_current": 1,
+          "risk_enforcement_historical": 7,
+          "risk_judgment_current": 1,
+          "risk_judgment_historical": 49,
+          "risk_hearing_current": 7,
+          "risk_penalty_current": 0,
+          "risk_anomaly_active": 0,
+          "inv_patent_ratio_raw": 22.94572087890037,
+          "inv_patent_ratio_num": 22.9,
+          "inv_patent_ratio_display": "约 22.9%",
+          "inv_all_ratio_raw": 75.73994180796629,
+          "inv_all_ratio_num": 75.7,
+          "inv_all_ratio_display": "约 75.7%",
+          "tm_valid_ratio_raw": 63.00813008130082,
+          "tm_valid_ratio_num": 63.0,
+          "tm_valid_ratio_display": "约 63.0%",
+          "cert_active_ratio_raw": 8.272727272727273,
+          "cert_active_ratio_num": 8.3,
+          "cert_active_ratio_display": "约 8.3%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "rec_avg_salary_display": "7,197 元/月"
+        },
+        {
+          "name": "上海联影医疗科技股份有限公司",
+          "role": "competitor",
+          "resolved": true,
+          "coverage_pct": 100,
+          "source_tag": "实采",
+          "credit_code": "91310114570796872F",
+          "found_date": "2011-03-21",
+          "industry": "制造业 / 专用设备制造业 / 医疗仪器设备及器械制造 / 医疗诊断、监护及治疗设备制造",
+          "reg_capital_display": "人民币 8.24亿",
+          "reg_capital_wan": 82400.0,
+          "paid_capital_display": "-",
+          "paid_capital_wan": null,
+          "staff_display": "3000-5000人",
+          "staff_num": 3000.0,
+          "turnover_display": "10亿以上",
+          "financing_count": 7,
+          "ranking_count": 5,
+          "patent_total": 8698,
+          "invention_lic": 2763,
+          "invention_app": 4621,
+          "utility_model": 1067,
+          "tm_total": 1077,
+          "tm_valid": 636,
+          "tm_year": 129,
+          "tm_class_count": 45,
+          "cert_total": 342,
+          "cert_year": 42,
+          "high_tech": null,
+          "ent_qual_total": 32,
+          "nat_qual_count": 20,
+          "prov_qual_count": 4,
+          "qual_highlights_display": "国家级·企业技术中心、国家级·高新技术企业备案公示企业、国家级·知识产权示范企业、国家级·技术创新示范企业",
+          "bidding_total": 1000,
+          "winbid_total": 6811,
+          "rec_current_jobs": 531,
+          "rec_3m_jobs": 534,
+          "rec_avg_salary": 18701,
+          "rec_cities_count": 112,
+          "rec_top_positions": "工程师、经理、专员",
+          "news_total": 2029,
+          "news_positive": 1255,
+          "news_neutral": 740,
+          "news_negative": 34,
+          "risk_dual_track": {
+            "cutoff_date": "2025-12-09",
+            "months": 12,
+            "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+            "current_count": 3,
+            "historical_count": 4,
+            "current_items": [
+              {
+                "category": "裁判文书（近12月）",
+                "count": 4,
+                "latest_date": "2026-11-28",
+                "label": "近12月新增裁判文书 4 份（最新 2026-11-28）",
+                "severity": "medium"
+              },
+              {
+                "category": "法院公告（近12月）",
+                "count": 15,
+                "latest_date": "2026-10-12",
+                "label": "近12月新增法院公告 15 条（最新 2026-10-12）",
+                "severity": "medium"
+              },
+              {
+                "category": "开庭公告（当年/近期）",
+                "count": 40,
+                "label": "近期/当年案号开庭公告 40 条（累计总披露 205 条）",
+                "severity": "medium"
+              }
+            ],
+            "historical_items": [
+              {
+                "category": "历史被执行人",
+                "count": 7,
+                "latest_date": "2023-05-09",
+                "label": "12个月前历史被执行 7 条（历史最新 2023-05-09）"
+              },
+              {
+                "category": "历史裁判文书",
+                "count": 46,
+                "latest_date": "2025-12-08",
+                "label": "12个月前历史裁判文书 46 份（历史最新 2025-12-08）"
+              },
+              {
+                "category": "历史法院公告",
+                "count": 35,
+                "latest_date": "2025-11-27",
+                "label": "12个月前历史法院公告 35 条"
+              },
+              {
+                "category": "历史开庭公告",
+                "count": 8,
+                "label": "历史年份开庭公告 8 条（按案号年份归类）"
+              }
+            ],
+            "dimensions": {
+              "enforcement": {
+                "total": 7,
+                "current": 0,
+                "historical": 7,
+                "latest_current": "",
+                "latest_historical": "2023-05-09"
+              },
+              "judgments": {
+                "total": 96,
+                "current": 4,
+                "historical": 46,
+                "latest_current": "2026-11-28",
+                "latest_historical": "2025-12-08"
+              },
+              "court_hearings": {
+                "total": 205,
+                "current": 40,
+                "historical": 8,
+                "by_case_year": true
+              }
+            }
+          },
+          "risk_verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "risk_current_items_count": 3,
+          "risk_historical_items_count": 4,
+          "risk_current_summary": "近12月新增裁判文书 4 份（最新 2026-11-28）；近12月新增法院公告 15 条（最新 2026-10-12）；近期/当年案号开庭公告 40 条（累计总披露 205 条）",
+          "risk_historical_summary": "12个月前历史被执行 7 条（历史最新 2023-05-09）；12个月前历史裁判文书 46 份（历史最新 2025-12-08）；12个月前历史法院公告 35 条；历史年份开庭公告 8 条（按案号年份归类）",
+          "risk_enforcement_current": 0,
+          "risk_enforcement_historical": 7,
+          "risk_judgment_current": 4,
+          "risk_judgment_historical": 46,
+          "risk_hearing_current": 40,
+          "risk_penalty_current": 0,
+          "risk_anomaly_active": 0,
+          "inv_patent_ratio_raw": 31.765923200735802,
+          "inv_patent_ratio_num": 31.8,
+          "inv_patent_ratio_display": "约 31.8%",
+          "inv_all_ratio_raw": 84.89307886870546,
+          "inv_all_ratio_num": 84.9,
+          "inv_all_ratio_display": "约 84.9%",
+          "tm_valid_ratio_raw": 59.05292479108635,
+          "tm_valid_ratio_num": 59.1,
+          "tm_valid_ratio_display": "约 59.1%",
+          "cert_active_ratio_raw": 12.280701754385964,
+          "cert_active_ratio_num": 12.3,
+          "cert_active_ratio_display": "约 12.3%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "rec_avg_salary_display": "18,701 元/月"
+        }
+      ],
+      "matrix_rows": [
+        {
+          "category": "工商基础",
+          "metric": "注册资本(万元)",
+          "unit": "万元",
+          "num_key": "reg_capital_wan",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 121200.0,
+            "上海联影医疗科技股份有限公司": 82400.0
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 121200.0,
+            "上海联影医疗科技股份有限公司": 82400.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "人民币 12.12亿",
+            "上海联影医疗科技股份有限公司": "人民币 8.24亿"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "工商基础",
+          "metric": "实缴资本(万元)",
+          "unit": "万元",
+          "num_key": "paid_capital_wan",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "-",
+            "上海联影医疗科技股份有限公司": "-"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "工商基础",
+          "metric": "成立日期",
+          "unit": "日期",
+          "num_key": null,
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "1999-01-25",
+            "上海联影医疗科技股份有限公司": "2011-03-21"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "经营成长",
+          "metric": "人员规模",
+          "unit": "人数区间/均值",
+          "num_key": "staff_num",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 10000.0,
+            "上海联影医疗科技股份有限公司": 3000.0
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 10000.0,
+            "上海联影医疗科技股份有限公司": 3000.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "10000人以上",
+            "上海联影医疗科技股份有限公司": "3000-5000人"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "经营成长",
+          "metric": "年营业额",
+          "unit": "公开口径",
+          "num_key": null,
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "10亿以上",
+            "上海联影医疗科技股份有限公司": "10亿以上"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "经营成长",
+          "metric": "公开融资次数",
+          "unit": "次",
+          "num_key": "financing_count",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 13,
+            "上海联影医疗科技股份有限公司": 7
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 13.0,
+            "上海联影医疗科技股份有限公司": 7.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "13",
+            "上海联影医疗科技股份有限公司": "7"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "经营成长",
+          "metric": "上榜/荣誉榜单数",
+          "unit": "项",
+          "num_key": "ranking_count",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 22,
+            "上海联影医疗科技股份有限公司": 5
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 22.0,
+            "上海联影医疗科技股份有限公司": 5.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "22",
+            "上海联影医疗科技股份有限公司": "5"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "在招岗位数",
+          "unit": "个",
+          "num_key": "rec_current_jobs",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 732,
+            "上海联影医疗科技股份有限公司": 531
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 732.0,
+            "上海联影医疗科技股份有限公司": 531.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "732",
+            "上海联影医疗科技股份有限公司": "531"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "近三月招聘岗位数",
+          "unit": "个",
+          "num_key": "rec_3m_jobs",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 621,
+            "上海联影医疗科技股份有限公司": 534
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 621.0,
+            "上海联影医疗科技股份有限公司": 534.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "621",
+            "上海联影医疗科技股份有限公司": "534"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "招聘平均薪资",
+          "unit": "元/月",
+          "num_key": "rec_avg_salary",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 7197,
+            "上海联影医疗科技股份有限公司": 18701
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 7197.0,
+            "上海联影医疗科技股份有限公司": 18701.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "7,197 元/月",
+            "上海联影医疗科技股份有限公司": "18,701 元/月"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "人才招聘",
+          "metric": "招聘覆盖城市数",
+          "unit": "城",
+          "num_key": "rec_cities_count",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 85,
+            "上海联影医疗科技股份有限公司": 112
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 85.0,
+            "上海联影医疗科技股份有限公司": 112.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "85",
+            "上海联影医疗科技股份有限公司": "112"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "专利总数",
+          "unit": "件",
+          "num_key": "patent_total",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 9967,
+            "上海联影医疗科技股份有限公司": 8698
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 9967.0,
+            "上海联影医疗科技股份有限公司": 8698.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "9967",
+            "上海联影医疗科技股份有限公司": "8698"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明授权数",
+          "unit": "件",
+          "num_key": "invention_lic",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 2287,
+            "上海联影医疗科技股份有限公司": 2763
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 2287.0,
+            "上海联影医疗科技股份有限公司": 2763.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "2287",
+            "上海联影医疗科技股份有限公司": "2763"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明申请数",
+          "unit": "件",
+          "num_key": "invention_app",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 5262,
+            "上海联影医疗科技股份有限公司": 4621
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 5262.0,
+            "上海联影医疗科技股份有限公司": 4621.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "5262",
+            "上海联影医疗科技股份有限公司": "4621"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明专利占比",
+          "unit": "推算%(发明授权/总量)",
+          "num_key": "inv_patent_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 22.9,
+            "上海联影医疗科技股份有限公司": 31.8
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 22.94572087890037,
+            "上海联影医疗科技股份有限公司": 31.765923200735802
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "约 22.9%",
+            "上海联影医疗科技股份有限公司": "约 31.8%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "发明总占比(授权+申请)",
+          "unit": "推算%((授权+申请)/总量)",
+          "num_key": "inv_all_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 75.7,
+            "上海联影医疗科技股份有限公司": 84.9
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 75.73994180796629,
+            "上海联影医疗科技股份有限公司": 84.89307886870546
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "约 75.7%",
+            "上海联影医疗科技股份有限公司": "约 84.9%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "专利创新",
+          "metric": "实用新型数",
+          "unit": "件",
+          "num_key": "utility_model",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1581,
+            "上海联影医疗科技股份有限公司": 1067
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1581.0,
+            "上海联影医疗科技股份有限公司": 1067.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "1581",
+            "上海联影医疗科技股份有限公司": "1067"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "商标总数",
+          "unit": "件",
+          "num_key": "tm_total",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 738,
+            "上海联影医疗科技股份有限公司": 1077
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 738.0,
+            "上海联影医疗科技股份有限公司": 1077.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "738",
+            "上海联影医疗科技股份有限公司": "1077"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "有效商标数",
+          "unit": "件",
+          "num_key": "tm_valid",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 465,
+            "上海联影医疗科技股份有限公司": 636
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 465.0,
+            "上海联影医疗科技股份有限公司": 636.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "465",
+            "上海联影医疗科技股份有限公司": "636"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "有效商标率",
+          "unit": "推算%(有效/总量)",
+          "num_key": "tm_valid_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 63.0,
+            "上海联影医疗科技股份有限公司": 59.1
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 63.00813008130082,
+            "上海联影医疗科技股份有限公司": 59.05292479108635
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "约 63.0%",
+            "上海联影医疗科技股份有限公司": "约 59.1%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "45类商标覆盖数",
+          "unit": "类(满45类)",
+          "num_key": "tm_class_count",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 45,
+            "上海联影医疗科技股份有限公司": 45
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 45.0,
+            "上海联影医疗科技股份有限公司": 45.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "45/45 类（全类防护）",
+            "上海联影医疗科技股份有限公司": "45/45 类（全类防护）"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "商标品牌",
+          "metric": "本年新增商标",
+          "unit": "件",
+          "num_key": "tm_year",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 25,
+            "上海联影医疗科技股份有限公司": 129
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 25.0,
+            "上海联影医疗科技股份有限公司": 129.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "25",
+            "上海联影医疗科技股份有限公司": "129"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "资质证书总数",
+          "unit": "项",
+          "num_key": "cert_total",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 2200,
+            "上海联影医疗科技股份有限公司": 342
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 2200.0,
+            "上海联影医疗科技股份有限公司": 342.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "2200",
+            "上海联影医疗科技股份有限公司": "342"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "近一年获证数",
+          "unit": "项",
+          "num_key": "cert_year",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 182,
+            "上海联影医疗科技股份有限公司": 42
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 182.0,
+            "上海联影医疗科技股份有限公司": 42.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "182",
+            "上海联影医疗科技股份有限公司": "42"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "近一年获证活跃度",
+          "unit": "推算%(近一年/总量)",
+          "num_key": "cert_active_ratio_num",
+          "is_ratio": true,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 8.3,
+            "上海联影医疗科技股份有限公司": 12.3
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 8.272727272727273,
+            "上海联影医疗科技股份有限公司": 12.280701754385964
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "约 8.3%",
+            "上海联影医疗科技股份有限公司": "约 12.3%"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "权威资质认定数",
+          "unit": "项",
+          "num_key": "ent_qual_total",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 32,
+            "上海联影医疗科技股份有限公司": 32
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 32.0,
+            "上海联影医疗科技股份有限公司": 32.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "32",
+            "上海联影医疗科技股份有限公司": "32"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "资质壁垒",
+          "metric": "国家级资质认定",
+          "unit": "项",
+          "num_key": "nat_qual_count",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 20,
+            "上海联影医疗科技股份有限公司": 20
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 20.0,
+            "上海联影医疗科技股份有限公司": 20.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "20",
+            "上海联影医疗科技股份有限公司": "20"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "市场标讯",
+          "metric": "招投标记录总量",
+          "unit": "条",
+          "num_key": "bidding_total",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1000,
+            "上海联影医疗科技股份有限公司": 1000
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1000.0,
+            "上海联影医疗科技股份有限公司": 1000.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "1000",
+            "上海联影医疗科技股份有限公司": "1000"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "市场标讯",
+          "metric": "累计中标统计(全量)",
+          "unit": "次",
+          "num_key": "winbid_total",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 2610,
+            "上海联影医疗科技股份有限公司": 6811
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 2610.0,
+            "上海联影医疗科技股份有限公司": 6811.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "2610",
+            "上海联影医疗科技股份有限公司": "6811"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "司法风险",
+          "metric": "当前/近12月风险项数",
+          "unit": "类(近12月/存续)",
+          "num_key": "risk_current_items_count",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 4,
+            "上海联影医疗科技股份有限公司": 3
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 4.0,
+            "上海联影医疗科技股份有限公司": 3.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "4",
+            "上海联影医疗科技股份有限公司": "3"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "司法风险",
+          "metric": "历史已结风险项数",
+          "unit": "类(12月前/移出)",
+          "num_key": "risk_historical_items_count",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 4,
+            "上海联影医疗科技股份有限公司": 4
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 4.0,
+            "上海联影医疗科技股份有限公司": 4.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "4",
+            "上海联影医疗科技股份有限公司": "4"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "司法风险",
+          "metric": "风险时效分层研判",
+          "unit": "分期评估",
+          "num_key": null,
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": null,
+            "上海联影医疗科技股份有限公司": null
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "高风险关注（存在当前存续或近12月重大风险）",
+            "上海联影医疗科技股份有限公司": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）"
+          },
+          "has_numeric": false
+        },
+        {
+          "category": "舆情声誉",
+          "metric": "已判定情感舆情数",
+          "unit": "条",
+          "num_key": "news_total",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 3192,
+            "上海联影医疗科技股份有限公司": 2029
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 3192.0,
+            "上海联影医疗科技股份有限公司": 2029.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "3192",
+            "上海联影医疗科技股份有限公司": "2029"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "舆情声誉",
+          "metric": "正面舆情条数",
+          "unit": "条",
+          "num_key": "news_positive",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1466,
+            "上海联影医疗科技股份有限公司": 1255
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1466.0,
+            "上海联影医疗科技股份有限公司": 1255.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "1466",
+            "上海联影医疗科技股份有限公司": "1255"
+          },
+          "has_numeric": true
+        },
+        {
+          "category": "舆情声誉",
+          "metric": "负面舆情条数(单列)",
+          "unit": "条",
+          "num_key": "news_negative",
+          "is_ratio": false,
+          "values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 103,
+            "上海联影医疗科技股份有限公司": 34
+          },
+          "raw_values": {
+            "深圳迈瑞生物医疗电子股份有限公司": 103.0,
+            "上海联影医疗科技股份有限公司": 34.0
+          },
+          "displays": {
+            "深圳迈瑞生物医疗电子股份有限公司": "103",
+            "上海联影医疗科技股份有限公司": "34"
+          },
+          "has_numeric": true
+        }
+      ],
+      "radar": {
+        "indicators": [
+          {
+            "name": "资本规模(注册)",
+            "max": 100
+          },
+          {
+            "name": "专利存量规模",
+            "max": 100
+          },
+          {
+            "name": "发明授权深度",
+            "max": 100
+          },
+          {
+            "name": "有效商标品牌",
+            "max": 100
+          },
+          {
+            "name": "资质证书壁垒",
+            "max": 100
+          },
+          {
+            "name": "招投标活跃度",
+            "max": 100
+          },
+          {
+            "name": "招聘人才动能",
+            "max": 100
+          },
+          {
+            "name": "行业榜单认可",
+            "max": 100
+          }
+        ],
+        "series": [
+          {
+            "name": "深圳迈瑞生物医疗电子股份有限公司",
+            "role": "primary",
+            "value": [
+              100,
+              100,
+              83,
+              73,
+              100,
+              100,
+              100,
+              100
+            ],
+            "raw_scores": {
+              "资本规模(注册)": 100,
+              "专利存量规模": 100,
+              "发明授权深度": 83,
+              "有效商标品牌": 73,
+              "资质证书壁垒": 100,
+              "招投标活跃度": 100,
+              "招聘人才动能": 100,
+              "行业榜单认可": 100
+            }
+          },
+          {
+            "name": "上海联影医疗科技股份有限公司",
+            "role": "competitor",
+            "value": [
+              68,
+              87,
+              100,
+              100,
+              16,
+              100,
+              73,
+              23
+            ],
+            "raw_scores": {
+              "资本规模(注册)": 68,
+              "专利存量规模": 87,
+              "发明授权深度": 100,
+              "有效商标品牌": 100,
+              "资质证书壁垒": 16,
+              "招投标活跃度": 100,
+              "招聘人才动能": 73,
+              "行业榜单认可": 23
+            }
+          }
+        ]
+      },
+      "battlecards": [
+        {
+          "enterprise": "上海联影医疗科技股份有限公司",
+          "resolved": true,
+          "source_tag": "实采",
+          "coverage_pct": 100,
+          "higher_count_facts": "发明授权 2763件（主企 2287件）；有效商标 636件（主企 465件）；累计中标 6811次（主企 2610次）；发明专利占比 约 31.8%（主企 约 22.9%）；发明总占比 约 84.9%（主企 约 75.7%）；近一年获证活跃度 约 12.3%（主企 约 8.3%）",
+          "primary_higher_facts": "专利总数主企为 9967件（该竞品 8698件）；资质证书主企为 2200项（该竞品 342项）；在招岗位主企为 732个（该竞品 531个）；有效商标率主企为 约 63.0%（该竞品 约 59.1%）",
+          "risk_and_gaps": "风险评估：中度关注（存在近12月一般涉诉/公告动态，需核验进展）｜当前/近12月：近12月新增裁判文书 4 份（最新 2026-11-28）；近12月新增法院公告 15 条（最新 2026-10-12）；近期/当年案号开庭公告 40 条（累计总披露 205 条）｜历史已结：12个月前历史被执行 7 条（历史最新 2023-05-09）；12个月前历史裁判文书 46 份（历史最新 2025-12-08）；12个月前历史法院公告 35 条；历史年份开庭公告 8 条（按案号年份归类）；负面舆情 34 条（单列核验）；缺口：无明显定量缺口",
+          "field_focus": "核查重合终端甲方中标格局与核心产品定价；招聘均薪 18,701 元/月（在招 531 岗）；权威资质：国家级·企业技术中心、国家级·高新技术企业备案公示企业、国家级·知识产权示范企业、国家级·技术创新示范企业"
+        }
+      ],
+      "auto_peers_discovered": []
+    },
+    "comp_forensics": {
+      "deep_probe_enabled": true,
+      "mode": "multi_benchmark",
+      "gap_matrix": [
+        {
+          "dimension": "创新广度",
+          "metric": "专利总量(件)",
+          "is_ratio": false,
+          "primary_val": 9967,
+          "peer_avg": "约 8698.0",
+          "peer_extreme": "上海联影医疗科技股份(8698)",
+          "delta": "+1269.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "专利硬核质量",
+          "metric": "发明授权数(件)",
+          "is_ratio": false,
+          "primary_val": 2287,
+          "peer_avg": "约 2763.0",
+          "peer_extreme": "上海联影医疗科技股份(2763)",
+          "delta": "-476.0",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "研发结构质量",
+          "metric": "发明专利占比",
+          "is_ratio": true,
+          "primary_val": "约 22.9%",
+          "peer_avg": "约 31.8%",
+          "peer_extreme": "上海联影医疗科技股份(约 31.8%)",
+          "delta": "-8.8pct",
+          "position": "结构比率低于对标样本均值"
+        },
+        {
+          "dimension": "研发布局纵深",
+          "metric": "发明总占比(授权+申请)",
+          "is_ratio": true,
+          "primary_val": "约 75.7%",
+          "peer_avg": "约 84.9%",
+          "peer_extreme": "上海联影医疗科技股份(约 84.9%)",
+          "delta": "-9.2pct",
+          "position": "结构比率低于对标样本均值"
+        },
+        {
+          "dimension": "品牌资产沉淀",
+          "metric": "有效商标数(件)",
+          "is_ratio": false,
+          "primary_val": 465,
+          "peer_avg": "约 636.0",
+          "peer_extreme": "上海联影医疗科技股份(636)",
+          "delta": "-171.0",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "品牌资产效率",
+          "metric": "有效商标率",
+          "is_ratio": true,
+          "primary_val": "约 63.0%",
+          "peer_avg": "约 59.1%",
+          "peer_extreme": "上海联影医疗科技股份(约 59.1%)",
+          "delta": "+4.0pct",
+          "position": "结构比率高于对标样本均值"
+        },
+        {
+          "dimension": "全类品牌防护",
+          "metric": "45类商标覆盖数",
+          "is_ratio": false,
+          "primary_val": 45,
+          "peer_avg": "约 45.0",
+          "peer_extreme": "上海联影医疗科技股份(45)",
+          "delta": "+0.0",
+          "position": "与对标样本均值基本持平"
+        },
+        {
+          "dimension": "行业准入壁垒",
+          "metric": "资质证书数(项)",
+          "is_ratio": false,
+          "primary_val": 2200,
+          "peer_avg": "约 342.0",
+          "peer_extreme": "上海联影医疗科技股份(342)",
+          "delta": "+1858.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "资质更新动能",
+          "metric": "近一年获证活跃度",
+          "is_ratio": true,
+          "primary_val": "约 8.3%",
+          "peer_avg": "约 12.3%",
+          "peer_extreme": "上海联影医疗科技股份(约 12.3%)",
+          "delta": "-4.0pct",
+          "position": "结构比率低于对标样本均值"
+        },
+        {
+          "dimension": "政策与行业资质",
+          "metric": "权威资质认定数(项)",
+          "is_ratio": false,
+          "primary_val": 32,
+          "peer_avg": "约 32.0",
+          "peer_extreme": "上海联影医疗科技股份(32)",
+          "delta": "+0.0",
+          "position": "与对标样本均值基本持平"
+        },
+        {
+          "dimension": "终端中标产出",
+          "metric": "累计中标统计(次)",
+          "is_ratio": false,
+          "primary_val": 2610,
+          "peer_avg": "约 6811.0",
+          "peer_extreme": "上海联影医疗科技股份(6811)",
+          "delta": "-4201.0",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "公开市场活跃度",
+          "metric": "招投标总量(条)",
+          "is_ratio": false,
+          "primary_val": 1000,
+          "peer_avg": "约 1000.0",
+          "peer_extreme": "上海联影医疗科技股份(1000)",
+          "delta": "+0.0",
+          "position": "与对标样本均值基本持平"
+        },
+        {
+          "dimension": "人才扩张动能",
+          "metric": "在招岗位数(个)",
+          "is_ratio": false,
+          "primary_val": 732,
+          "peer_avg": "约 531.0",
+          "peer_extreme": "上海联影医疗科技股份(531)",
+          "delta": "+201.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "薪酬与人才定位",
+          "metric": "招聘平均薪资(元/月)",
+          "is_ratio": false,
+          "primary_val": 7197,
+          "peer_avg": "约 18701.0",
+          "peer_extreme": "上海联影医疗科技股份(18701)",
+          "delta": "-11504.0",
+          "position": "低于对标样本均值（存在客观差距）"
+        },
+        {
+          "dimension": "外部榜单认可",
+          "metric": "上榜/荣誉榜单数",
+          "is_ratio": false,
+          "primary_val": 22,
+          "peer_avg": "约 5.0",
+          "peer_extreme": "上海联影医疗科技股份(5)",
+          "delta": "+17.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "资本扩张节奏",
+          "metric": "融资次数(轮)",
+          "is_ratio": false,
+          "primary_val": 13,
+          "peer_avg": "约 7.0",
+          "peer_extreme": "上海联影医疗科技股份(7)",
+          "delta": "+6.0",
+          "position": "高于对标样本均值"
+        },
+        {
+          "dimension": "当前风控压力（越低越优）",
+          "metric": "当前/近12月风险项数",
+          "is_ratio": false,
+          "primary_val": 4,
+          "peer_avg": "约 3.0",
+          "peer_extreme": "上海联影医疗科技股份(3)",
+          "delta": "+1.0",
+          "position": "风险暴露高于样本均值（需重点核验）"
+        },
+        {
+          "dimension": "声誉风险暴露（越低越优）",
+          "metric": "负面舆情(条)",
+          "is_ratio": false,
+          "primary_val": 103,
+          "peer_avg": "约 34.0",
+          "peer_extreme": "上海联影医疗科技股份(34)",
+          "delta": "+69.0",
+          "position": "风险暴露高于样本均值（需重点核验）"
+        }
+      ],
+      "strength_highlights": [
+        "专利总量(件)：主企 9967 优于对标均值（约 8698.0）",
+        "有效商标率：主企 约 63.0% 优于对标均值（约 59.1%）",
+        "资质证书数(项)：主企 2200 优于对标均值（约 342.0）",
+        "在招岗位数(个)：主企 732 优于对标均值（约 531.0）",
+        "上榜/荣誉榜单数：主企 22 优于对标均值（约 5.0）",
+        "融资次数(轮)：主企 13 优于对标均值（约 7.0）"
+      ],
+      "gap_highlights": [
+        "发明授权数(件)：主企 2287 低于对标均值（约 2763.0，最高为 上海联影医疗科技股份有限公司 2763）",
+        "发明专利占比：主企 约 22.9% 低于对标均值（约 31.8%，最高为 上海联影医疗科技股份有限公司 约 31.8%）",
+        "发明总占比(授权+申请)：主企 约 75.7% 低于对标均值（约 84.9%，最高为 上海联影医疗科技股份有限公司 约 84.9%）",
+        "有效商标数(件)：主企 465 低于对标均值（约 636.0，最高为 上海联影医疗科技股份有限公司 636）",
+        "近一年获证活跃度：主企 约 8.3% 低于对标均值（约 12.3%，最高为 上海联影医疗科技股份有限公司 约 12.3%）",
+        "累计中标统计(次)：主企 2610 低于对标均值（约 6811.0，最高为 上海联影医疗科技股份有限公司 6811）",
+        "招聘平均薪资(元/月)：主企 7197 低于对标均值（约 18701.0，最高为 上海联影医疗科技股份有限公司 18701）",
+        "当前/近12月风险项数：主企 4 条高于对标均值（约 3.0 条）",
+        "负面舆情(条)：主企 103 条高于对标均值（约 34.0 条）"
+      ],
+      "expansion_cadence": [
+        {
+          "entity": "深圳迈瑞生物医疗电子股份有限公司",
+          "role": "研究主企",
+          "inv_quality_ratio": "约 22.9%",
+          "inv_all_ratio": "约 75.7%",
+          "tm_valid_ratio": "约 63.0%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "cert_active_ratio": "约 8.3%",
+          "cert_recent_year": 182,
+          "ent_qual_total": 32,
+          "nat_qual_count": 20,
+          "qual_highlights": "国家级·企业技术中心、国家级·绿色工厂、国家级·制造业单项冠军企业、国家级·高新技术企业备案公示企业、国家级·技术创新示范企业",
+          "ranking_count": 22,
+          "financing_count": 13,
+          "winbid_total": 2610,
+          "bidding_total": 1000,
+          "rec_current_jobs": 732,
+          "rec_3m_jobs": 621,
+          "rec_avg_salary": "7,197 元/月",
+          "rec_cities_count": 85,
+          "staff": "10000人以上"
+        },
+        {
+          "entity": "上海联影医疗科技股份有限公司",
+          "role": "对标竞品",
+          "inv_quality_ratio": "约 31.8%",
+          "inv_all_ratio": "约 84.9%",
+          "tm_valid_ratio": "约 59.1%",
+          "tm_class_display": "45/45 类（全类防护）",
+          "cert_active_ratio": "约 12.3%",
+          "cert_recent_year": 42,
+          "ent_qual_total": 32,
+          "nat_qual_count": 20,
+          "qual_highlights": "国家级·企业技术中心、国家级·高新技术企业备案公示企业、国家级·知识产权示范企业、国家级·技术创新示范企业",
+          "ranking_count": 5,
+          "financing_count": 7,
+          "winbid_total": 6811,
+          "bidding_total": 1000,
+          "rec_current_jobs": 531,
+          "rec_3m_jobs": 534,
+          "rec_avg_salary": "18,701 元/月",
+          "rec_cities_count": 112,
+          "staff": "3000-5000人"
+        }
+      ],
+      "risk_dual_matrix": [
+        {
+          "entity": "深圳迈瑞生物医疗电子股份有限公司",
+          "role": "研究主企",
+          "cutoff_date": "2025-12-09",
+          "verdict": "高风险关注（存在当前存续或近12月重大风险）",
+          "current_count": 4,
+          "historical_count": 4,
+          "current_summary": "近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）；近12月新增法院公告 1 条（最新 2026-10-19）；近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+          "historical_summary": "12个月前历史被执行 7 条（历史最新 2023-03-01）；12个月前历史裁判文书 49 份（历史最新 2025-06-27）；12个月前历史法院公告 24 条；历史年份开庭公告 37 条（按案号年份归类）",
+          "enforcement_current": 1,
+          "enforcement_historical": 7,
+          "judgment_current": 1,
+          "judgment_historical": 49,
+          "hearing_current": 7,
+          "penalty_current": 0,
+          "anomaly_active": 0,
+          "news_negative": 103,
+          "current_items": [
+            {
+              "category": "被执行人（近12月）",
+              "count": 1,
+              "latest_date": "2026-10-10",
+              "label": "近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）",
+              "severity": "high"
+            },
+            {
+              "category": "裁判文书（近12月）",
+              "count": 1,
+              "latest_date": "2026-07-21",
+              "label": "近12月新增裁判文书 1 份（最新 2026-07-21）",
+              "severity": "medium"
+            },
+            {
+              "category": "法院公告（近12月）",
+              "count": 1,
+              "latest_date": "2026-10-19",
+              "label": "近12月新增法院公告 1 条（最新 2026-10-19）",
+              "severity": "medium"
+            },
+            {
+              "category": "开庭公告（当年/近期）",
+              "count": 7,
+              "label": "近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+              "severity": "medium"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 7,
+              "latest_date": "2023-03-01",
+              "label": "12个月前历史被执行 7 条（历史最新 2023-03-01）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 49,
+              "latest_date": "2025-06-27",
+              "label": "12个月前历史裁判文书 49 份（历史最新 2025-06-27）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 24,
+              "latest_date": "2025-12-03",
+              "label": "12个月前历史法院公告 24 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 37,
+              "label": "历史年份开庭公告 37 条（按案号年份归类）"
+            }
+          ]
+        },
+        {
+          "entity": "上海联影医疗科技股份有限公司",
+          "role": "对标竞品",
+          "cutoff_date": "2025-12-09",
+          "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+          "current_count": 3,
+          "historical_count": 4,
+          "current_summary": "近12月新增裁判文书 4 份（最新 2026-11-28）；近12月新增法院公告 15 条（最新 2026-10-12）；近期/当年案号开庭公告 40 条（累计总披露 205 条）",
+          "historical_summary": "12个月前历史被执行 7 条（历史最新 2023-05-09）；12个月前历史裁判文书 46 份（历史最新 2025-12-08）；12个月前历史法院公告 35 条；历史年份开庭公告 8 条（按案号年份归类）",
+          "enforcement_current": 0,
+          "enforcement_historical": 7,
+          "judgment_current": 4,
+          "judgment_historical": 46,
+          "hearing_current": 40,
+          "penalty_current": 0,
+          "anomaly_active": 0,
+          "news_negative": 34,
+          "current_items": [
+            {
+              "category": "裁判文书（近12月）",
+              "count": 4,
+              "latest_date": "2026-11-28",
+              "label": "近12月新增裁判文书 4 份（最新 2026-11-28）",
+              "severity": "medium"
+            },
+            {
+              "category": "法院公告（近12月）",
+              "count": 15,
+              "latest_date": "2026-10-12",
+              "label": "近12月新增法院公告 15 条（最新 2026-10-12）",
+              "severity": "medium"
+            },
+            {
+              "category": "开庭公告（当年/近期）",
+              "count": 40,
+              "label": "近期/当年案号开庭公告 40 条（累计总披露 205 条）",
+              "severity": "medium"
+            }
+          ],
+          "historical_items": [
+            {
+              "category": "历史被执行人",
+              "count": 7,
+              "latest_date": "2023-05-09",
+              "label": "12个月前历史被执行 7 条（历史最新 2023-05-09）"
+            },
+            {
+              "category": "历史裁判文书",
+              "count": 46,
+              "latest_date": "2025-12-08",
+              "label": "12个月前历史裁判文书 46 份（历史最新 2025-12-08）"
+            },
+            {
+              "category": "历史法院公告",
+              "count": 35,
+              "latest_date": "2025-11-27",
+              "label": "12个月前历史法院公告 35 条"
+            },
+            {
+              "category": "历史开庭公告",
+              "count": 8,
+              "label": "历史年份开庭公告 8 条（按案号年份归类）"
+            }
+          ]
+        }
+      ],
+      "hidden_links": [],
+      "bidding_clashes": [
+        {
+          "buyer": "山东第一医科大学第二附属医院",
+          "region": "山东省",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 9
+          },
+          "participants": "迈瑞(1次) vs 联影(9次)",
+          "total_bids": 10,
+          "latest_date": "2026-08-11",
+          "subjects": "类风湿因子测定试剂盒、大型医疗设备维保服务",
+          "sample_projects": "类风湿因子测定试剂盒采购谈判邀请公告；山东第一医科大学第二附属医院大型医疗设备维保服务项目单一来源公示"
+        },
+        {
+          "buyer": "北京大学第三医院",
+          "region": "北京市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 2
+          },
+          "participants": "迈瑞(1次) vs 联影(2次)",
+          "total_bids": 3,
+          "latest_date": "2025-01-23",
+          "subjects": "医院设备、医学影像归档与传输系统软件、放射科信息系统和影像归档与传输系统升级",
+          "sample_projects": "北京大学第三医院设备购置项目SCX-MZK-BX中标公告；放射科信息系统和影像归档与传输系统升级(医学影像归档与传输系统软件)"
+        },
+        {
+          "buyer": "南京鼓楼医院",
+          "region": "江苏省南京市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 2
+          },
+          "participants": "迈瑞(1次) vs 联影(2次)",
+          "total_bids": 3,
+          "latest_date": "2024-11-26",
+          "subjects": "彩超、联影CT保修、超高场磁共振成像系统",
+          "sample_projects": "彩超采购项目中标结果公告(1)；南京鼓楼医院联影CT保修合同-合同公告"
+        },
+        {
+          "buyer": "哈尔滨医科大学附属第一医院",
+          "region": "黑龙江省哈尔滨市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 2,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(2次) vs 联影(1次)",
+          "total_bids": 3,
+          "latest_date": "2021-03-08",
+          "subjects": "-",
+          "sample_projects": "哈尔滨医科大学附属第一医院_眼压计等中标结果公告(1)；哈尔滨医科大学附属第一医院_PET-CT中标结果公告(1)"
+        },
+        {
+          "buyer": "上海临床研究中心",
+          "region": "上海市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2025-07-14",
+          "subjects": "数字剪影血管造影DSA",
+          "sample_projects": "上海临床研究中心彩色多普勒3D经食道超声评标结果公示公告(1)；数字剪影血管造影DSA(术中)评标结果公示公告"
+        },
+        {
+          "buyer": "上海交通大学医学院附属瑞金医院北院",
+          "region": "上海市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2018-11-09",
+          "subjects": "-",
+          "sample_projects": "上海交通大学医学院附属瑞金医院北院迈瑞超声诊断仪维保服务单一来源成交结果公告；北院联影X射线计算机断层摄影设备、超导磁共振成像系统保修服务招标公告"
+        },
+        {
+          "buyer": "台州恩泽医疗中心",
+          "region": "浙江省台州市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2022-07-01",
+          "subjects": "迈瑞彩色多普勒超声诊断仪维保、联影放射设备维保",
+          "sample_projects": "关于台州恩泽医疗中心(集团)迈瑞彩色多普勒超声诊断仪维保项目的中标(成交)结果公告[浙江国际招投标有限公司]；浙江国际招投标有限公司关于台州恩泽医疗中心(集团)联影放射设备维保项目的中标(成交)结果公告-出让公示"
+        },
+        {
+          "buyer": "奉节县人民医院",
+          "region": "重庆市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2021-01-05",
+          "subjects": "直线加速器及配套设备",
+          "sample_projects": "医疗设备(便携式彩色多普勒超声诊断仪)中标结果公告(1)；直线加速器及配套设备中标结果公告(1)"
+        },
+        {
+          "buyer": "江苏舜天国际集团机械进出口有限公司",
+          "region": "江苏省南京市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2020-08-27",
+          "subjects": "彩超",
+          "sample_projects": "彩超采购项目中标结果公告(1)；CT采购项目中标结果公告(1)"
+        },
+        {
+          "buyer": "江西省人民医院",
+          "region": "江西省",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2026-11-20",
+          "subjects": "引进4K荧光腹腔镜",
+          "sample_projects": "江西省人民医院引进4K荧光腹腔镜项目评标结果公示公告(1)；[省本级]江西省机电设备招标有限公司关于江西省人民医院引进磁共振项目重招[国际招标](项目编号:0628-24"
+        },
+        {
+          "buyer": "河北医科大学第四医院",
+          "region": "河北省",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2022-07-04",
+          "subjects": "全自动血细胞分析流水线、联影CT保修",
+          "sample_projects": "河北医科大学第四医院全自动血细胞分析流水线采购项目中标结果公告(1)；联影CT保修"
+        },
+        {
+          "buyer": "温州医科大学附属第一医院",
+          "region": "浙江省温州市",
+          "competitor_count": 2,
+          "breakdown": {
+            "深圳迈瑞生物医疗电子股份有限公司": 1,
+            "上海联影医疗科技股份有限公司": 1
+          },
+          "participants": "迈瑞(1次) vs 联影(1次)",
+          "total_bids": 2,
+          "latest_date": "2025-04-17",
+          "subjects": "联影ct维保服务",
+          "sample_projects": "浙江国际招投标有限公司关于温州医科大学附属第一医院迈瑞移动式X射线机维保服务项目的采购结果公告；温州医科大学附属第一医院联影CT维保服务合同公告"
+        }
+      ],
+      "bidding_overlap": {
+        "overlapping_buyers": [
+          {
+            "buyer": "山东第一医科大学第二附属医院",
+            "region": "山东省",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 9
+            },
+            "participants": "迈瑞(1次) vs 联影(9次)",
+            "total_bids": 10,
+            "latest_date": "2026-08-11",
+            "subjects": "类风湿因子测定试剂盒、大型医疗设备维保服务",
+            "sample_projects": "类风湿因子测定试剂盒采购谈判邀请公告；山东第一医科大学第二附属医院大型医疗设备维保服务项目单一来源公示"
+          },
+          {
+            "buyer": "北京大学第三医院",
+            "region": "北京市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 2
+            },
+            "participants": "迈瑞(1次) vs 联影(2次)",
+            "total_bids": 3,
+            "latest_date": "2025-01-23",
+            "subjects": "医院设备、医学影像归档与传输系统软件、放射科信息系统和影像归档与传输系统升级",
+            "sample_projects": "北京大学第三医院设备购置项目SCX-MZK-BX中标公告；放射科信息系统和影像归档与传输系统升级(医学影像归档与传输系统软件)"
+          },
+          {
+            "buyer": "南京鼓楼医院",
+            "region": "江苏省南京市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 2
+            },
+            "participants": "迈瑞(1次) vs 联影(2次)",
+            "total_bids": 3,
+            "latest_date": "2024-11-26",
+            "subjects": "彩超、联影CT保修、超高场磁共振成像系统",
+            "sample_projects": "彩超采购项目中标结果公告(1)；南京鼓楼医院联影CT保修合同-合同公告"
+          },
+          {
+            "buyer": "哈尔滨医科大学附属第一医院",
+            "region": "黑龙江省哈尔滨市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 2,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(2次) vs 联影(1次)",
+            "total_bids": 3,
+            "latest_date": "2021-03-08",
+            "subjects": "-",
+            "sample_projects": "哈尔滨医科大学附属第一医院_眼压计等中标结果公告(1)；哈尔滨医科大学附属第一医院_PET-CT中标结果公告(1)"
+          },
+          {
+            "buyer": "上海临床研究中心",
+            "region": "上海市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2025-07-14",
+            "subjects": "数字剪影血管造影DSA",
+            "sample_projects": "上海临床研究中心彩色多普勒3D经食道超声评标结果公示公告(1)；数字剪影血管造影DSA(术中)评标结果公示公告"
+          },
+          {
+            "buyer": "上海交通大学医学院附属瑞金医院北院",
+            "region": "上海市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2018-11-09",
+            "subjects": "-",
+            "sample_projects": "上海交通大学医学院附属瑞金医院北院迈瑞超声诊断仪维保服务单一来源成交结果公告；北院联影X射线计算机断层摄影设备、超导磁共振成像系统保修服务招标公告"
+          },
+          {
+            "buyer": "台州恩泽医疗中心",
+            "region": "浙江省台州市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2022-07-01",
+            "subjects": "迈瑞彩色多普勒超声诊断仪维保、联影放射设备维保",
+            "sample_projects": "关于台州恩泽医疗中心(集团)迈瑞彩色多普勒超声诊断仪维保项目的中标(成交)结果公告[浙江国际招投标有限公司]；浙江国际招投标有限公司关于台州恩泽医疗中心(集团)联影放射设备维保项目的中标(成交)结果公告-出让公示"
+          },
+          {
+            "buyer": "奉节县人民医院",
+            "region": "重庆市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2021-01-05",
+            "subjects": "直线加速器及配套设备",
+            "sample_projects": "医疗设备(便携式彩色多普勒超声诊断仪)中标结果公告(1)；直线加速器及配套设备中标结果公告(1)"
+          },
+          {
+            "buyer": "江苏舜天国际集团机械进出口有限公司",
+            "region": "江苏省南京市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2020-08-27",
+            "subjects": "彩超",
+            "sample_projects": "彩超采购项目中标结果公告(1)；CT采购项目中标结果公告(1)"
+          },
+          {
+            "buyer": "江西省人民医院",
+            "region": "江西省",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2026-11-20",
+            "subjects": "引进4K荧光腹腔镜",
+            "sample_projects": "江西省人民医院引进4K荧光腹腔镜项目评标结果公示公告(1)；[省本级]江西省机电设备招标有限公司关于江西省人民医院引进磁共振项目重招[国际招标](项目编号:0628-24"
+          },
+          {
+            "buyer": "河北医科大学第四医院",
+            "region": "河北省",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2022-07-04",
+            "subjects": "全自动血细胞分析流水线、联影CT保修",
+            "sample_projects": "河北医科大学第四医院全自动血细胞分析流水线采购项目中标结果公告(1)；联影CT保修"
+          },
+          {
+            "buyer": "温州医科大学附属第一医院",
+            "region": "浙江省温州市",
+            "competitor_count": 2,
+            "breakdown": {
+              "深圳迈瑞生物医疗电子股份有限公司": 1,
+              "上海联影医疗科技股份有限公司": 1
+            },
+            "participants": "迈瑞(1次) vs 联影(1次)",
+            "total_bids": 2,
+            "latest_date": "2025-04-17",
+            "subjects": "联影ct维保服务",
+            "sample_projects": "浙江国际招投标有限公司关于温州医科大学附属第一医院迈瑞移动式X射线机维保服务项目的采购结果公告；温州医科大学附属第一医院联影CT维保服务合同公告"
+          }
+        ],
+        "overlapping_count": 12,
+        "exclusive_strongholds": [
+          {
+            "entity": "深圳迈瑞生物医疗电子股份有限公司",
+            "buyer": "深圳市第二人民医院",
+            "region": "广东省深圳市",
+            "bid_count": 6,
+            "win_count": 6,
+            "total_amount_wan": 450.58,
+            "latest_date": "2026-07-30",
+            "subjects": "医用试剂、样本采集管、医用试剂、医用试剂、肺炎支原体igg抗体检测试剂盒"
+          },
+          {
+            "entity": "深圳迈瑞生物医疗电子股份有限公司",
+            "buyer": "湖南省卫生和计划生育委员会",
+            "region": "湖南省长沙市",
+            "bid_count": 3,
+            "win_count": 2,
+            "total_amount_wan": 14645.35,
+            "latest_date": "2017-11-17",
+            "subjects": "医疗设备、医疗装备、彩超、补助计划生育服务体系建设医疗设备"
+          },
+          {
+            "entity": "深圳迈瑞生物医疗电子股份有限公司",
+            "buyer": "广东省医疗器械质量监督检验所",
+            "region": "广东省",
+            "bid_count": 3,
+            "win_count": 3,
+            "total_amount_wan": 0.42,
+            "latest_date": "2026-10-12",
+            "subjects": "复合质控品"
+          },
+          {
+            "entity": "深圳迈瑞生物医疗电子股份有限公司",
+            "buyer": "浙江省医学科技教育发展中心",
+            "region": "浙江省杭州市",
+            "bid_count": 3,
+            "win_count": 2,
+            "total_amount_wan": null,
+            "latest_date": "2026-08-19",
+            "subjects": "医展会新增类设备、检验类设备、超声类"
+          },
+          {
+            "entity": "深圳迈瑞生物医疗电子股份有限公司",
+            "buyer": "西安交通大学第一附属医院",
+            "region": "陕西省西安市",
+            "bid_count": 2,
+            "win_count": 2,
+            "total_amount_wan": 841.8,
+            "latest_date": "2026-06-17",
+            "subjects": "主动脉内球囊反搏泵、呼吸机、麻醉机"
+          },
+          {
+            "entity": "上海联影医疗科技股份有限公司",
+            "buyer": "济宁医学院附属医院",
+            "region": "山东省济宁市",
+            "bid_count": 8,
+            "win_count": 8,
+            "total_amount_wan": 6337.36,
+            "latest_date": "2026-04-25",
+            "subjects": "联影CT、MR维保、设备维保、影像设备维保、联影CT、MR维保、磁共振成像系统"
+          },
+          {
+            "entity": "上海联影医疗科技股份有限公司",
+            "buyer": "聊城市人民医院",
+            "region": "山东省聊城市",
+            "bid_count": 5,
+            "win_count": 5,
+            "total_amount_wan": 900.0,
+            "latest_date": "2026-03-31",
+            "subjects": "CT用配件球管、散热器"
+          },
+          {
+            "entity": "上海联影医疗科技股份有限公司",
+            "buyer": "海南省卫生健康委员会统计信息中心",
+            "region": "海南省海口市",
+            "bid_count": 3,
+            "win_count": 3,
+            "total_amount_wan": 16815.48,
+            "latest_date": "2020-12-31",
+            "subjects": "基于5G物联网的基层医疗卫生机构能力提升工程"
+          },
+          {
+            "entity": "上海联影医疗科技股份有限公司",
+            "buyer": "苏州大学附属第一医院",
+            "region": "江苏省苏州市",
+            "bid_count": 3,
+            "win_count": 3,
+            "total_amount_wan": 13418.0,
+            "latest_date": "2025-12-18",
+            "subjects": "X线计算机断层成像仪、正电子发射型断层显像、超高场磁共振成像系统、放疗云平台肿瘤信息管理系统"
+          },
+          {
+            "entity": "上海联影医疗科技股份有限公司",
+            "buyer": "梅州市人民医院",
+            "region": "广东省梅州市",
+            "bid_count": 3,
+            "win_count": 3,
+            "total_amount_wan": 2611.3,
+            "latest_date": "2026-02-03",
+            "subjects": "PACS影像系统升级、X射线计算机体层摄影设备、磁共振成像系统、X射线计算机体层摄影系统维保"
+          }
+        ],
+        "bid_funnel": [
+          {
+            "entity": "深圳迈瑞生物医疗电子股份有限公司",
+            "sample_count": 250,
+            "vendor_wins": 235,
+            "vendor_candidates": 20,
+            "buyer_tenders": 12,
+            "sample_win_rate_display": "约 92.2%",
+            "unique_terminal_buyers": 202,
+            "agencies_filtered": 15
+          },
+          {
+            "entity": "上海联影医疗科技股份有限公司",
+            "sample_count": 250,
+            "vendor_wins": 252,
+            "vendor_candidates": 3,
+            "buyer_tenders": 5,
+            "sample_win_rate_display": "约 98.8%",
+            "unique_terminal_buyers": 178,
+            "agencies_filtered": 8
+          }
+        ],
+        "agencies_filtered_total": 23,
+        "missing_terminal_buyer_samples": [],
+        "sample_overlap_label": "样本内发现 12 家重合采购方"
+      },
+      "probed_entities": 2,
+      "probe_errors": [],
+      "summary_kpis": {
+        "entities_count": 2,
+        "strength_dims": 6,
+        "gap_dims": 9,
+        "hidden_links_count": 0,
+        "bidding_clashes_count": 12,
+        "overlapping_buyers_count": 12,
+        "agencies_filtered_total": 23,
+        "probed_entities": 2
+      },
+      "synthesized_conclusions": [
+        {
+          "severity": "高关注",
+          "confidence": "标讯样本",
+          "score": 86.0,
+          "layer": "终端采购方样本交集",
+          "headline": "本次标讯样本识别 12 家重合终端采购方（包括山东第一医科大学第二附属医院、北京大学第三医院、南京鼓楼医院）",
+          "evidence": "采购方交集来自已纳入样本，按终端采购方归并",
+          "action": "按采购品类、项目编号和标段批次核对两方是否参与同一标段",
+          "summary_line": "本次标讯样本识别 12 家重合终端采购方（包括山东第一医科大学第二附属医院、北京大学第三医院、南京鼓楼医院）。按采购品类、项目编号和标段批次核对两方是否参与同一标段。",
+          "rank": 1
+        },
+        {
+          "severity": "高关注",
+          "confidence": "高置信(多维交叉核验)",
+          "score": 86.0,
+          "layer": "风险时效分层对照（当前存续 vs 历史已结）",
+          "headline": "样本池中 1 家主体存在近12个月需关注的重大风险事项：深圳迈瑞生物医疗电子股份有限公司：近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）；近12月新增法院公告 1 条（最新 2026-10-19）；近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+          "evidence": "各主体风险分期：深圳迈瑞生物医疗电子（当前/近12月 4 类 ｜ 历史 4 类：高风险关注）；上海联影医疗科技股份（当前/近12月 3 类 ｜ 历史 4 类：中度关注）（历史陈案已单列，避免遮蔽近期真实风险）",
+          "action": "建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+          "summary_line": "【高关注｜高置信(多维交叉核验)】样本池中 1 家主体存在近12个月需关注的重大风险事项：深圳迈瑞生物医疗电子股份有限公司：近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）；近12月新增法院公告 1 条（最新 2026-10-19）；近期/当年案号开庭公告 7 条（累计总披露 333 条）；建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+          "rank": 2
+        },
+        {
+          "severity": "高关注",
+          "confidence": "高置信(全量统计)",
+          "score": 81.7,
+          "layer": "横向对标短板差距",
+          "headline": "相比对标竞品存在 9 项量化短板，其中差距较大的指标包括发明授权数(件)：主企 2287 低于对标均值（约 2763.0，最高为 上海联影医疗科技股份有限公司 2763）；发明专利占比：主企 约 22.9% 低于对标均值（约 31.8%，最高为 上海联影医疗科技股份有限公司 约 31.8%）；发明总占比(授权+申请)：主企 约 75.7% 低于对标均值（约 84.9%，最高为 上海联影医疗科技股份有限公司 约 84.9%）",
+          "evidence": "对标样本池：深圳迈瑞生物医疗电子股份有限公司 vs 上海联影医疗科技股份有限公司（严格同口径对比，缺失标'-'不补0）",
+          "action": "建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+          "summary_line": "【高关注｜高置信(全量统计)】相比对标竞品存在 9 项量化短板，其中差距较大的指标包括发明授权数(件)：主企 2287 低于对标均值（约 2763.0，最高为 上海联影医疗科技股份有限公司 2763）；发明专利占比：主企 约 22.9% 低于对标均值（约 31.8%，最高为 上海联影医疗科技股份有限公司 约 31.8%）；发明总占比(授权+申请)：主企 约 75.7% 低于对标均值（约 84.9%，最高为 上海联影医疗科技股份有限公司 约 84.9%）；建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+          "rank": 3
+        },
+        {
+          "severity": "核心发现",
+          "confidence": "高置信(全量统计)",
+          "score": 55.1,
+          "layer": "横向对标相对优势",
+          "headline": "在样本池中具备 6 项显著领先指标：专利总量(件)：主企 9967 优于对标均值（约 8698.0）；有效商标率：主企 约 63.0% 优于对标均值（约 59.1%）；资质证书数(项)：主企 2200 优于对标均值（约 342.0）",
+          "evidence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（2 家主体）",
+          "action": "建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+          "summary_line": "【核心发现｜高置信(全量统计)】在样本池中具备 6 项显著领先指标：专利总量(件)：主企 9967 优于对标均值（约 8698.0）；有效商标率：主企 约 63.0% 优于对标均值（约 59.1%）；资质证书数(项)：主企 2200 优于对标均值（约 342.0）；建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+          "rank": 4
+        },
+        {
+          "severity": "核心发现",
+          "confidence": "高置信(全量统计)",
+          "score": 55.1,
+          "layer": "研发含金量、品牌防护与人才动能对照",
+          "headline": "结构质量与人才扩张对照：深圳迈瑞生物医疗电子(发明占比约 22.9%/商标45/45 类（全类防护）/在招732岗/均薪7,197 元/月)；上海联影医疗科技股份(发明占比约 31.8%/商标45/45 类（全类防护）/在招531岗/均薪18,701 元/月)",
+          "evidence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对",
+          "action": "建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。",
+          "summary_line": "【核心发现｜高置信(全量统计)】结构质量与人才扩张对照：深圳迈瑞生物医疗电子(发明占比约 22.9%/商标45/45 类（全类防护）/在招732岗/均薪7,197 元/月)；上海联影医疗科技股份(发明占比约 31.8%/商标45/45 类（全类防护）/在招531岗/均薪18,701 元/月)；建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。",
+          "rank": 5
+        }
+      ]
+    }
+  },
+  "risk_dual_track": {
+    "cutoff_date": "2025-12-09",
+    "months": 12,
+    "verdict": "高风险关注（存在当前存续或近12月重大风险）",
+    "current_count": 4,
+    "historical_count": 4,
+    "current_items": [
+      {
+        "category": "被执行人（近12月）",
+        "count": 1,
+        "latest_date": "2026-10-10",
+        "label": "近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）",
+        "severity": "high"
+      },
+      {
+        "category": "裁判文书（近12月）",
+        "count": 1,
+        "latest_date": "2026-07-21",
+        "label": "近12月新增裁判文书 1 份（最新 2026-07-21）",
+        "severity": "medium"
+      },
+      {
+        "category": "法院公告（近12月）",
+        "count": 1,
+        "latest_date": "2026-10-19",
+        "label": "近12月新增法院公告 1 条（最新 2026-10-19）",
+        "severity": "medium"
+      },
+      {
+        "category": "开庭公告（当年/近期）",
+        "count": 7,
+        "label": "近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+        "severity": "medium"
+      }
+    ],
+    "historical_items": [
+      {
+        "category": "历史被执行人",
+        "count": 7,
+        "latest_date": "2023-03-01",
+        "label": "12个月前历史被执行 7 条（历史最新 2023-03-01）"
+      },
+      {
+        "category": "历史裁判文书",
+        "count": 49,
+        "latest_date": "2025-06-27",
+        "label": "12个月前历史裁判文书 49 份（历史最新 2025-06-27）"
+      },
+      {
+        "category": "历史法院公告",
+        "count": 24,
+        "latest_date": "2025-12-03",
+        "label": "12个月前历史法院公告 24 条"
+      },
+      {
+        "category": "历史开庭公告",
+        "count": 37,
+        "label": "历史年份开庭公告 37 条（按案号年份归类）"
+      }
+    ],
+    "dimensions": {
+      "enforcement": {
+        "total": 8,
+        "current": 1,
+        "historical": 7,
+        "latest_current": "2026-10-10",
+        "latest_historical": "2023-03-01"
+      },
+      "judgments": {
+        "total": 183,
+        "current": 1,
+        "historical": 49,
+        "latest_current": "2026-07-21",
+        "latest_historical": "2025-06-27"
+      },
+      "court_hearings": {
+        "total": 333,
+        "current": 7,
+        "historical": 37,
+        "by_case_year": true
+      }
+    },
+    "by_entity": {
+      "深圳迈瑞生物医疗电子股份有限公司": {
+        "cutoff_date": "2025-12-09",
+        "months": 12,
+        "verdict": "高风险关注（存在当前存续或近12月重大风险）",
+        "current_count": 4,
+        "historical_count": 4,
+        "current_items": [
+          {
+            "category": "被执行人（近12月）",
+            "count": 1,
+            "latest_date": "2026-10-10",
+            "label": "近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）",
+            "severity": "high"
+          },
+          {
+            "category": "裁判文书（近12月）",
+            "count": 1,
+            "latest_date": "2026-07-21",
+            "label": "近12月新增裁判文书 1 份（最新 2026-07-21）",
+            "severity": "medium"
+          },
+          {
+            "category": "法院公告（近12月）",
+            "count": 1,
+            "latest_date": "2026-10-19",
+            "label": "近12月新增法院公告 1 条（最新 2026-10-19）",
+            "severity": "medium"
+          },
+          {
+            "category": "开庭公告（当年/近期）",
+            "count": 7,
+            "label": "近期/当年案号开庭公告 7 条（累计总披露 333 条）",
+            "severity": "medium"
+          }
+        ],
+        "historical_items": [
+          {
+            "category": "历史被执行人",
+            "count": 7,
+            "latest_date": "2023-03-01",
+            "label": "12个月前历史被执行 7 条（历史最新 2023-03-01）"
+          },
+          {
+            "category": "历史裁判文书",
+            "count": 49,
+            "latest_date": "2025-06-27",
+            "label": "12个月前历史裁判文书 49 份（历史最新 2025-06-27）"
+          },
+          {
+            "category": "历史法院公告",
+            "count": 24,
+            "latest_date": "2025-12-03",
+            "label": "12个月前历史法院公告 24 条"
+          },
+          {
+            "category": "历史开庭公告",
+            "count": 37,
+            "label": "历史年份开庭公告 37 条（按案号年份归类）"
+          }
+        ],
+        "dimensions": {
+          "enforcement": {
+            "total": 8,
+            "current": 1,
+            "historical": 7,
+            "latest_current": "2026-10-10",
+            "latest_historical": "2023-03-01"
+          },
+          "judgments": {
+            "total": 183,
+            "current": 1,
+            "historical": 49,
+            "latest_current": "2026-07-21",
+            "latest_historical": "2025-06-27"
+          },
+          "court_hearings": {
+            "total": 333,
+            "current": 7,
+            "historical": 37,
+            "by_case_year": true
+          }
+        }
+      },
+      "上海联影医疗科技股份有限公司": {
+        "cutoff_date": "2025-12-09",
+        "months": 12,
+        "verdict": "中度关注（存在近12月一般涉诉/公告动态，需核验进展）",
+        "current_count": 3,
+        "historical_count": 4,
+        "current_items": [
+          {
+            "category": "裁判文书（近12月）",
+            "count": 4,
+            "latest_date": "2026-11-28",
+            "label": "近12月新增裁判文书 4 份（最新 2026-11-28）",
+            "severity": "medium"
+          },
+          {
+            "category": "法院公告（近12月）",
+            "count": 15,
+            "latest_date": "2026-10-12",
+            "label": "近12月新增法院公告 15 条（最新 2026-10-12）",
+            "severity": "medium"
+          },
+          {
+            "category": "开庭公告（当年/近期）",
+            "count": 40,
+            "label": "近期/当年案号开庭公告 40 条（累计总披露 205 条）",
+            "severity": "medium"
+          }
+        ],
+        "historical_items": [
+          {
+            "category": "历史被执行人",
+            "count": 7,
+            "latest_date": "2023-05-09",
+            "label": "12个月前历史被执行 7 条（历史最新 2023-05-09）"
+          },
+          {
+            "category": "历史裁判文书",
+            "count": 46,
+            "latest_date": "2025-12-08",
+            "label": "12个月前历史裁判文书 46 份（历史最新 2025-12-08）"
+          },
+          {
+            "category": "历史法院公告",
+            "count": 35,
+            "latest_date": "2025-11-27",
+            "label": "12个月前历史法院公告 35 条"
+          },
+          {
+            "category": "历史开庭公告",
+            "count": 8,
+            "label": "历史年份开庭公告 8 条（按案号年份归类）"
+          }
+        ],
+        "dimensions": {
+          "enforcement": {
+            "total": 7,
+            "current": 0,
+            "historical": 7,
+            "latest_current": "",
+            "latest_historical": "2023-05-09"
+          },
+          "judgments": {
+            "total": 96,
+            "current": 4,
+            "historical": 46,
+            "latest_current": "2026-11-28",
+            "latest_historical": "2025-12-08"
+          },
+          "court_hearings": {
+            "total": 205,
+            "current": 40,
+            "historical": 8,
+            "by_case_year": true
+          }
+        }
+      }
+    }
+  },
+  "representative_records": [
+    {
+      "维度": "专利类型统计合计",
+      "关键记录": "9967（由已返回专利类型字段合计；不代表质量或领先）"
+    },
+    {
+      "维度": "商标总数",
+      "关键记录": "738（商标数量事实）"
+    },
+    {
+      "维度": "有效商标数",
+      "关键记录": "465（接口有效状态统计）"
+    },
+    {
+      "维度": "45类商标覆盖数",
+      "关键记录": "45/45（覆盖国际商标分类数（满分45类））"
+    },
+    {
+      "维度": "资质证书数",
+      "关键记录": "2200（证书概况数量）"
+    },
+    {
+      "维度": "近一年获证数",
+      "关键记录": "182（证书接口年度口径）"
+    },
+    {
+      "维度": "招投标记录总量",
+      "关键记录": "1000（公开招投标活动记录（含采购与中标角色））"
+    },
+    {
+      "维度": "累计中标统计",
+      "关键记录": "2610（中标统计年度趋势合计）"
+    }
+  ],
+  "insights": [
+    {
+      "feature": "[高关注] 终端采购方样本交集",
+      "evidence": "采购方交集来自已纳入样本，按终端采购方归并",
+      "interpretation": "本次标讯样本识别 12 家重合终端采购方（包括山东第一医科大学第二附属医院、北京大学第三医院、南京鼓楼医院）。按采购品类、项目编号和标段批次核对两方是否参与同一标段。"
+    },
+    {
+      "feature": "[高关注] 风险时效分层对照（当前存续 vs 历史已结）",
+      "evidence": "各主体风险分期：深圳迈瑞生物医疗电子（当前/近12月 4 类 ｜ 历史 4 类：高风险关注）；上海联影医疗科技股份（当前/近12月 3 类 ｜ 历史 4 类：中度关注）（历史陈案已单列，避免遮蔽近期真实风险）（多维交叉核验）。",
+      "interpretation": "样本池中 1 家主体存在近12个月需关注的重大风险事项：深圳迈瑞生物医疗电子股份有限公司：近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）；近12月新增法院公告 1 条（最新 2026-10-19）；近期/当年案号开庭公告 7 条（累计总披露 333 条）；建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。"
+    },
+    {
+      "feature": "[高关注] 横向对标短板差距",
+      "evidence": "对标样本池：深圳迈瑞生物医疗电子股份有限公司 vs 上海联影医疗科技股份有限公司（严格同口径对比，缺失标'-'不补0）（全量统计）。",
+      "interpretation": "相比对标竞品存在 9 项量化短板，其中差距较大的指标包括发明授权数(件)：主企 2287 低于对标均值（约 2763.0，最高为 上海联影医疗科技股份有限公司 2763）；发明专利占比：主企 约 22.9% 低于对标均值（约 31.8%，最高为 上海联影医疗科技股份有限公司 约 31.8%）；发明总占比(授权+申请)：主企 约 75.7% 低于对标均值（约 84.9%，最高为 上海联影医疗科技股份有限公司 约 84.9%）；建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。"
+    },
+    {
+      "feature": "[核心发现] 横向对标相对优势",
+      "evidence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（2 家主体）（全量统计）。",
+      "interpretation": "在样本池中具备 6 项显著领先指标：专利总量(件)：主企 9967 优于对标均值（约 8698.0）；有效商标率：主企 约 63.0% 优于对标均值（约 59.1%）；资质证书数(项)：主企 2200 优于对标均值（约 342.0）；建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。"
+    },
+    {
+      "feature": "[核心发现] 研发含金量、品牌防护与人才动能对照",
+      "evidence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对（全量统计）。",
+      "interpretation": "结构质量与人才扩张对照：深圳迈瑞生物医疗电子(发明占比约 22.9%/商标45/45 类（全类防护）/在招732岗/均薪7,197 元/月)；上海联影医疗科技股份(发明占比约 31.8%/商标45/45 类（全类防护）/在招531岗/均薪18,701 元/月)；建议结合 PPTX 汇报与交互看板持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。"
+    },
+    {
+      "feature": "负面舆情提示",
+      "evidence": "情感统计中负面 103 条，总量 3219 条。",
+      "interpretation": "竞争基准必须保留该风险线索；需复核时间、样本相关性，不能用正面声量抵消。"
+    },
+    {
+      "feature": "专利与商标并存事实",
+      "evidence": "专利类型统计合计 9967，商标 738（其中有效 465）。",
+      "interpretation": "说明知识产权两类公开记录均存在；未提供同业分母、专利质量和权利人逐项核验，不能称领先或形成排名。"
+    }
+  ],
+  "data_source": {
+    "mcp_server": "9 MCP",
+    "mcp_servers": [
+      "enterprise-mcp-server",
+      "enterprise-operation-mcp-server",
+      "enterprise-risk-mcp-server",
+      "patent-mcp-server",
+      "trademark-mcp-server",
+      "bidding-mcp-server",
+      "news-mcp-server",
+      "qualification-mcp-server",
+      "recruitment-mcp-server"
+    ],
+    "mode": "live_mcp",
+    "dry_run": false,
+    "generated_at": "2026-12-09T01:12:05+08:00",
+    "quality_report": {
+      "total_sections": 9,
+      "populated_sections": 9,
+      "empty_sections": 0,
+      "coverage_pct": 100,
+      "section_coverage_pct": 100,
+      "detail_coverage": [
+        {
+          "scope": "企业上榜榜单明细",
+          "fetched": 22,
+          "total": 22,
+          "pct": 100.0,
+          "status": "complete"
+        },
+        {
+          "scope": "招投标标讯明细",
+          "fetched": 250,
+          "total": 1000,
+          "pct": 25.0,
+          "status": "partial"
+        },
+        {
+          "scope": "企业资质认定明细",
+          "fetched": 32,
+          "total": 32,
+          "pct": 100.0,
+          "status": "complete"
+        }
+      ],
+      "field_completeness": {
+        "basis": "代表记录",
+        "filled": 16,
+        "slots": 16,
+        "pct": 100.0
+      },
+      "scope_note": "章节覆盖 9/9 · 明细采集 招投标标讯明细 250/1,000，按样本解读 · 代表记录字段完整率约 100%（16/16）"
+    },
+    "tool_errors": [],
+    "products": [
+      {
+        "name": "企业工商与股权信息"
+      },
+      {
+        "name": "经营体量与上榜榜单"
+      },
+      {
+        "name": "专利结构统计"
+      },
+      {
+        "name": "45类商标与品牌防护"
+      },
+      {
+        "name": "招投标与终端甲方明细"
+      },
+      {
+        "name": "资质证书与权威认定"
+      },
+      {
+        "name": "招聘岗位与薪酬动能"
+      },
+      {
+        "name": "司法与行政双轨风控"
+      },
+      {
+        "name": "舆情情感统计"
+      }
+    ],
+    "pagination": {
+      "企业上榜榜单明细": {
+        "sample_size": null,
+        "page_size": 10,
+        "max_pages": 5,
+        "call_budget": 5,
+        "estimated_calls": 3,
+        "collection_mode": "coverage",
+        "upstream_total": 22,
+        "latest_total": 22,
+        "total_pages": 3,
+        "pages_fetched": 3,
+        "pages_succeeded": 3,
+        "rows_fetched": 22,
+        "rows_accepted": 22,
+        "rows_scanned": 22,
+        "sample_count": 22,
+        "remaining_rows": 0,
+        "unfetched_rows": 0,
+        "remaining_pages": 0,
+        "source_exhausted": true,
+        "stop_reason": "total_exhausted",
+        "failed_page": null,
+        "repeated_from_page": null
+      },
+      "招投标标讯明细": {
+        "sample_size": null,
+        "page_size": 50,
+        "max_pages": 5,
+        "call_budget": 5,
+        "estimated_calls": 5,
+        "collection_mode": "coverage",
+        "upstream_total": 1000,
+        "latest_total": 1000,
+        "total_pages": 20,
+        "pages_fetched": 5,
+        "pages_succeeded": 5,
+        "rows_fetched": 250,
+        "rows_accepted": 250,
+        "rows_scanned": 250,
+        "sample_count": 250,
+        "remaining_rows": 750,
+        "unfetched_rows": 750,
+        "remaining_pages": 15,
+        "source_exhausted": false,
+        "stop_reason": "max_pages",
+        "failed_page": null,
+        "repeated_from_page": null
+      },
+      "企业资质认定明细": {
+        "sample_size": null,
+        "page_size": 10,
+        "max_pages": 5,
+        "call_budget": 5,
+        "estimated_calls": 4,
+        "collection_mode": "coverage",
+        "upstream_total": 32,
+        "latest_total": 32,
+        "total_pages": 4,
+        "pages_fetched": 4,
+        "pages_succeeded": 4,
+        "rows_fetched": 32,
+        "rows_accepted": 32,
+        "rows_scanned": 32,
+        "sample_count": 32,
+        "remaining_rows": 0,
+        "unfetched_rows": 0,
+        "remaining_pages": 0,
+        "source_exhausted": true,
+        "stop_reason": "total_exhausted",
+        "failed_page": null,
+        "repeated_from_page": null
+      }
+    },
+    "call_usage": {
+      "executed_requests": 34,
+      "reused_requests": 0,
+      "scope": "current_task_client_lifecycle"
+    },
+    "data_hygiene": {
+      "raw_records": 707,
+      "dedup_removed": 0,
+      "clean_records": 707,
+      "self_removed": 0,
+      "peer_duplicates_removed": 0,
+      "agencies_filtered": 23,
+      "metric_checks": 26,
+      "anomaly_count": 0,
+      "anomalies": [],
+      "findings_and_actions": [
+        {
+          "问题类型": "招标代理机构剥离",
+          "发现情况": "在多页标讯采购方字段中检出 23 条次招标代理机构、项目管理公司或采购中心记录。",
+          "处理方式": "已通过规范代理词典自动剥离，确保重合终端甲方统计仅反映真实医院/高校/企事业单位客户。"
+        }
+      ],
+      "summary_text": "核查竞品主体 2 家及明细记录（原始 707 条，清洗后有效 707 条），校验可比指标 26 项（缺失原样标'-'不补0）；剥离招标代理机构记录 23 条次。"
+    },
+    "enabled_modules": {
+      "deep_probe_enabled": true,
+      "auto_peers_count": 0
+    },
+    "scenario_mode": "multi_benchmark"
+  },
+  "schema_version": "v3",
+  "deliverables": [
+    {
+      "kind": "pptx",
+      "title": "竞争对手比较分析报告（11页PPTX）",
+      "path": "竞争对手比较分析报告_深圳迈瑞生物医疗电子股份有限公司.pptx"
+    },
+    {
+      "kind": "sandbox_html",
+      "title": "竞争对手指标对比（离线交互HTML）",
+      "path": "竞争对手指标对比_深圳迈瑞生物医疗电子股份有限公司.html"
+    },
+    {
+      "kind": "data_json",
+      "title": "结构化分析数据包",
+      "path": "data.json"
+    }
+  ],
+  "data_insights": [
+    {
+      "topic": "交叉核验",
+      "evidence": "深圳迈瑞生物医疗电子股份有限公司披露专利 9,967 件、发明授权 2,287 件，上海联影医疗科技股份有限公司分别为 8,698 件和 2,763 件",
+      "conclusion": "结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "深圳迈瑞生物医疗电子股份有限公司披露专利 9,967 件、发明授权 2,287 件，上海联影医疗科技股份有限公司分别为 8,698 件和 2,763 件。结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异。",
+      "index": "01",
+      "scope_note": "章节覆盖 9/9 · 明细采集 招投标标讯明细 250/1,000，按样本解读 · 代表记录字段完整率约 100%（16/16）"
+    },
+    {
+      "topic": "补充核查",
+      "evidence": "终端采购方样本识别出 12 家重合客户（如山东第一医科大学第二附属医院）",
+      "conclusion": "优先按采购品类、项目编号和标段批次回看，确认哪些记录可以用于同标竞争分析",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "终端采购方样本识别出 12 家重合客户（如山东第一医科大学第二附属医院）。优先按采购品类、项目编号和标段批次回看，确认哪些记录可以用于同标竞争分析。",
+      "index": "02"
+    },
+    {
+      "topic": "风险时效分层对照（当前存续 vs 历史已结）",
+      "tag": "风险警示",
+      "tone": "risk",
+      "evidence": "各主体风险分期：深圳迈瑞生物医疗电子（当前/近12月 4 类，历史 4 类：高风险关注）；上海联影医疗科技股份（当前/近12月 3 类，历史 4 类：中度关注）（历史陈案已单列，避免遮蔽近期真实风险）（多维交叉核验）；样本池中 1 家主体存在近12个月需关注的重大风险事项：深圳迈瑞生物医疗电子股份有限公司：近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）。",
+      "conclusion": "建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。",
+      "index": "03",
+      "sentence": "各主体风险分期：深圳迈瑞生物医疗电子（当前/近12月 4 类，历史 4 类：高风险关注）；上海联影医疗科技股份（当前/近12月 3 类，历史 4 类：中度关注）（历史陈案已单列，避免遮蔽近期真实风险）（多维交叉核验）；样本池中 1 家主体存在近12个月需关注的重大风险事项：深圳迈瑞生物医疗电子股份有限公司：近12月新增被执行 1 条（最新 2026-10-10；样本总披露 8 条）；近12月新增裁判文书 1 份（最新 2026-07-21）。建议优先核查近12个月新增被执行、破产重整关联或行政处罚案件角色与履行进展，避免以旧案误判或漏判新风险。"
+    },
+    {
+      "topic": "横向对标短板差距",
+      "tag": "需核查",
+      "tone": "warn",
+      "evidence": "相比对标竞品存在 9 项量化短板，其中差距较大的指标包括发明授权数(件)：主企 2287 低于对标均值（约 2763.0，最高为 上海联影医疗科技股份有限公司 2763）；发明专利占比：主企 约 22.9% 低于对标均值（约 31.8%，最高为 上海联影医疗科技股份有限公司 约 31.8%）。",
+      "conclusion": "建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。",
+      "index": "04",
+      "sentence": "相比对标竞品存在 9 项量化短板，其中差距较大的指标包括发明授权数(件)：主企 2287 低于对标均值（约 2763.0，最高为 上海联影医疗科技股份有限公司 2763）；发明专利占比：主企 约 22.9% 低于对标均值（约 31.8%，最高为 上海联影医疗科技股份有限公司 约 31.8%）。建议结合差距较大的指标，核对客户采购要求，明确需要补充的资质、案例或交付材料。"
+    },
+    {
+      "topic": "横向对标相对优势",
+      "tag": "相对优势",
+      "tone": "positive",
+      "evidence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（2 家主体）（全量统计）；在样本池中具备 6 项显著领先指标：专利总量(件)：主企 9967 优于对标均值（约 8698.0）；有效商标率：主企 约 63.0% 优于对标均值（约 59.1%）。",
+      "conclusion": "建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。",
+      "index": "05",
+      "sentence": "来自 9 维公开统计与结构性质量比率横向对标矩阵（2 家主体）（全量统计）；在样本池中具备 6 项显著领先指标：专利总量(件)：主企 9967 优于对标均值（约 8698.0）；有效商标率：主企 约 63.0% 优于对标均值（约 59.1%）。建议将领先维度转化为高管汇报与标书差异化卖点，强化头部客户品牌认知与专业信任。"
+    },
+    {
+      "topic": "研发含金量、品牌防护与人才动能对照",
+      "tag": "样本观察",
+      "tone": "info",
+      "evidence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对（全量统计）；深圳迈瑞生物医疗电子(发明占比约 22.9%/商标45/45 类（全类防护）/在招732岗/均薪7,197 元/月)；上海联影医疗科技股份(发明占比约 31.8%/商标45/45 类（全类防护）/在招531岗/均薪18,701 元/月)。",
+      "conclusion": "建议建立常态化竞品监测机制并持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。",
+      "index": "06",
+      "sentence": "综合发明专利占比、45类商标防护覆盖、权威资质认定与在招岗位/薪酬动能交叉比对（全量统计）；深圳迈瑞生物医疗电子(发明占比约 22.9%/商标45/45 类（全类防护）/在招732岗/均薪7,197 元/月)；上海联影医疗科技股份(发明占比约 31.8%/商标45/45 类（全类防护）/在招531岗/均薪18,701 元/月)。建议建立常态化竞品监测机制并持续跟踪竞品研发含金量、资质取证及核心岗位扩招拐点。"
+    }
+  ],
+  "decision_evidence": [
+    {
+      "topic": "交叉核验",
+      "evidence": "深圳迈瑞生物医疗电子股份有限公司披露专利 9,967 件、发明授权 2,287 件，上海联影医疗科技股份有限公司分别为 8,698 件和 2,763 件",
+      "conclusion": "结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "深圳迈瑞生物医疗电子股份有限公司披露专利 9,967 件、发明授权 2,287 件，上海联影医疗科技股份有限公司分别为 8,698 件和 2,763 件。结合目标品类逐项核对有效权属、同族专利及关键权利要求，再判断技术差异。"
+    },
+    {
+      "topic": "补充核查",
+      "evidence": "终端采购方样本识别出 12 家重合客户（如山东第一医科大学第二附属医院）",
+      "conclusion": "优先按采购品类、项目编号和标段批次回看，确认哪些记录可以用于同标竞争分析",
+      "tag": "核查重点",
+      "tone": "info",
+      "sentence": "终端采购方样本识别出 12 家重合客户（如山东第一医科大学第二附属医院）。优先按采购品类、项目编号和标段批次回看，确认哪些记录可以用于同标竞争分析。"
+    }
+  ]
+}
