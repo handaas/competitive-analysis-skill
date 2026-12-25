@@ -1,4 +1,4 @@
-# 竞品多维横向对标分析（`competitive-analysis-skill`）
+# 竞对透视专家（`competitive-analysis-skill`）
 
 面向市场研究、战略规划与销售团队，按相同单位和时间范围比较研究企业与指定或按相似项目纳入的企业。交付**离线 HTML、16:9 汇报 PPTX 与 `data.json`**。
 
